@@ -2215,7 +2215,7 @@
       "clientMaxRequestBodySizeKb": "Client request bodies larger than this are truncated before recording.",
       "clientMaxResponseBodySizeKb": "Client response bodies larger than this are truncated before recording.",
       "clientSensitiveRequestHeaders": "Comma-separated headers redacted from client request and response headers.",
-      "providerRequestRecordLevel": "Controls the detail level for Hook-to-Provider request headers, request bodies, response headers, and response bodies.",
+      "providerRequestRecordLevel": "Controls the detail level for Nobe-to-Provider request headers, request bodies, response headers, and response bodies.",
       "providerMaxRequestBodySizeKb": "Provider request bodies larger than this are truncated before recording.",
       "providerMaxResponseBodySizeKb": "Provider response bodies larger than this are truncated before recording.",
       "providerSensitiveRequestHeaders": "Comma-separated headers redacted from Provider request and response headers.",
@@ -2341,11 +2341,11 @@
       "panels": {
         "client": {
           "title": "Client records",
-          "description": "Records requests from users to Hook and responses returned from Hook to users."
+          "description": "Records requests from users to Nobe and responses returned from Nobe to users."
         },
         "provider": {
           "title": "Provider records",
-          "description": "Records requests from Hook to Providers and responses returned from Providers to Hook."
+          "description": "Records requests from Nobe to Providers and responses returned from Providers to Nobe."
         }
       },
       "payloadSwitches": {

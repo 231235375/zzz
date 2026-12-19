@@ -49,12 +49,12 @@ fn section_title_updates() -> [SectionTitleUpdate; 2] {
     [
         SectionTitleUpdate {
             lang_code: "cn",
-            previous: "安全访问 Hook",
+            previous: "安全访问 Nobe",
             next: "安全访问 {{siteName}}",
         },
         SectionTitleUpdate {
             lang_code: "en",
-            previous: "Secure access to Hook",
+            previous: "Secure access to Nobe",
             next: "Secure access to {{siteName}}",
         },
     ]
@@ -124,9 +124,9 @@ mod tests {
     fn section_title_updates_only_target_legacy_auth_copy() {
         let updates = section_title_updates();
 
-        assert_eq!(updates[0].previous, "安全访问 Hook");
+        assert_eq!(updates[0].previous, "安全访问 Nobe");
         assert_eq!(updates[0].next, "安全访问 {{siteName}}");
-        assert_eq!(updates[1].previous, "Secure access to Hook");
+        assert_eq!(updates[1].previous, "Secure access to Nobe");
         assert_eq!(updates[1].next, "Secure access to {{siteName}}");
     }
 }

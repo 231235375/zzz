@@ -159,7 +159,7 @@ fn system_settings_columns() -> Vec<SystemSettings> {
 fn system_settings_values() -> Vec<Expr> {
     vec![
         SYSTEM_SETTINGS_ID.into(),
-        "Hook AI".into(),
+        "Nobe AI".into(),
         "自托管 AI API 统一网关".into(),
         "".into(),
         DEFAULT_SITE_LOGO_SOURCE.into(),
@@ -179,7 +179,7 @@ fn system_settings_values() -> Vec<Expr> {
         "".into(),
         false.into(),
         "1".into(),
-        "Sign in to Hook".into(),
+        "Sign in to Nobe".into(),
         false.into(),
         false.into(),
         false.into(),
@@ -222,7 +222,7 @@ fn system_settings_values() -> Vec<Expr> {
         "".into(),
         "".into(),
         "".into(),
-        "Hook".into(),
+        "Nobe".into(),
         "tls".into(),
         "none".into(),
         "".into(),

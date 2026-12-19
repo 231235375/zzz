@@ -2215,7 +2215,7 @@
       "clientMaxRequestBodySizeKb": "超过此大小的客户端请求体将被截断记录。",
       "clientMaxResponseBodySizeKb": "超过此大小的客户端响应体将被截断记录。",
       "clientSensitiveRequestHeaders": "逗号分隔；客户端请求头和响应头命中后会脱敏。",
-      "providerRequestRecordLevel": "控制 Hook 到 Provider 的请求头、请求体、响应头和响应体的记录详细程度。",
+      "providerRequestRecordLevel": "控制 Nobe 到 Provider 的请求头、请求体、响应头和响应体的记录详细程度。",
       "providerMaxRequestBodySizeKb": "超过此大小的 Provider 请求体将被截断记录。",
       "providerMaxResponseBodySizeKb": "超过此大小的 Provider 响应体将被截断记录。",
       "providerSensitiveRequestHeaders": "逗号分隔；Provider 请求头和响应头命中后会脱敏。",
@@ -2341,11 +2341,11 @@
       "panels": {
         "client": {
           "title": "客户端记录",
-          "description": "记录用户到 Hook 的请求和 Hook 返回给用户的响应。"
+          "description": "记录用户到 Nobe 的请求和 Nobe 返回给用户的响应。"
         },
         "provider": {
           "title": "Provider 记录",
-          "description": "记录 Hook 发往 Provider 的请求和 Provider 返回给 Hook 的响应。"
+          "description": "记录 Nobe 发往 Provider 的请求和 Provider 返回给 Nobe 的响应。"
         }
       },
       "payloadSwitches": {

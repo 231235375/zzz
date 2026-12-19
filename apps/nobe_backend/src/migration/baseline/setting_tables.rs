@@ -32,7 +32,7 @@ pub(super) fn system_settings_table() -> TableCreateStatement {
         .col(text(SystemSettings::EncryptedAuthGoogleClientSecret).default(""))
         .col(boolean(SystemSettings::AuthEvmEnabled).default(false))
         .col(text(SystemSettings::AuthEvmChainIds).default("1"))
-        .col(string_len(SystemSettings::AuthEvmStatement, 200).default("Sign in to Hook"))
+        .col(string_len(SystemSettings::AuthEvmStatement, 200).default("Sign in to Nobe"))
         .col(boolean(SystemSettings::PasswordResetEnabled).default(false))
         .col(boolean(SystemSettings::EmailConfigEnabled).default(false))
         .col(boolean(SystemSettings::SupportTicketEmailNotificationsEnabled).default(false))

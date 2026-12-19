@@ -2,7 +2,7 @@
 
 ## Backend Scope
 
-- `apps/hook_backend` is the Axum binary and composition root.
+- `apps/nobe_backend` is the Axum binary and composition root.
 - Keep runtime wiring here: load `configuration::Settings`, connect storage, build repositories, services, token settings, and routes.
 - Keep business rules in the shared crates under `crates/*`; do not move domain behavior into `main.rs`.
 - When backend work touches shared crates, follow the root `AGENTS.md` plus any crate-local instructions.
@@ -18,11 +18,11 @@
 - Prefer private modules with explicit public crate exports.
 - Newly added traits must have doc comments that explain their role and implementation expectations.
 - Keep modules focused and small. Extract helpers when validation, mapping, or routing code starts mixing responsibilities.
-- LLM proxy scheduling snapshot cache rebuilds belong in repository adapters under `apps/hook_backend/src/proxy_cache_hooks/`. When a CUD operation can change users, API tokens, groups, models, providers, provider keys/endpoints/bindings, or system settings used by `SchedulingSnapshot`, refresh or invalidate the proxy cache in the adapter immediately after the inner repository write succeeds. Do not scatter snapshot rebuild calls in handlers, services, or use-case wrappers; the repository adapter is the lowest shared write boundary and keeps future CUD paths covered.
+- LLM proxy scheduling snapshot cache rebuilds belong in repository adapters under `apps/nobe_backend/src/proxy_cache_hooks/`. When a CUD operation can change users, API tokens, groups, models, providers, provider keys/endpoints/bindings, or system settings used by `SchedulingSnapshot`, refresh or invalidate the proxy cache in the adapter immediately after the inner repository write succeeds. Do not scatter snapshot rebuild calls in handlers, services, or use-case wrappers; the repository adapter is the lowest shared write boundary and keeps future CUD paths covered.
 
 ## Logging Rules
 
-- Backend code must use the internal `hook_tracing` crate for logging. Do not call `println!`, `eprintln!`, `dbg!`, `log::*`, `tracing::*`, or `tracing_subscriber::*` directly from backend modules.
+- Backend code must use the internal `nobe_tracing` crate for logging. Do not call `println!`, `eprintln!`, `dbg!`, `log::*`, `tracing::*`, or `tracing_subscriber::*` directly from backend modules.
 - Initialize tracing exactly once in the backend composition root after loading `configuration::Settings`.
 - Tracing runtime behavior must be driven by config, including `tracing.log_level`. Invalid logging config must fail startup explicitly; do not fall back to environment variables or a hardcoded default.
 - When adding new logging controls, add them to the typed config model and `config/config.yaml` in the same change.
@@ -71,7 +71,7 @@
 - Review the change for simplification: remove dead code, reduce duplication, and keep the diff focused on the requested behavior.
 - Avoid unrelated refactors, drive-by cleanups, and formatting-only churn.
 - Run `just test` before finishing backend work so the repository 60-second timeout wrapper is used.
-- Run `cargo clippy -p hook_backend --all-targets -- -D warnings` for changes in this app; use the relevant crate name when backend behavior changes in `crates/*`.
+- Run `cargo clippy -p nobe_backend --all-targets -- -D warnings` for changes in this app; use the relevant crate name when backend behavior changes in `crates/*`.
 - If Rust dependencies change, include the generated `Cargo.lock` update and run `cargo check`.
 - Use `cargo check` for fast compile validation while iterating.
 - Run `cargo fmt --all` after Rust edits. This is a hard requirement.
