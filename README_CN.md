@@ -49,7 +49,7 @@ Nobe 是一个 Rust 与 pnpm monorepo，用于构建 AI API 网关、用户控�
 │   └── ...                # 配置、存储、调度、监控、用户等共享模块
 ├── config/config.yaml     # 默认本地配置
 ├── Dockerfile             # 多阶段镜像，内嵌前端静态产物
-├── docker-compose.yml     # PostgreSQL、Redis 和 Hook 源码构建部署
+├── docker-compose.yml     # PostgreSQL、Redis 和 Nobe 源码构建部署
 ├── docker-compose.prebuilt.yml # PostgreSQL、Redis 和 GHCR 镜像部署
 ├── deploy.sh              # Docker Compose 一键部署脚本
 ├── install.sh             # GitHub Release 二进制包安装脚本
@@ -69,26 +69,26 @@ Nobe 是一个 Rust 与 pnpm monorepo，用于构建 AI API 网关、用户控�
 
 ### Docker Compose（推荐：预构建 GHCR 镜像）
 
-稳定版 tag 会发布多架构镜像 `ghcr.io/zzispp/hook`。`latest` 指向最新稳定版，`edge` 和 `nightly` 指向最新 `main` 构建。这个部署方式会启动 PostgreSQL、Redis 和预构建 Hook 镜像，执行 `migration up`，然后在 `http://127.0.0.1:5555` 提供前端和 API。
+稳定版 tag 会发布多架构镜像 `ghcr.io/231235375/nobe`。`latest`、`edge` 和 `nightly` 均指向最新 `main` 构建，版本 tag 单独发布。这个部署方式会启动 PostgreSQL、Redis 和预构建 Nobe 镜像，执行 `migration up`，然后在 `http://127.0.0.1:5555` 提供前端和 API。
 
 ```bash
-git clone https://github.com/zzispp/Hook.git
-cd Hook
-HOOK_COMPOSE_FILES=docker-compose.prebuilt.yml ./deploy.sh
+git clone https://github.com/231235375/zzz.git Nobe
+cd Nobe
+NOBE_COMPOSE_FILES=docker-compose.prebuilt.yml ./deploy.sh
 ```
 
-`./deploy.sh` 首次运行会创建 `.env`，要求输入管理员用户名、邮箱和密码，然后启动 Docker Compose。PostgreSQL 密码、JWT secret、provider key 加密密钥会自动生成。PostgreSQL 和 Redis 的运行数据保存在 `hook-postgres` 与 `hook-redis` Docker named volumes。
+`./deploy.sh` 首次运行会创建 `.env`，要求输入管理员用户名、邮箱和密码，然后启动 Docker Compose。PostgreSQL 密码、JWT secret、provider key 加密密钥会自动生成。PostgreSQL 和 Redis 的运行数据保存在 `nobe-postgres` 与 `nobe-redis` Docker named volumes。
 
-如果要固定到某个已发布镜像 tag，可设置 `HOOK_IMAGE_TAG`：
+如果要固定到某个已发布镜像 tag，可设置 `NOBE_IMAGE_TAG`：
 
 ```bash
-HOOK_IMAGE_TAG=v1.0.1 HOOK_COMPOSE_FILES=docker-compose.prebuilt.yml ./deploy.sh
+NOBE_IMAGE_TAG=v1.0.1 NOBE_COMPOSE_FILES=docker-compose.prebuilt.yml ./deploy.sh
 ```
 
 常用部署命令：
 
 ```bash
-docker compose --env-file .env -f docker-compose.prebuilt.yml logs -f hook
+docker compose --env-file .env -f docker-compose.prebuilt.yml logs -f nobe
 docker compose --env-file .env -f docker-compose.prebuilt.yml ps
 docker compose --env-file .env -f docker-compose.prebuilt.yml down
 ```
@@ -100,18 +100,18 @@ docker compose --env-file .env -f docker-compose.prebuilt.yml down
 预构建镜像 Docker Compose 部署后，可在部署目录直接执行：
 
 ```bash
-HOOK_COMPOSE_FILES=docker-compose.prebuilt.yml ./update.sh
+NOBE_COMPOSE_FILES=docker-compose.prebuilt.yml ./update.sh
 ```
 
-`update.sh` 会拉取最新的 `ghcr.io/zzispp/hook:${HOOK_IMAGE_TAG:-latest}` 镜像，拉取 PostgreSQL 和 Redis 基础镜像，并重建容器。它不会删除 Docker named volumes。
+`update.sh` 会拉取最新的 `ghcr.io/231235375/nobe:${NOBE_IMAGE_TAG:-latest}` 镜像，拉取 PostgreSQL 和 Redis 基础镜像，并重建容器。它不会删除 Docker named volumes。
 
 ### Docker Compose Source Build
 
 如果你希望在服务器上从当前源码构建镜像，可以使用 Source Build 部署。它会在 Docker 内编译内嵌前端和后端，启动 PostgreSQL 和 Redis，执行 `migration up`，然后在 `http://127.0.0.1:5555` 提供前端和 API。
 
 ```bash
-git clone https://github.com/zzispp/Hook.git
-cd Hook
+git clone https://github.com/231235375/zzz.git Nobe
+cd Nobe
 ./deploy.sh
 ```
 
@@ -121,37 +121,37 @@ Source Build 部署可使用下面命令更新：
 ./update.sh
 ```
 
-`update.sh` 会执行 `git pull --ff-only`，拉取不需要本地构建的服务镜像，使用当前源码重新构建 Hook 镜像并重建容器。它不会删除 Docker named volumes。
+`update.sh` 会执行 `git pull --ff-only`，拉取不需要本地构建的服务镜像，使用当前源码重新构建 Nobe 镜像并重建容器。它不会删除 Docker named volumes。
 
 ### GitHub Release 二进制包
 
 GitHub Releases 会发布 Linux 与 macOS 平台包：
 
-- `hook-vX.Y.Z-linux-amd64.tar.gz`
-- `hook-vX.Y.Z-linux-arm64.tar.gz`
-- `hook-vX.Y.Z-macos-amd64.tar.gz`
-- `hook-vX.Y.Z-macos-arm64.tar.gz`
+- `nobe-vX.Y.Z-linux-amd64.tar.gz`
+- `nobe-vX.Y.Z-linux-arm64.tar.gz`
+- `nobe-vX.Y.Z-macos-amd64.tar.gz`
+- `nobe-vX.Y.Z-macos-arm64.tar.gz`
 - `install.sh`
 - `SHA256SUMS`
 
 这些包包含 `hook_backend`、`generate_password_hash`、二进制部署配置模板和许可证，适合 PostgreSQL 与 Redis 已经由外部托管的部署方式。它们不会启动 PostgreSQL 或 Redis。
 
 ```bash
-curl -fsSL https://github.com/zzispp/Hook/releases/latest/download/install.sh | sudo bash
+curl -fsSL https://github.com/231235375/zzz/releases/latest/download/install.sh | sudo bash
 ```
 
 安装指定版本：
 
 ```bash
-curl -fsSL https://github.com/zzispp/Hook/releases/download/v0.1.0/install.sh | sudo bash -s -- --version v0.1.0
+curl -fsSL https://github.com/231235375/zzz/releases/download/v0.1.0/install.sh | sudo bash -s -- --version v0.1.0
 ```
 
-安装脚本会下载当前平台包，按 `SHA256SUMS` 校验后安装到 `/opt/hook/releases/<version>`，更新 `/opt/hook/current`，写入 `/etc/hook/config.example.yaml`，并在配置不存在时创建 `/etc/hook/config.yaml`。编辑 `/etc/hook/config.yaml` 后执行：
+安装脚本会下载当前平台包，按 `SHA256SUMS` 校验后安装到 `/opt/nobe/releases/<version>`，更新 `/opt/nobe/current`，写入 `/etc/nobe/config.example.yaml`，并在配置不存在时创建 `/etc/nobe/config.yaml`。编辑 `/etc/nobe/config.yaml` 后执行：
 
 ```bash
-/opt/hook/current/bin/generate_password_hash "your-password"
-/opt/hook/current/bin/hook_backend --config /etc/hook/config.yaml migration up
-/opt/hook/current/bin/hook_backend --config /etc/hook/config.yaml
+/opt/nobe/current/bin/generate_password_hash "your-password"
+/opt/nobe/current/bin/hook_backend --config /etc/nobe/config.yaml migration up
+/opt/nobe/current/bin/hook_backend --config /etc/nobe/config.yaml
 ```
 
 ### 不使用 Docker 的源码构建
@@ -194,7 +194,7 @@ NEXT_PUBLIC_SERVER_URL=http://127.0.0.1:5555 pnpm build:backend:embedded
 NEXT_PUBLIC_SERVER_URL=http://127.0.0.1:5555 pnpm start:embedded
 ```
 
-主要配置项包括 `server.*`、`database.*`、`redis.*`、`jwt.secret`、`security.provider_key_secret`、`admin.*`、`auth.*`、`tracing.log_level`、`NEXT_PUBLIC_SERVER_URL` 和 `HOOK_BACKEND_URL`。
+主要配置项包括 `server.*`、`database.*`、`redis.*`、`jwt.secret`、`security.provider_key_secret`、`admin.*`、`auth.*`、`tracing.log_level`、`NEXT_PUBLIC_SERVER_URL` 和 `NOBE_BACKEND_URL`。
 
 迁移命令：
 
@@ -228,7 +228,7 @@ pnpm build:frontend
 
 ## 致谢
 
-Hook 参考并受到以下开源项目启发：
+Nobe 参考并受到以下开源项目启发：
 
 - [looplj/axonhub](https://github.com/looplj/axonhub)
 - [fawney19/Aether](https://github.com/fawney19/Aether)
@@ -236,4 +236,4 @@ Hook 参考并受到以下开源项目启发：
 
 ## 许可证
 
-Hook 使用 [MIT License](./LICENSE) 发布。
+Nobe 使用 [MIT License](./LICENSE) 发布。

@@ -6,9 +6,9 @@
   "include-v-in-release-name": true,
   "packages": {
     ".": {
-      "component": "hook",
+      "component": "nobe",
       "release-type": "go",
-      "package-name": "hook",
+      "package-name": "nobe",
       "changelog-path": "CHANGELOG.md",
       "extra-files": [
         {

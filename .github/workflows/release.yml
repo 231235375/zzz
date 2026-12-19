@@ -88,7 +88,7 @@ jobs:
       - name: Upload embedded frontend
         uses: actions/upload-artifact@v7
         with:
-          name: hook-frontend-out
+          name: nobe-frontend-out
           path: apps/hook_frontend/out
           if-no-files-found: error
           retention-days: 1
@@ -125,7 +125,7 @@ jobs:
       - name: Download embedded frontend
         uses: actions/download-artifact@v8
         with:
-          name: hook-frontend-out
+          name: nobe-frontend-out
           path: apps/hook_frontend/out
 
       - name: Install Rust toolchain
@@ -145,15 +145,15 @@ jobs:
 
       - name: Package release asset
         env:
-          HOOK_RELEASE_VERSION: ${{ needs.preflight.outputs.tag }}
-          HOOK_RELEASE_PLATFORM: ${{ matrix.platform }}
-          HOOK_RELEASE_TARGET: ${{ matrix.target }}
+          NOBE_RELEASE_VERSION: ${{ needs.preflight.outputs.tag }}
+          NOBE_RELEASE_PLATFORM: ${{ matrix.platform }}
+          NOBE_RELEASE_TARGET: ${{ matrix.target }}
         run: scripts/package-release.sh
 
       - name: Upload release package
         uses: actions/upload-artifact@v7
         with:
-          name: hook-release-${{ matrix.platform }}
+          name: nobe-release-${{ matrix.platform }}
           path: dist/*.tar.gz
           if-no-files-found: error
           retention-days: 1
@@ -174,7 +174,7 @@ jobs:
       - name: Download release packages
         uses: actions/download-artifact@v8
         with:
-          pattern: hook-release-*
+          pattern: nobe-release-*
           path: dist
           merge-multiple: true
 
@@ -185,7 +185,7 @@ jobs:
           cp install.sh dist/install.sh
           chmod +x dist/install.sh
           cd dist
-          sha256sum hook-*.tar.gz install.sh > SHA256SUMS
+          sha256sum nobe-*.tar.gz install.sh > SHA256SUMS
 
       - name: Publish release
         shell: bash

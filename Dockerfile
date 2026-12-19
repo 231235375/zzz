@@ -19,8 +19,8 @@ FROM rust:1-bookworm AS backend-chef
 WORKDIR /app
 ARG CARGO_CHEF_VERSION=0.1.77
 
-RUN --mount=type=cache,id=hook-cargo-registry,target=/usr/local/cargo/registry,sharing=locked \
-    --mount=type=cache,id=hook-cargo-git,target=/usr/local/cargo/git,sharing=locked \
+RUN --mount=type=cache,id=nobe-cargo-registry,target=/usr/local/cargo/registry,sharing=locked \
+    --mount=type=cache,id=nobe-cargo-git,target=/usr/local/cargo/git,sharing=locked \
     cargo install cargo-chef --locked --version "${CARGO_CHEF_VERSION}"
 
 FROM backend-chef AS backend-planner
@@ -34,8 +34,8 @@ FROM backend-chef AS backend-deps
 WORKDIR /app
 ARG RUST_BUILD_PROFILE=release
 COPY --from=backend-planner /app/recipe.json recipe.json
-RUN --mount=type=cache,id=hook-cargo-registry,target=/usr/local/cargo/registry,sharing=locked \
-    --mount=type=cache,id=hook-cargo-git,target=/usr/local/cargo/git,sharing=locked \
+RUN --mount=type=cache,id=nobe-cargo-registry,target=/usr/local/cargo/registry,sharing=locked \
+    --mount=type=cache,id=nobe-cargo-git,target=/usr/local/cargo/git,sharing=locked \
     case "${RUST_BUILD_PROFILE}" in \
         release) cargo chef cook --release --recipe-path recipe.json --package hook_backend --package user --bins ;; \
         ci) cargo chef cook --profile ci --recipe-path recipe.json --package hook_backend --package user --bins ;; \
@@ -50,8 +50,8 @@ COPY apps/hook_backend apps/hook_backend
 COPY crates crates
 COPY --from=frontend /app/apps/hook_frontend/out apps/hook_frontend/out
 
-RUN --mount=type=cache,id=hook-cargo-registry,target=/usr/local/cargo/registry,sharing=locked \
-    --mount=type=cache,id=hook-cargo-git,target=/usr/local/cargo/git,sharing=locked \
+RUN --mount=type=cache,id=nobe-cargo-registry,target=/usr/local/cargo/registry,sharing=locked \
+    --mount=type=cache,id=nobe-cargo-git,target=/usr/local/cargo/git,sharing=locked \
     case "${RUST_BUILD_PROFILE}" in \
         release) profile_args="--release"; profile_dir="release" ;; \
         ci) profile_args="--profile ci"; profile_dir="ci" ;; \

@@ -6,6 +6,7 @@ on:
       - main
       - master
   pull_request:
+    types: [opened, synchronize, reopened]
   merge_group:
   workflow_dispatch:
 
@@ -184,7 +185,7 @@ jobs:
           platforms: linux/amd64
           build-args: |
             RUST_BUILD_PROFILE=ci
-          tags: ghcr.io/zzispp/hook:ci
+          tags: nobe:ci
           cache-from: type=gha,scope=ci-smoke
           cache-to: type=gha,mode=max,scope=ci-smoke
 
