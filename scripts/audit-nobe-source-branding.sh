@@ -19,7 +19,7 @@ if grep -RInE --binary-files=without-match \
 else
   status=$?
   if [[ "$status" -ne 1 ]]; then
-    echo "Source audit failed with ripgrep exit code $status." >&2
+    echo "Source audit failed with grep exit code $status." >&2
     exit "$status"
   fi
 fi
