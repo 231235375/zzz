@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ENV_FILE="${HOOK_CI_ENV_FILE:-.env.ci}"
-COMPOSE_PROJECT_NAME="hook-ci-smoke-${GITHUB_RUN_ID:-local}-${GITHUB_RUN_ATTEMPT:-1}"
+COMPOSE_PROJECT_NAME="nobe-ci-smoke-${GITHUB_RUN_ID:-local}-${GITHUB_RUN_ATTEMPT:-1}"
 OVERRIDE_FILE="$(mktemp)"
 
 load_env_file() {
@@ -20,12 +20,12 @@ load_env_file() {
 write_override_file() {
   cat > "$OVERRIDE_FILE" <<EOF
 services:
-  hook:
+  nobe:
     pull_policy: never
 volumes:
-  hook-postgres:
+  nobe-postgres:
     name: ${COMPOSE_PROJECT_NAME}-postgres
-  hook-redis:
+  nobe-redis:
     name: ${COMPOSE_PROJECT_NAME}-redis
 EOF
 }
@@ -46,13 +46,13 @@ wait_for_health() {
       cat /tmp/hook-ci-health.json
       return
     fi
-    echo "Waiting for Hook health endpoint (${attempt}/60): $health_url"
+    echo "Waiting for Nobe health endpoint (${attempt}/60): $health_url"
     sleep 2
   done
 
   compose ps
-  compose logs hook
-  echo "Hook health endpoint did not become ready: $health_url" >&2
+  compose logs nobe
+  echo "Nobe health endpoint did not become ready: $health_url" >&2
   exit 1
 }
 
