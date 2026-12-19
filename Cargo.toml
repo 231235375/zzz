@@ -1,6 +1,6 @@
 [workspace]
 members = [
-    "apps/hook_backend",
+    "apps/nobe_backend",
     "crates/api_token",
     "crates/captcha",
     "crates/card_code",
