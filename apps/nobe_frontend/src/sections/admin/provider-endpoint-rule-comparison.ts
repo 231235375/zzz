@@ -20,7 +20,7 @@ type NormalizedBodyRule = {
 };
 
 const ORIGINAL_PLACEHOLDER = '{{$original}}';
-const ORIGINAL_SENTINEL = '__HOOK_ORIGINAL__';
+const ORIGINAL_SENTINEL = '__NOBE_ORIGINAL__';
 
 export function headerRulesChanged(original?: HeaderRule[] | null, rules: EditableHeaderRule[] = []) {
   return JSON.stringify(original ?? null) !== JSON.stringify(editableHeaderRulesToApi(rules));
