@@ -65,7 +65,7 @@ Brand assets:
 Stable release tags publish the multi-arch image `ghcr.io/231235375/nobe`. `latest` points to the latest stable release, while `edge` and `nightly` point to the latest `main` build. This deployment starts PostgreSQL, Redis, and the prebuilt Nobe image, runs `migration up`, then serves the frontend and API from `http://127.0.0.1:5555`.
 
 ```bash
-git clone https://github.com/zzispp/Nobe.git
+git clone https://github.com/231235375/zzz.git
 cd Nobe
 NOBE_COMPOSE_FILES=docker-compose.prebuilt.yml ./deploy.sh
 ```
@@ -81,7 +81,7 @@ NOBE_IMAGE_TAG=v1.0.1 NOBE_COMPOSE_FILES=docker-compose.prebuilt.yml ./deploy.sh
 Useful commands:
 
 ```bash
-docker compose --env-file .env -f docker-compose.prebuilt.yml logs -f hook
+docker compose --env-file .env -f docker-compose.prebuilt.yml logs -f nobe
 docker compose --env-file .env -f docker-compose.prebuilt.yml ps
 docker compose --env-file .env -f docker-compose.prebuilt.yml down
 ```
@@ -103,7 +103,7 @@ NOBE_COMPOSE_FILES=docker-compose.prebuilt.yml ./update.sh
 Use source-build deployment when you want to build the image locally from this checkout. It compiles the embedded frontend and backend inside Docker, starts PostgreSQL and Redis, runs `migration up`, then serves the frontend and API from `http://127.0.0.1:5555`.
 
 ```bash
-git clone https://github.com/zzispp/Nobe.git
+git clone https://github.com/231235375/zzz.git
 cd Nobe
 ./deploy.sh
 ```
@@ -120,23 +120,23 @@ For source-build deployments, update with:
 
 GitHub Releases publish platform packages for Linux and macOS:
 
-- `hook-vX.Y.Z-linux-amd64.tar.gz`
-- `hook-vX.Y.Z-linux-arm64.tar.gz`
-- `hook-vX.Y.Z-macos-amd64.tar.gz`
-- `hook-vX.Y.Z-macos-arm64.tar.gz`
+- `nobe-vX.Y.Z-linux-amd64.tar.gz`
+- `nobe-vX.Y.Z-linux-arm64.tar.gz`
+- `nobe-vX.Y.Z-macos-amd64.tar.gz`
+- `nobe-vX.Y.Z-macos-arm64.tar.gz`
 - `install.sh`
 - `SHA256SUMS`
 
 These packages contain `hook_backend`, `generate_password_hash`, a binary deployment config template, and the license. They are useful when PostgreSQL and Redis are already managed outside Nobe. They do not start PostgreSQL or Redis.
 
 ```bash
-curl -fsSL https://github.com/zzispp/Nobe/releases/latest/download/install.sh | sudo bash
+curl -fsSL https://github.com/231235375/zzz/releases/latest/download/install.sh | sudo bash
 ```
 
 To install a specific version:
 
 ```bash
-curl -fsSL https://github.com/zzispp/Nobe/releases/download/v0.1.0/install.sh | sudo bash -s -- --version v0.1.0
+curl -fsSL https://github.com/231235375/zzz/releases/download/v0.1.0/install.sh | sudo bash -s -- --version v0.1.0
 ```
 
 The installer downloads the current platform package, verifies it against `SHA256SUMS`, installs it under `/opt/nobe/releases/<version>`, updates `/opt/nobe/current`, writes `/etc/nobe/config.example.yaml`, and creates `/etc/nobe/config.yaml` when it does not already exist. Edit `/etc/nobe/config.yaml`, then run:
