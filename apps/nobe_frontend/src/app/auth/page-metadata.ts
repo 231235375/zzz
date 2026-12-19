@@ -12,7 +12,7 @@ import { fallbackLng, type LangCode } from 'src/locales/locales-config';
 
 const AUTH_NAMESPACE = 'auth';
 const AUTH_RESOURCE_PATH = '/api/i18n/resources';
-const STATIC_AUTH_RESOURCE_DIR = '../hook_backend/src/migration/defaults/i18n';
+const STATIC_AUTH_RESOURCE_DIR = '../nobe_backend/src/migration/defaults/i18n';
 
 const STATIC_AUTH_RESOURCE_FILES: Record<LangCode, string> = {
   cn: 'auth.cn.json',
