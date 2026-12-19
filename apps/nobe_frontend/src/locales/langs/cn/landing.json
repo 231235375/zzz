@@ -312,7 +312,7 @@
       "sourceBuild": "源码构建"
     },
     "copyCommand": "复制命令",
-    "hint": "默认使用 ghcr.io/zzispp/hook:latest；需要本机编译时可切换源码构建。"
+    "hint": "The default path builds Nobe directly from the repository with Docker Compose."
   },
   "providers": {
     "title": "支持的模型渠道与生态集成",
