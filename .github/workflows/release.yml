@@ -147,7 +147,7 @@ jobs:
         env:
           NOBE_RELEASE_VERSION: ${{ needs.preflight.outputs.tag }}
           NOBE_RELEASE_PLATFORM: ${{ matrix.platform }}
-          HOOK_RELEASE_TARGET: ${{ matrix.target }}
+          NOBE_RELEASE_TARGET: ${{ matrix.target }}
         run: scripts/package-release.sh
 
       - name: Upload release package
