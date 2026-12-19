@@ -52,6 +52,9 @@ scanned=0
 moved=0
 collisions=0
 failed=0
+key_file="$(mktemp)"
+trap 'rm -f "$key_file"' EXIT
+"$REDIS_CLI" --raw --scan --pattern "$OLD_PREFIX:*" > "$key_file"
 
 while IFS= read -r source_key; do
   [[ -n "$source_key" ]] || continue
@@ -76,7 +79,7 @@ while IFS= read -r source_key; do
     printf 'FAILED %s -> %s\n' "$source_key" "$destination_key" >&2
     failed=$((failed + 1))
   fi
-done < <("$REDIS_CLI" --raw --scan --pattern "$OLD_PREFIX:*")
+done < "$key_file"
 
 printf 'Scanned: %d; moved: %d; collisions: %d; failed: %d\n' "$scanned" "$moved" "$collisions" "$failed"
 
