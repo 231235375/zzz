@@ -71,7 +71,7 @@ export const BODY_NAME_STYLE_OPTIONS = [
 ] satisfies Array<{ value: BodyRuleNameStyle; label: string }>;
 
 const ORIGINAL_PLACEHOLDER = '{{$original}}';
-const ORIGINAL_SENTINEL = '__HOOK_ORIGINAL__';
+const ORIGINAL_SENTINEL = '__NOBE_ORIGINAL__';
 
 export function emptyHeaderRule(action: HeaderRuleAction = 'set'): EditableHeaderRule {
   return { action, key: '', value: '', from: '', to: '', condition: null };
