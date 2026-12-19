@@ -50,7 +50,7 @@ jobs:
         run: cargo fmt --all --check
 
       - name: Check backend
-        run: cargo check -p hook_backend
+        run: cargo check -p nobe_backend
 
       - name: Lint workspace
         run: just lint
@@ -59,7 +59,7 @@ jobs:
         run: cargo test --workspace --all-targets --no-run
 
       - name: Test backend crate
-        run: timeout 60s cargo test -p hook_backend --all-targets
+        run: timeout 60s cargo test -p nobe_backend --all-targets
 
   frontend:
     name: Frontend
@@ -160,17 +160,17 @@ jobs:
       - name: Validate Docker Compose config
         run: |
           cat > .env.ci <<'EOF'
-          HOOK_PORT=15555
-          HOOK_IMAGE_TAG=ci
-          POSTGRES_DB=hook
-          POSTGRES_USER=hook
+          NOBE_PORT=15555
+          NOBE_IMAGE_TAG=ci
+          POSTGRES_DB=nobe
+          POSTGRES_USER=nobe
           POSTGRES_PASSWORD=ci-postgres-password
-          HOOK_LOG_LEVEL=info
-          HOOK_ADMIN_USERNAME=admin
-          HOOK_ADMIN_EMAIL=admin@example.com
-          HOOK_ADMIN_PASSWORD_B64=YWRtaW4tcGFzc3dvcmQtMTIz
-          HOOK_JWT_SECRET=ci-jwt-secret-with-enough-length-for-validation
-          HOOK_PROVIDER_KEY_SECRET=ci-provider-key-secret-with-enough-length
+          NOBE_LOG_LEVEL=info
+          NOBE_ADMIN_USERNAME=admin
+          NOBE_ADMIN_EMAIL=admin@example.com
+          NOBE_ADMIN_PASSWORD_B64=YWRtaW4tcGFzc3dvcmQtMTIz
+          NOBE_JWT_SECRET=ci-jwt-secret-with-enough-length-for-validation
+          NOBE_PROVIDER_KEY_SECRET=ci-provider-key-secret-with-enough-length
           EOF
           docker compose --env-file .env.ci config >/dev/null
           docker compose --env-file .env.ci -f docker-compose.prebuilt.yml config >/dev/null
