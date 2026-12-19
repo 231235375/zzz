@@ -99,7 +99,7 @@ jobs:
         env:
           POSTGRES_DB: nobe_ci
           POSTGRES_USER: nobe
-          POSTGRES_PASSWORD: hook_ci_password
+          POSTGRES_PASSWORD: nobe_ci_password
         ports:
           - 5432:5432
         options: >-
