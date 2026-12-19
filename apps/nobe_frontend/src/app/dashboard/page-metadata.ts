@@ -18,7 +18,7 @@ import {
 
 const ADMIN_NAMESPACE = 'admin';
 const ADMIN_RESOURCE_PATH = '/api/i18n/resources';
-const STATIC_ADMIN_RESOURCE_DIR = '../hook_backend/src/migration/defaults/i18n';
+const STATIC_ADMIN_RESOURCE_DIR = '../nobe_backend/src/migration/defaults/i18n';
 const DASHBOARD_TITLE_KEY = 'nav.dashboard';
 
 const STATIC_ADMIN_RESOURCE_FILES: Record<LangCode, string> = {
