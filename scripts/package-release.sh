@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-VERSION="${HOOK_RELEASE_VERSION:?HOOK_RELEASE_VERSION is required}"
+VERSION="${NOBE_RELEASE_VERSION:?NOBE_RELEASE_VERSION is required}"
 PLATFORM="${HOOK_RELEASE_PLATFORM:?HOOK_RELEASE_PLATFORM is required}"
 TARGET="${HOOK_RELEASE_TARGET:?HOOK_RELEASE_TARGET is required}"
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
