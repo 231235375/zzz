@@ -1610,7 +1610,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "hook_backend"
+name = "nobe_backend"
 version = "1.0.2"
 dependencies = [
  "api_token",
