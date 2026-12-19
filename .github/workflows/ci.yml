@@ -187,6 +187,8 @@ jobs:
           push: false
           platforms: linux/amd64
           tags: nobe:local
+          build-args: |
+            RUST_BUILD_PROFILE=ci
           cache-from: type=gha,scope=ci-smoke
           cache-to: type=gha,mode=max,scope=ci-smoke
 
