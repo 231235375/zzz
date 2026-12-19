@@ -139,12 +139,12 @@ pub async fn serve(settings: Settings, mode: ServeMode) -> BackendResult<()> {
     }
 
     let bind_addr = settings.bind_addr();
-    hook_tracing::info_with_fields!("backend starting", addr = bind_addr);
+    nobe_tracing::info_with_fields!("backend starting", addr = bind_addr);
 
     let state = build_app_state(&settings).await?;
     let app = create_app(state, mode);
     let listener = TcpListener::bind(&bind_addr).await?;
-    hook_tracing::info_with_fields!("backend listening", addr = bind_addr);
+    nobe_tracing::info_with_fields!("backend listening", addr = bind_addr);
     axum::serve(listener, app.into_make_service_with_connect_info::<SocketAddr>()).await?;
     Ok(())
 }
