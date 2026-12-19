@@ -18,16 +18,16 @@ Docker Compose Source Build remains the recommended first deployment path when y
 ## Install From GitHub Release
 
 ```bash
-curl -fsSL https://github.com/zzispp/Nobe/releases/latest/download/install.sh | sudo bash
+curl -fsSL https://github.com/231235375/zzz/releases/latest/download/install.sh | sudo bash
 ```
 
 To install a specific version:
 
 ```bash
-curl -fsSL https://github.com/zzispp/Nobe/releases/download/v0.1.0/install.sh | sudo bash -s -- --version v0.1.0
+curl -fsSL https://github.com/231235375/zzz/releases/download/v0.1.0/install.sh | sudo bash -s -- --version v0.1.0
 ```
 
-The installer downloads the platform package, verifies it against `SHA256SUMS`, installs it under `/opt/nobe/releases/<version>`, updates `/opt/nobe/current`, and creates `/etc/nobe/config.yaml` when it does not already exist.
+The installer downloads the platform package, verifies it against `SHA256SUMS`, installs it under `/www/wwwroot/nobe/releases/<version>`, updates `/www/wwwroot/nobe/current`, and creates `/etc/nobe/config.yaml` when it does not already exist.
 
 ## Configure
 
@@ -36,7 +36,7 @@ Edit `/etc/nobe/config.yaml` after installation.
 Generate an admin password hash:
 
 ```bash
-/opt/nobe/current/bin/generate_password_hash "your-password"
+/www/wwwroot/nobe/current/bin/generate_password_hash "your-password"
 ```
 
 Set these values before starting Nobe:
@@ -52,6 +52,6 @@ Set these values before starting Nobe:
 ## Run
 
 ```bash
-/opt/nobe/current/bin/hook_backend --config /etc/nobe/config.yaml migration up
-/opt/nobe/current/bin/hook_backend --config /etc/nobe/config.yaml
+/www/wwwroot/nobe/current/bin/hook_backend --config /etc/nobe/config.yaml migration up
+/www/wwwroot/nobe/current/bin/hook_backend --config /etc/nobe/config.yaml
 ```
