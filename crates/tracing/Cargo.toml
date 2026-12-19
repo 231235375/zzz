@@ -1,5 +1,5 @@
 [package]
-name = "nobe_tracing
+name = "nobe_tracing"
 version.workspace = true
 edition.workspace = true
 
