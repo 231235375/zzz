@@ -12,7 +12,7 @@ COPY apps/hook_frontend/package.json apps/hook_frontend/package.json
 RUN pnpm install --frozen-lockfile
 
 COPY apps/hook_frontend apps/hook_frontend
-COPY apps/hook_backend/src/migration/defaults/i18n apps/hook_backend/src/migration/defaults/i18n
+COPY apps/nobe_backend/src/migration/defaults/i18n apps/nobe_backend/src/migration/defaults/i18n
 RUN BUILD_STATIC_EXPORT=true pnpm --filter hook_frontend build
 
 FROM rust:1-bookworm AS backend-chef
@@ -26,7 +26,7 @@ RUN --mount=type=cache,id=nobe-cargo-registry,target=/usr/local/cargo/registry,s
 FROM backend-chef AS backend-planner
 WORKDIR /app
 COPY Cargo.toml Cargo.lock ./
-COPY apps/hook_backend apps/hook_backend
+COPY apps/nobe_backend apps/nobe_backend
 COPY crates crates
 RUN cargo chef prepare --recipe-path recipe.json
 
@@ -37,8 +37,8 @@ COPY --from=backend-planner /app/recipe.json recipe.json
 RUN --mount=type=cache,id=nobe-cargo-registry,target=/usr/local/cargo/registry,sharing=locked \
     --mount=type=cache,id=nobe-cargo-git,target=/usr/local/cargo/git,sharing=locked \
     case "${RUST_BUILD_PROFILE}" in \
-        release) cargo chef cook --release --recipe-path recipe.json --package hook_backend --package user --bins ;; \
-        ci) cargo chef cook --profile ci --recipe-path recipe.json --package hook_backend --package user --bins ;; \
+        release) cargo chef cook --release --recipe-path recipe.json --package nobe_backend --package user --bins ;; \
+        ci) cargo chef cook --profile ci --recipe-path recipe.json --package nobe_backend --package user --bins ;; \
         *) echo "Unsupported RUST_BUILD_PROFILE: ${RUST_BUILD_PROFILE}" >&2; exit 1 ;; \
     esac
 
@@ -46,7 +46,7 @@ FROM backend-deps AS backend
 WORKDIR /app
 ARG RUST_BUILD_PROFILE=release
 COPY Cargo.toml Cargo.lock ./
-COPY apps/hook_backend apps/hook_backend
+COPY apps/nobe_backend apps/nobe_backend
 COPY crates crates
 COPY --from=frontend /app/apps/hook_frontend/out apps/hook_frontend/out
 
@@ -57,9 +57,9 @@ RUN --mount=type=cache,id=nobe-cargo-registry,target=/usr/local/cargo/registry,s
         ci) profile_args="--profile ci"; profile_dir="ci" ;; \
         *) echo "Unsupported RUST_BUILD_PROFILE: ${RUST_BUILD_PROFILE}" >&2; exit 1 ;; \
     esac \
-    && cargo build ${profile_args} --package hook_backend --package user --bins \
+    && cargo build ${profile_args} --package nobe_backend --package user --bins \
     && mkdir -p /app/dist-bin \
-    && cp "target/${profile_dir}/hook_backend" /app/dist-bin/hook_backend \
+    && cp "target/${profile_dir}/nobe_backend" /app/dist-bin/nobe_backend \
     && cp "target/${profile_dir}/generate_password_hash" /app/dist-bin/generate_password_hash
 
 FROM debian:bookworm-slim AS runtime
@@ -69,7 +69,7 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates curl \
     && rm -rf /var/lib/apt/lists/*
 
-COPY --from=backend /app/dist-bin/hook_backend /usr/local/bin/hook_backend
+COPY --from=backend /app/dist-bin/nobe_backend /usr/local/bin/nobe_backend
 COPY --from=backend /app/dist-bin/generate_password_hash /usr/local/bin/generate_password_hash
 COPY scripts/docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 
