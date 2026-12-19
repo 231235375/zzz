@@ -61,7 +61,7 @@ main() {
   write_override_file
   trap cleanup EXIT
 
-  compose up -d
+  compose up --no-build -d
   wait_for_health
 }
 
