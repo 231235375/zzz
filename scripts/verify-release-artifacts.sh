@@ -38,7 +38,7 @@ assert_required_assets() {
   require_asset "$release_json" "install.sh"
   require_asset "$release_json" "SHA256SUMS"
   for platform in "${PLATFORMS[@]}"; do
-    require_asset "$release_json" "hook-${RELEASE_TAG}-${platform}.tar.gz"
+    require_asset "$release_json" "nobe-${RELEASE_TAG}-${platform}.tar.gz"
   done
 }
 
