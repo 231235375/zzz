@@ -13,7 +13,7 @@ importers:
 
   .: {}
 
-  apps/hook_frontend:
+  apps/nobe_frontend:
     dependencies:
       '@emotion/cache':
         specifier: ^11.14.0
