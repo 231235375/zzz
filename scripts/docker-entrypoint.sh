@@ -2,17 +2,17 @@
 set -eu
 
 # NOBE_* is canonical; preserve compatibility with existing NOBE_* deployments.
-export NOBE_CONFIG_PATH="${NOBE_CONFIG_PATH:-${NOBE_CONFIG_PATH:-/app/config.yaml}}"
-export NOBE_SERVER_HOST="${NOBE_SERVER_HOST:-${NOBE_SERVER_HOST:-0.0.0.0}}"
-export NOBE_SERVER_PORT="${NOBE_SERVER_PORT:-${NOBE_SERVER_PORT:-5555}}"
-export NOBE_LOG_LEVEL="${NOBE_LOG_LEVEL:-${NOBE_LOG_LEVEL:-info}}"
-export NOBE_DATABASE_URL="${NOBE_DATABASE_URL:-${NOBE_DATABASE_URL:-}}"
-export NOBE_REDIS_URL="${NOBE_REDIS_URL:-${NOBE_REDIS_URL:-}}"
-export NOBE_JWT_SECRET="${NOBE_JWT_SECRET:-${NOBE_JWT_SECRET:-}}"
-export NOBE_PROVIDER_KEY_SECRET="${NOBE_PROVIDER_KEY_SECRET:-${NOBE_PROVIDER_KEY_SECRET:-}}"
-export NOBE_ADMIN_USERNAME="${NOBE_ADMIN_USERNAME:-${NOBE_ADMIN_USERNAME:-}}"
-export NOBE_ADMIN_EMAIL="${NOBE_ADMIN_EMAIL:-${NOBE_ADMIN_EMAIL:-}}"
-export NOBE_ADMIN_PASSWORD_B64="${NOBE_ADMIN_PASSWORD_B64:-${NOBE_ADMIN_PASSWORD_B64:-}}"
+export NOBE_CONFIG_PATH="${NOBE_CONFIG_PATH:-/app/config.yaml}"
+export NOBE_SERVER_HOST="${NOBE_SERVER_HOST:-0.0.0.0}"
+export NOBE_SERVER_PORT="${NOBE_SERVER_PORT:-5555}"
+export NOBE_LOG_LEVEL="${NOBE_LOG_LEVEL:-info}"
+export NOBE_DATABASE_URL="${NOBE_DATABASE_URL:-}"
+export NOBE_REDIS_URL="${NOBE_REDIS_URL:-}"
+export NOBE_JWT_SECRET="${NOBE_JWT_SECRET:-}"
+export NOBE_PROVIDER_KEY_SECRET="${NOBE_PROVIDER_KEY_SECRET:-}"
+export NOBE_ADMIN_USERNAME="${NOBE_ADMIN_USERNAME:-}"
+export NOBE_ADMIN_EMAIL="${NOBE_ADMIN_EMAIL:-}"
+export NOBE_ADMIN_PASSWORD_B64="${NOBE_ADMIN_PASSWORD_B64:-}"
 
 CONFIG_PATH="${NOBE_CONFIG_PATH:-/app/config.yaml}"
 SERVER_HOST="${NOBE_SERVER_HOST:-0.0.0.0}"
@@ -53,9 +53,9 @@ database:
   scheme: "postgres"
   host: "postgres"
   port: 5432
-  username: "hook"
+  username: "nobe"
   password:
-  name: "hook"
+  name: "nobe"
 
 jwt:
   secret: $(yaml_quote "$NOBE_JWT_SECRET")
@@ -169,7 +169,7 @@ redis:
   password:
   database:
   protocol: "resp3"
-  key_prefix: "hook"
+  key_prefix: "nobe"
   scheduling_snapshot_ttl_seconds: 3600
 
 tracing:
