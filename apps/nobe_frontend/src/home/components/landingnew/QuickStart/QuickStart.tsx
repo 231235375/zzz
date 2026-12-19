@@ -11,15 +11,15 @@ const METHODS: readonly DeployMethod[] = ['docker-compose', 'source-build'];
 
 const COMMANDS: Readonly<Record<DeployMethod, string>> = {
   'docker-compose': `git clone https://github.com/zzispp/Hook.git && cd Hook
-HOOK_COMPOSE_FILES=docker-compose.prebuilt.yml ./deploy.sh`,
+NOBE_COMPOSE_FILES=docker-compose.prebuilt.yml ./deploy.sh`,
   'source-build': `git clone https://github.com/zzispp/Hook.git && cd Hook
 pnpm install
 cp config/config.yaml config.yaml
 scripts/generate-password-hash.sh "your-password"
 # update config.yaml before running migrations
-cargo run -p hook_backend -- migration up
+cargo run -p nobe_backend -- migration up
 pnpm build:frontend:embedded
-cargo run -p hook_backend`,
+cargo run -p nobe_backend`,
 };
 
 const QuickStart = () => {
