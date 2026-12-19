@@ -54,7 +54,7 @@ impl Drop for AttemptCancelGuard {
         };
         tokio::spawn(async move {
             if let Err(error) = record_cancelled_attempt(input).await {
-                hook_tracing::warn_with_fields!("failed to record cancelled provider attempt", error = error);
+                nobe_tracing::warn_with_fields!("failed to record cancelled provider attempt", error = error);
             }
         });
     }
