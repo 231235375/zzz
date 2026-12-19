@@ -312,7 +312,7 @@
       "sourceBuild": "Source Build"
     },
     "copyCommand": "Copy command",
-    "hint": "The default path uses ghcr.io/zzispp/hook:latest; source build remains available when you need to compile locally."
+    "hint": "The default path builds Nobe directly from the repository with Docker Compose."
   },
   "providers": {
     "title": "Supported provider channels and ecosystem integrations",
