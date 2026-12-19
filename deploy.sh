@@ -7,7 +7,9 @@ COMPOSE_ARGS=()
 
 set_compose_args() {
   COMPOSE_ARGS=(--env-file "$ENV_FILE")
-  if [[ -n "${HOOK_COMPOSE_FILES:-}" ]]; then
+  if [[ -z "${HOOK_COMPOSE_FILES:-}" ]]; then
+    COMPOSE_ARGS+=(-f docker-compose.yml)
+  else
     local old_ifs="$IFS"
     local file
     IFS=':'
@@ -37,4 +39,4 @@ cd "$ROOT_DIR"
 create_env_if_missing
 deploy_hook
 
-echo "Hook is deployed."
+echo "Hook is deployed from this repository source."
