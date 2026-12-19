@@ -101,10 +101,7 @@ where
         .filter(global_models::Column::Id.eq(input.model_id.as_str()))
         .exec(connection)
         .await?;
-    if result.rows_affected == 0 {
-        return Ok(false);
-    }
-    Ok(true)
+    Ok(result.rows_affected != 0)
 }
 
 fn usage_count_expr(count: i64) -> Expr {
