@@ -146,7 +146,7 @@ jobs:
       - name: Package release asset
         env:
           NOBE_RELEASE_VERSION: ${{ needs.preflight.outputs.tag }}
-          HOOK_RELEASE_PLATFORM: ${{ matrix.platform }}
+          NOBE_RELEASE_PLATFORM: ${{ matrix.platform }}
           HOOK_RELEASE_TARGET: ${{ matrix.target }}
         run: scripts/package-release.sh
 
