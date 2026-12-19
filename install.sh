@@ -1,26 +1,26 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO="${HOOK_REPO:-zzispp/Hook}"
-VERSION="${HOOK_VERSION:-}"
-INSTALL_DIR="${HOOK_INSTALL_DIR:-/opt/hook}"
-CONFIG_DIR="${HOOK_CONFIG_DIR:-/etc/hook}"
-BIN_DIR="${HOOK_BIN_DIR:-/usr/local/bin}"
+REPO="${NOBE_REPO:-${HOOK_REPO:-231235375/zzz}}"
+VERSION="${NOBE_VERSION:-${HOOK_VERSION:-}}"
+INSTALL_DIR="${NOBE_INSTALL_DIR:-${HOOK_INSTALL_DIR:-/opt/nobe}}"
+CONFIG_DIR="${NOBE_CONFIG_DIR:-${HOOK_CONFIG_DIR:-/etc/nobe}}"
+BIN_DIR="${NOBE_BIN_DIR:-${HOOK_BIN_DIR:-/usr/local/bin}}"
 TMP_DIR=""
 
 usage() {
   cat <<'USAGE'
-Install or update Hook from GitHub Release assets.
+Install or update Nobe from GitHub Release assets.
 
 Usage:
-  install.sh [--version vX.Y.Z] [--repo owner/name] [--install-dir /opt/hook]
-             [--config-dir /etc/hook] [--bin-dir /usr/local/bin]
+  install.sh [--version vX.Y.Z] [--repo owner/name] [--install-dir /opt/nobe]
+             [--config-dir /etc/nobe] [--bin-dir /usr/local/bin]
 
 Environment variables:
   HOOK_VERSION      Release tag. Defaults to the latest GitHub Release.
   HOOK_REPO         GitHub repository. Defaults to zzispp/Hook.
-  HOOK_INSTALL_DIR  Install root. Defaults to /opt/hook.
-  HOOK_CONFIG_DIR   Config directory. Defaults to /etc/hook.
+  HOOK_INSTALL_DIR  Install root. Defaults to /opt/nobe.
+  HOOK_CONFIG_DIR   Config directory. Defaults to /etc/nobe.
   HOOK_BIN_DIR      Symlink directory. Defaults to /usr/local/bin.
 USAGE
 }
@@ -177,9 +177,9 @@ install_binary_links() {
 
 print_next_steps() {
   cat <<EOF
-Hook ${VERSION} is installed in ${INSTALL_DIR}/current.
+Nobe ${VERSION} is installed in ${INSTALL_DIR}/current.
 
-Before starting Hook, edit:
+Before starting Nobe, edit:
   ${CONFIG_DIR}/config.yaml
 
 Generate an admin password hash with:
@@ -210,12 +210,12 @@ main() {
   platform="${os}-${arch}"
   VERSION="$(resolve_version)"
   if [[ -z "$VERSION" ]]; then
-    echo "Could not resolve Hook release version" >&2
+    echo "Could not resolve Nobe release version" >&2
     exit 1
   fi
 
-  archive="hook-${VERSION}-${platform}.tar.gz"
-  package_name="hook-${VERSION}-${platform}"
+  archive="nobe-${VERSION}-${platform}.tar.gz"
+  package_name="nobe-${VERSION}-${platform}"
   TMP_DIR="$(mktemp -d)"
   trap cleanup EXIT
 
