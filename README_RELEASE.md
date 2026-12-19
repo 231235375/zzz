@@ -4,7 +4,7 @@ This package contains the Nobe backend binary with embedded frontend assets.
 
 ## Contents
 
-- `bin/hook_backend`: Nobe API server and embedded web UI.
+- `bin/nobe_backend`: Nobe API server and embedded web UI.
 - `bin/generate_password_hash`: helper for generating the initial admin password hash.
 - `config/config.example.yaml`: binary deployment configuration template.
 - `LICENSE`: MIT license.
@@ -52,6 +52,6 @@ Set these values before starting Nobe:
 ## Run
 
 ```bash
-/www/wwwroot/nobe/current/bin/hook_backend --config /etc/nobe/config.yaml migration up
-/www/wwwroot/nobe/current/bin/hook_backend --config /etc/nobe/config.yaml
+/www/wwwroot/nobe/current/bin/nobe_backend --config /etc/nobe/config.yaml migration up
+/www/wwwroot/nobe/current/bin/nobe_backend --config /etc/nobe/config.yaml
 ```
