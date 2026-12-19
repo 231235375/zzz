@@ -25,10 +25,7 @@ services:
       retries: 20
 
   nobe:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    image: nobe:local
+    image: ghcr.io/231235375/nobe:latest
     depends_on:
       postgres:
         condition: service_healthy
