@@ -273,13 +273,13 @@ async fn flush_loop(cache: LlmProxyCache) {
     loop {
         interval.tick().await;
         match cache.flush_usage_once().await {
-            Ok(report) if !report.is_empty() => hook_tracing::info_with_fields!(
+            Ok(report) if !report.is_empty() => nobe_tracing::info_with_fields!(
                 "llm proxy usage flush completed",
                 token_records = report.token_records,
                 model_records = report.model_records,
             ),
             Ok(_) => {}
-            Err(error) => hook_tracing::error("llm proxy usage flush failed", &error),
+            Err(error) => nobe_tracing::error("llm proxy usage flush failed", &error),
         }
     }
 }
