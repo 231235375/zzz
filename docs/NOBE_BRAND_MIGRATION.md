@@ -48,7 +48,7 @@ Redis keys must be moved in the same logical Redis database. The migration must:
 - be safe to rerun after interruption;
 - retain a backup/snapshot until application verification succeeds.
 
-Do not use `FLUSHDB`, `FLUSHALL`, or wildcard deletion. If a destination key already exists, investigate the collision instead of overwriting either value.
+Do not use `FLUSHDB`, `FLUSHALL`, or wildcard deletion. If a destination key already exists, investigate the collision instead of overwriting either value. Example: `bash scripts/migrate-redis-prefix.sh` for dry run, then `bash scripts/migrate-redis-prefix.sh --apply` after stopping writers and taking a Redis backup.
 
 ## Migration-ledger and table policy
 
