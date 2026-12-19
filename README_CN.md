@@ -50,7 +50,7 @@ Nobe 是一个 Rust 与 pnpm monorepo，用于构建 AI API 网关、用户控�
 ├── config/config.yaml     # 默认本地配置
 ├── Dockerfile             # 多阶段镜像，内嵌前端静态产物
 ├── docker-compose.yml     # PostgreSQL、Redis 和 Nobe 源码构建部署
-├── docker-compose.prebuilt.yml # PostgreSQL、Redis 和 GHCR 镜像部署
+├── docker-compose.prebuilt.yml # 备用 Docker Compose 配置
 ├── deploy.sh              # Docker Compose 一键部署脚本
 ├── install.sh             # GitHub Release 二进制包安装脚本
 ├── update.sh              # Docker Compose 一键更新脚本
@@ -66,44 +66,6 @@ Nobe 是一个 Rust 与 pnpm monorepo，用于构建 AI API 网关、用户控�
 - `apps/nobe_frontend/public/logo/logo-icon.svg`：icon 版本。
 
 ## 部署
-
-### Docker Compose（推荐：预构建 GHCR 镜像）
-
-稳定版 tag 会发布多架构镜像 `ghcr.io/231235375/nobe`。`latest`、`edge` 和 `nightly` 均指向最新 `main` 构建，版本 tag 单独发布。这个部署方式会启动 PostgreSQL、Redis 和预构建 Nobe 镜像，执行 `migration up`，然后在 `http://127.0.0.1:5555` 提供前端和 API。
-
-```bash
-git clone https://github.com/231235375/zzz.git /www/wwwroot/nobe
-cd /www/wwwroot/nobe
-NOBE_COMPOSE_FILES=docker-compose.prebuilt.yml ./deploy.sh
-```
-
-`./deploy.sh` 首次运行会创建 `.env`，要求输入管理员用户名、邮箱和密码，然后启动 Docker Compose。PostgreSQL 密码、JWT secret、provider key 加密密钥会自动生成。PostgreSQL 和 Redis 的运行数据保存在 `nobe-postgres` 与 `nobe-redis` Docker named volumes。
-
-如果要固定到某个已发布镜像 tag，可设置 `NOBE_IMAGE_TAG`：
-
-```bash
-NOBE_IMAGE_TAG=v1.0.1 NOBE_COMPOSE_FILES=docker-compose.prebuilt.yml ./deploy.sh
-```
-
-常用部署命令：
-
-```bash
-docker compose --env-file .env -f docker-compose.prebuilt.yml logs -f nobe
-docker compose --env-file .env -f docker-compose.prebuilt.yml ps
-docker compose --env-file .env -f docker-compose.prebuilt.yml down
-```
-
-`docker compose down` 只停止容器，不删除 named volumes。只有明确要删除部署数据时才执行 `docker compose down -v`。
-
-### 一键更新
-
-预构建镜像 Docker Compose 部署后，可在部署目录直接执行：
-
-```bash
-NOBE_COMPOSE_FILES=docker-compose.prebuilt.yml ./update.sh
-```
-
-`update.sh` 会拉取最新的 `ghcr.io/231235375/nobe:${NOBE_IMAGE_TAG:-latest}` 镜像，拉取 PostgreSQL 和 Redis 基础镜像，并重建容器。它不会删除 Docker named volumes。
 
 ### Docker Compose Source Build
 
