@@ -35,19 +35,19 @@ services:
       redis:
         condition: service_healthy
     environment:
-      HOOK_CONFIG_PATH: /app/config.yaml
-      HOOK_SERVER_HOST: 0.0.0.0
-      HOOK_SERVER_PORT: 5555
-      HOOK_DATABASE_URL: postgres://${POSTGRES_USER:-hook}:${POSTGRES_PASSWORD:?Run ./scripts/create-docker-env.sh first}@postgres:5432/${POSTGRES_DB:-hook}
-      HOOK_REDIS_URL: redis://redis:6379?protocol=resp3
-      HOOK_JWT_SECRET: ${HOOK_JWT_SECRET:?Run ./scripts/create-docker-env.sh first}
-      HOOK_PROVIDER_KEY_SECRET: ${HOOK_PROVIDER_KEY_SECRET:?Run ./scripts/create-docker-env.sh first}
-      HOOK_ADMIN_USERNAME: ${HOOK_ADMIN_USERNAME:?Run ./scripts/create-docker-env.sh first}
-      HOOK_ADMIN_EMAIL: ${HOOK_ADMIN_EMAIL:?Run ./scripts/create-docker-env.sh first}
-      HOOK_ADMIN_PASSWORD_B64: ${HOOK_ADMIN_PASSWORD_B64:?Run ./scripts/create-docker-env.sh first}
-      HOOK_LOG_LEVEL: ${HOOK_LOG_LEVEL:-info}
+      NOBE_CONFIG_PATH: ${NOBE_CONFIG_PATH:-${HOOK_CONFIG_PATH:-/app/config.yaml}}
+      NOBE_SERVER_HOST: ${NOBE_SERVER_HOST:-${HOOK_SERVER_HOST:-0.0.0.0}}
+      NOBE_SERVER_PORT: ${NOBE_SERVER_PORT:-${HOOK_SERVER_PORT:-5555}}
+      NOBE_DATABASE_URL: ${NOBE_DATABASE_URL:-${HOOK_DATABASE_URL:-postgres://${POSTGRES_USER:-hook}:${POSTGRES_PASSWORD:?Run ./scripts/create-docker-env.sh first}@postgres:5432/${POSTGRES_DB:-hook}}}
+      NOBE_REDIS_URL: ${NOBE_REDIS_URL:-${HOOK_REDIS_URL:-redis://redis:6379?protocol=resp3}}
+      NOBE_JWT_SECRET: ${NOBE_JWT_SECRET:-${HOOK_JWT_SECRET:?Run ./scripts/create-docker-env.sh first}}
+      NOBE_PROVIDER_KEY_SECRET: ${NOBE_PROVIDER_KEY_SECRET:-${HOOK_PROVIDER_KEY_SECRET:?Run ./scripts/create-docker-env.sh first}}
+      NOBE_ADMIN_USERNAME: ${NOBE_ADMIN_USERNAME:-${HOOK_ADMIN_USERNAME:?Run ./scripts/create-docker-env.sh first}}
+      NOBE_ADMIN_EMAIL: ${NOBE_ADMIN_EMAIL:-${HOOK_ADMIN_EMAIL:?Run ./scripts/create-docker-env.sh first}}
+      NOBE_ADMIN_PASSWORD_B64: ${NOBE_ADMIN_PASSWORD_B64:-${HOOK_ADMIN_PASSWORD_B64:?Run ./scripts/create-docker-env.sh first}}
+      NOBE_LOG_LEVEL: ${NOBE_LOG_LEVEL:-${HOOK_LOG_LEVEL:-info}}
     ports:
-      - "${HOOK_PORT:-5555}:5555"
+      - "${NOBE_PORT:-${HOOK_PORT:-5555}}:5555"
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://127.0.0.1:5555/health"]
