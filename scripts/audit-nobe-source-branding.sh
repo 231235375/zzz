@@ -7,10 +7,13 @@ set -euo pipefail
 ROOTS=(apps/nobe_backend/src apps/nobe_frontend/src crates)
 PATTERN='HOOK_[A-Z0-9_]+|hook_(backend|frontend|tracing)|hook-(backend|frontend|tracing)|/opt/hook(-[[:alnum:]_-]+)?([^[:alnum:]_-]|$)|/www/wwwroot/hook(-[[:alnum:]_-]+)?([^[:alnum:]_-]|$)|/etc/hook(-[[:alnum:]_-]+)?([^[:alnum:]_-]|$)|ghcr\.io'
 
-if rg --line-number --no-heading --hidden --ignore-case \
-  --glob '!**/.git/**' \
-  --glob '*.{rs,ts,tsx,js,jsx,mjs,cjs,json,toml,yml,yaml,md,sql,css,scss,html,sh,txt,xml,svg,po}' \
-  "$PATTERN" "${ROOTS[@]}"; then
+if grep -RInE --binary-files=without-match \
+  --include='*.rs' --include='*.ts' --include='*.tsx' --include='*.js' \
+  --include='*.jsx' --include='*.mjs' --include='*.cjs' --include='*.json' \
+  --include='*.toml' --include='*.yml' --include='*.yaml' --include='*.md' \
+  --include='*.sql' --include='*.css' --include='*.scss' --include='*.html' \
+  --include='*.sh' --include='*.txt' --include='*.xml' --include='*.svg' \
+  --include='*.po' -E "$PATTERN" "${ROOTS[@]}"; then
   echo "Legacy Hook branding remains in source; see matches above." >&2
   exit 1
 else
