@@ -11,13 +11,6 @@ CONTENT_PATTERN='HOOK_[A-Z0-9_]+|hook_(backend|frontend|tracing)|hook_api_[a-z0-
 
 echo "Auditing all Git-tracked text files for legacy Nobe branding..."
 set +e
-git grep --no-index -nI -E "$CONTENT_PATTERN" -- 2>/dev/null
-content_status=$?
-set -e
-# --no-index is not appropriate for a tracked-file audit; use git grep against
-# the index so ignored/untracked build output is excluded and every tracked file
-# is included.
-set +e
 git grep -nI -E "$CONTENT_PATTERN" --
 content_status=$?
 set -e
