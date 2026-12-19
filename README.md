@@ -42,7 +42,7 @@ Users call Nobe with Nobe-issued tokens through `/v1` or `/v1beta`. Nobe routes 
 ├── crates/                # Shared Rust domain modules
 ├── config/config.yaml     # Default local config
 ├── Dockerfile             # Multi-stage image with embedded frontend assets
-├── docker-compose.yml     # PostgreSQL, Redis, and Hook source-build deployment
+├── docker-compose.yml     # PostgreSQL, Redis, and Nobe source-build deployment
 ├── docker-compose.prebuilt.yml # PostgreSQL, Redis, and GHCR image deployment
 ├── deploy.sh              # One-command Docker Compose deployment
 ├── install.sh             # GitHub Release binary package installer
@@ -62,20 +62,20 @@ Brand assets:
 
 ### Docker Compose (Recommended: Prebuilt GHCR Image)
 
-Stable release tags publish the multi-arch image `ghcr.io/zzispp/hook`. `latest` points to the latest stable release, while `edge` and `nightly` point to the latest `main` build. This deployment starts PostgreSQL, Redis, and the prebuilt Hook image, runs `migration up`, then serves the frontend and API from `http://127.0.0.1:5555`.
+Stable release tags publish the multi-arch image `ghcr.io/231235375/nobe`. `latest` points to the latest stable release, while `edge` and `nightly` point to the latest `main` build. This deployment starts PostgreSQL, Redis, and the prebuilt Nobe image, runs `migration up`, then serves the frontend and API from `http://127.0.0.1:5555`.
 
 ```bash
-git clone https://github.com/zzispp/Hook.git
-cd Hook
-HOOK_COMPOSE_FILES=docker-compose.prebuilt.yml ./deploy.sh
+git clone https://github.com/zzispp/Nobe.git
+cd Nobe
+NOBE_COMPOSE_FILES=docker-compose.prebuilt.yml ./deploy.sh
 ```
 
-`./deploy.sh` creates `.env` on first run, asks for the administrator username, email, and password, then starts Docker Compose. PostgreSQL password, JWT secret, and provider key encryption secret are generated automatically. PostgreSQL and Redis runtime data is stored in the `hook-postgres` and `hook-redis` Docker named volumes.
+`./deploy.sh` creates `.env` on first run, asks for the administrator username, email, and password, then starts Docker Compose. PostgreSQL password, JWT secret, and provider key encryption secret are generated automatically. PostgreSQL and Redis runtime data is stored in the `nobe-postgres` and `nobe-redis` Docker named volumes.
 
-To pin a published image tag instead of `latest`, set `HOOK_IMAGE_TAG`:
+To pin a published image tag instead of `latest`, set `NOBE_IMAGE_TAG`:
 
 ```bash
-HOOK_IMAGE_TAG=v1.0.1 HOOK_COMPOSE_FILES=docker-compose.prebuilt.yml ./deploy.sh
+NOBE_IMAGE_TAG=v1.0.1 NOBE_COMPOSE_FILES=docker-compose.prebuilt.yml ./deploy.sh
 ```
 
 Useful commands:
@@ -93,18 +93,18 @@ docker compose --env-file .env -f docker-compose.prebuilt.yml down
 After prebuilt-image Docker Compose deployment, run this command in the deployment directory:
 
 ```bash
-HOOK_COMPOSE_FILES=docker-compose.prebuilt.yml ./update.sh
+NOBE_COMPOSE_FILES=docker-compose.prebuilt.yml ./update.sh
 ```
 
-`update.sh` pulls the newest `ghcr.io/zzispp/hook:${HOOK_IMAGE_TAG:-latest}` image, pulls PostgreSQL and Redis base images, and recreates the containers. It does not delete Docker named volumes.
+`update.sh` pulls the newest `ghcr.io/231235375/nobe:${NOBE_IMAGE_TAG:-latest}` image, pulls PostgreSQL and Redis base images, and recreates the containers. It does not delete Docker named volumes.
 
 ### Docker Compose Source Build
 
 Use source-build deployment when you want to build the image locally from this checkout. It compiles the embedded frontend and backend inside Docker, starts PostgreSQL and Redis, runs `migration up`, then serves the frontend and API from `http://127.0.0.1:5555`.
 
 ```bash
-git clone https://github.com/zzispp/Hook.git
-cd Hook
+git clone https://github.com/zzispp/Nobe.git
+cd Nobe
 ./deploy.sh
 ```
 
@@ -114,7 +114,7 @@ For source-build deployments, update with:
 ./update.sh
 ```
 
-`update.sh` runs `git pull --ff-only`, pulls build-independent service images, rebuilds the Hook image from the current source tree, and recreates the containers. It does not delete Docker named volumes.
+`update.sh` runs `git pull --ff-only`, pulls build-independent service images, rebuilds the Nobe image from the current source tree, and recreates the containers. It does not delete Docker named volumes.
 
 ### GitHub Release Binary Packages
 
@@ -127,24 +127,24 @@ GitHub Releases publish platform packages for Linux and macOS:
 - `install.sh`
 - `SHA256SUMS`
 
-These packages contain `hook_backend`, `generate_password_hash`, a binary deployment config template, and the license. They are useful when PostgreSQL and Redis are already managed outside Hook. They do not start PostgreSQL or Redis.
+These packages contain `hook_backend`, `generate_password_hash`, a binary deployment config template, and the license. They are useful when PostgreSQL and Redis are already managed outside Nobe. They do not start PostgreSQL or Redis.
 
 ```bash
-curl -fsSL https://github.com/zzispp/Hook/releases/latest/download/install.sh | sudo bash
+curl -fsSL https://github.com/zzispp/Nobe/releases/latest/download/install.sh | sudo bash
 ```
 
 To install a specific version:
 
 ```bash
-curl -fsSL https://github.com/zzispp/Hook/releases/download/v0.1.0/install.sh | sudo bash -s -- --version v0.1.0
+curl -fsSL https://github.com/zzispp/Nobe/releases/download/v0.1.0/install.sh | sudo bash -s -- --version v0.1.0
 ```
 
-The installer downloads the current platform package, verifies it against `SHA256SUMS`, installs it under `/opt/hook/releases/<version>`, updates `/opt/hook/current`, writes `/etc/hook/config.example.yaml`, and creates `/etc/hook/config.yaml` when it does not already exist. Edit `/etc/hook/config.yaml`, then run:
+The installer downloads the current platform package, verifies it against `SHA256SUMS`, installs it under `/opt/nobe/releases/<version>`, updates `/opt/nobe/current`, writes `/etc/nobe/config.example.yaml`, and creates `/etc/nobe/config.yaml` when it does not already exist. Edit `/etc/nobe/config.yaml`, then run:
 
 ```bash
-/opt/hook/current/bin/generate_password_hash "your-password"
-/opt/hook/current/bin/hook_backend --config /etc/hook/config.yaml migration up
-/opt/hook/current/bin/hook_backend --config /etc/hook/config.yaml
+/opt/nobe/current/bin/generate_password_hash "your-password"
+/opt/nobe/current/bin/hook_backend --config /etc/nobe/config.yaml migration up
+/opt/nobe/current/bin/hook_backend --config /etc/nobe/config.yaml
 ```
 
 ### Source Build Without Docker
@@ -187,7 +187,7 @@ NEXT_PUBLIC_SERVER_URL=http://127.0.0.1:5555 pnpm build:backend:embedded
 NEXT_PUBLIC_SERVER_URL=http://127.0.0.1:5555 pnpm start:embedded
 ```
 
-Important config keys include `server.*`, `database.*`, `redis.*`, `jwt.secret`, `security.provider_key_secret`, `admin.*`, `auth.*`, `tracing.log_level`, `NEXT_PUBLIC_SERVER_URL`, and `HOOK_BACKEND_URL`.
+Important config keys include `server.*`, `database.*`, `redis.*`, `jwt.secret`, `security.provider_key_secret`, `admin.*`, `auth.*`, `tracing.log_level`, `NEXT_PUBLIC_SERVER_URL`, and `NOBE_BACKEND_URL`.
 
 Migration commands:
 
@@ -221,7 +221,7 @@ pnpm build:frontend
 
 ## Acknowledgments
 
-Hook references and is inspired by the following open-source projects:
+Nobe references and is inspired by the following open-source projects:
 
 - [looplj/axonhub](https://github.com/looplj/axonhub)
 - [fawney19/Aether](https://github.com/fawney19/Aether)
@@ -229,4 +229,4 @@ Hook references and is inspired by the following open-source projects:
 
 ## License
 
-Hook is released under the [MIT License](./LICENSE).
+Nobe is released under the [MIT License](./LICENSE).
