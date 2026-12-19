@@ -140,7 +140,7 @@ jobs:
 
       - name: Build release binaries
         run: |
-          cargo build --release -p hook_backend --target "${{ matrix.target }}"
+          cargo build --release -p nobe_backend --target "${{ matrix.target }}"
           cargo build --release -p user --bin generate_password_hash --target "${{ matrix.target }}"
 
       - name: Package release asset
