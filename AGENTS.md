@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-This is a Rust and pnpm monorepo. Rust workspace members live in `apps/nobe_backend` and `crates/*`; shared domain modules are split into `crates/config`, `crates/constants`, `crates/storage`, `crates/types`, and `crates/user`. Frontend packages are declared in `pnpm-workspace.yaml`: `apps/hook_frontend` contains the Next.js UI. Static assets belong under each app's `public/` directory, and environment-style YAML configuration is stored in `config/`.
+This is a Rust and pnpm monorepo. Rust workspace members live in `apps/nobe_backend` and `crates/*`; shared domain modules are split into `crates/config`, `crates/constants`, `crates/storage`, `crates/types`, and `crates/user`. Frontend packages are declared in `pnpm-workspace.yaml`: `apps/nobe_frontend` contains the Next.js UI. Static assets belong under each app's `public/` directory, and environment-style YAML configuration is stored in `config/`.
 
 ## Build, Test, and Development Commands
 
@@ -21,7 +21,7 @@ TypeScript uses Prettier with 2-space indentation, semicolons, single quotes, `p
 
 ## I18n Guidelines
 
-Admin UI copy is backend-controlled. Do not add or restore frontend `admin.json` locale files under `apps/hook_frontend/src/locales/langs/**`; admin translations must be loaded through `/api/i18n/resources` and rendered with `t()` from the `admin` namespace.
+Admin UI copy is backend-controlled. Do not add or restore frontend `admin.json` locale files under `apps/nobe_frontend/src/locales/langs/**`; admin translations must be loaded through `/api/i18n/resources` and rendered with `t()` from the `admin` namespace.
 
 Backend translation data lives in `translation_languages` and `translation_entries`. Baseline seed JSON belongs under `apps/nobe_backend/src/migration/defaults/i18n/`, currently `admin.cn.json` and `admin.en.json`; update these seed files when adding admin UI keys that must exist in a fresh development baseline.
 
