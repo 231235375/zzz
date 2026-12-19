@@ -185,7 +185,7 @@ jobs:
           cp install.sh dist/install.sh
           chmod +x dist/install.sh
           cd dist
-          sha256sum hook-*.tar.gz install.sh > SHA256SUMS
+          sha256sum nobe-*.tar.gz install.sh > SHA256SUMS
 
       - name: Publish release
         shell: bash
