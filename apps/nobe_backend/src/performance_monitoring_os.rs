@@ -183,7 +183,7 @@ fn network_traffic(networks: &Networks) -> NetworkTraffic {
 }
 
 fn log_tcp_error(error: netstat2::error::Error) -> netstat2::error::Error {
-    hook_tracing::warn_with_fields!("performance TCP socket snapshot unavailable", error = error);
+    nobe_tracing::warn_with_fields!("performance TCP socket snapshot unavailable", error = error);
     error
 }
 
