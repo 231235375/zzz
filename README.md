@@ -65,7 +65,7 @@ Brand assets:
 The workflow publishes multi-arch images to `ghcr.io/231235375/nobe`. `latest`, `edge`, and `nightly` track the latest `main` build; version tags are published separately for releases. This deployment starts PostgreSQL, Redis, and the prebuilt Nobe image, runs `migration up`, then serves the frontend and API from `http://127.0.0.1:5555`.
 
 ```bash
-git clone https://github.com/231235375/zzz.git
+git clone https://github.com/231235375/zzz.git Nobe
 cd Nobe
 NOBE_COMPOSE_FILES=docker-compose.prebuilt.yml ./deploy.sh
 ```
@@ -103,7 +103,7 @@ NOBE_COMPOSE_FILES=docker-compose.prebuilt.yml ./update.sh
 Use source-build deployment when you want to build the image locally from this checkout. It compiles the embedded frontend and backend inside Docker, starts PostgreSQL and Redis, runs `migration up`, then serves the frontend and API from `http://127.0.0.1:5555`.
 
 ```bash
-git clone https://github.com/231235375/zzz.git
+git clone https://github.com/231235375/zzz.git Nobe
 cd Nobe
 ./deploy.sh
 ```
