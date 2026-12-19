@@ -78,6 +78,17 @@ For source-build deployments, update with:
 
 `update.sh` runs `git pull --ff-only`, pulls build-independent service images, rebuilds the Nobe image from the current source tree, and recreates the containers. It does not delete Docker named volumes.
 
+
+### Multi-node API deployment
+
+For multiple API servers behind Nginx, HAProxy, or a cloud load balancer, use the external-datastore Compose file. It starts only Nobe; every node must point to the same PostgreSQL and Redis services and use identical JWT/provider encryption secrets. See [the multi-node deployment guide](docs/deployment/multi-node.md) for setup, health checks, streaming proxy settings, and rolling updates.
+
+```bash
+cp .env.cluster.example .env.cluster
+# Edit .env.cluster with shared PostgreSQL/Redis URLs and identical secrets on every node.
+docker compose --env-file .env.cluster -f docker-compose.cluster.yml up -d --build
+```
+
 ### GitHub Release Binary Packages
 
 GitHub Releases publish platform packages for Linux and macOS:
