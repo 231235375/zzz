@@ -4,16 +4,17 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ENV_FILE="$ROOT_DIR/.env"
 COMPOSE_ARGS=()
+COMPOSE_FILES="${NOBE_COMPOSE_FILES:-${HOOK_COMPOSE_FILES:-}}"
 
 set_compose_args() {
   COMPOSE_ARGS=(--env-file "$ENV_FILE")
-  if [[ -z "${HOOK_COMPOSE_FILES:-}" ]]; then
+  if [[ -z "${COMPOSE_FILES:-}" ]]; then
     COMPOSE_ARGS+=(-f docker-compose.yml)
   else
     local old_ifs="$IFS"
     local file
     IFS=':'
-    local files=($HOOK_COMPOSE_FILES)
+    local files=($COMPOSE_FILES)
     IFS="$old_ifs"
 
     for file in "${files[@]}"; do
@@ -53,4 +54,4 @@ update_source
 update_dependency_images
 rebuild_hook
 
-echo "Hook is rebuilt from this repository source. Docker named volumes were not removed."
+echo "Nobe is updated successfully. Docker named volumes were not removed."
