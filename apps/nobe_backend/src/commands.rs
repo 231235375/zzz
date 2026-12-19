@@ -22,7 +22,7 @@ pub async fn run() -> BackendResult<()> {
 }
 
 fn init_tracing(settings: &Settings) -> BackendResult<()> {
-    hook_tracing::init_global_subscriber(hook_tracing::TracingConfig {
+    nobe_tracing::init_global_subscriber(nobe_tracing::TracingConfig {
         log_level: settings.tracing_log_level()?,
     })?;
     Ok(())
