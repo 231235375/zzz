@@ -1,7 +1,7 @@
-# Hook
+# Nobe
 
 <p align="center">
-  <img src="apps/hook_frontend/public/logo/logo.svg" width="240" alt="Hook Logo">
+  <img src="apps/hook_frontend/public/logo/logo.svg" width="240" alt="Nobe Logo">
 </p>
 
 <p align="center">
@@ -16,9 +16,9 @@
 
 ## Overview
 
-Hook is a Rust and pnpm monorepo for an AI API gateway, user console, and operations admin panel. The backend uses Axum, SeaORM, Redis, and PostgreSQL for proxying, authentication, scheduling, billing, monitoring, and admin APIs. The frontend uses Next.js, React, MUI, and TypeScript.
+Nobe is a Rust and pnpm monorepo for an AI API gateway, user console, and operations admin panel. The backend uses Axum, SeaORM, Redis, and PostgreSQL for proxying, authentication, scheduling, billing, monitoring, and admin APIs. The frontend uses Next.js, React, MUI, and TypeScript.
 
-Users call Hook with Hook-issued tokens through `/v1` or `/v1beta`. Hook routes requests by model, provider, group, wallet balance, and permission policy, then records usage, billing, and runtime status.
+Users call Nobe with Nobe-issued tokens through `/v1` or `/v1beta`. Nobe routes requests by model, provider, group, wallet balance, and permission policy, then records usage, billing, and runtime status.
 
 ## Features
 
