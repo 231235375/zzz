@@ -43,7 +43,7 @@ Users call Nobe with Nobe-issued tokens through `/v1` or `/v1beta`. Nobe routes 
 ├── config/config.yaml     # Default local config
 ├── Dockerfile             # Multi-stage image with embedded frontend assets
 ├── docker-compose.yml     # PostgreSQL, Redis, and Nobe source-build deployment
-├── docker-compose.prebuilt.yml # PostgreSQL, Redis, and GHCR image deployment
+├── docker-compose.prebuilt.yml # Alternate Docker Compose configuration
 ├── deploy.sh              # One-command Docker Compose deployment
 ├── install.sh             # GitHub Release binary package installer
 ├── update.sh              # One-command Docker Compose update
@@ -59,44 +59,6 @@ Brand assets:
 - `apps/nobe_frontend/public/logo/logo-icon.svg`: icon logo.
 
 ## Deployment
-
-### Docker Compose (Recommended: Prebuilt GHCR Image)
-
-The workflow publishes multi-arch images to `ghcr.io/231235375/nobe`. `latest`, `edge`, and `nightly` track the latest `main` build; version tags are published separately for releases. This deployment starts PostgreSQL, Redis, and the prebuilt Nobe image, runs `migration up`, then serves the frontend and API from `http://127.0.0.1:5555`.
-
-```bash
-git clone https://github.com/231235375/zzz.git /www/wwwroot/nobe
-cd /www/wwwroot/nobe
-NOBE_COMPOSE_FILES=docker-compose.prebuilt.yml ./deploy.sh
-```
-
-`./deploy.sh` creates `.env` on first run, asks for the administrator username, email, and password, then starts Docker Compose. PostgreSQL password, JWT secret, and provider key encryption secret are generated automatically. PostgreSQL and Redis runtime data is stored in the `nobe-postgres` and `nobe-redis` Docker named volumes.
-
-To pin a published image tag instead of `latest`, set `NOBE_IMAGE_TAG`:
-
-```bash
-NOBE_IMAGE_TAG=v1.0.1 NOBE_COMPOSE_FILES=docker-compose.prebuilt.yml ./deploy.sh
-```
-
-Useful commands:
-
-```bash
-docker compose --env-file .env -f docker-compose.prebuilt.yml logs -f nobe
-docker compose --env-file .env -f docker-compose.prebuilt.yml ps
-docker compose --env-file .env -f docker-compose.prebuilt.yml down
-```
-
-`docker compose down` stops containers without deleting named volumes. Do not run `docker compose down -v` unless the deployment data should be deleted.
-
-### One-Command Update
-
-After prebuilt-image Docker Compose deployment, run this command in the deployment directory:
-
-```bash
-NOBE_COMPOSE_FILES=docker-compose.prebuilt.yml ./update.sh
-```
-
-`update.sh` pulls the newest `ghcr.io/231235375/nobe:${NOBE_IMAGE_TAG:-latest}` image, pulls PostgreSQL and Redis base images, and recreates the containers. It does not delete Docker named volumes.
 
 ### Docker Compose Source Build
 
