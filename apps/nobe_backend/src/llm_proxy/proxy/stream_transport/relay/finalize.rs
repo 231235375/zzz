@@ -206,12 +206,12 @@ impl StreamRelay {
     fn log_stream_status(&self) {
         let summary = self.stream_status.summary();
         if self.stream_status.is_normal_end() && !self.stream_status.has_errors() {
-            hook_tracing::info_with_fields!("stream ended", summary = summary);
+            nobe_tracing::info_with_fields!("stream ended", summary = summary);
             return;
         }
         let soft_errors = self.stream_status.total_error_count();
         let received = self.stream_status.received_response_count();
-        hook_tracing::warn_with_fields!("stream ended abnormally", summary = summary, soft_errors = soft_errors, received = received);
+        nobe_tracing::warn_with_fields!("stream ended abnormally", summary = summary, soft_errors = soft_errors, received = received);
     }
 }
 
