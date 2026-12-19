@@ -106,7 +106,7 @@
           <p>Docker Compose with the prebuilt GHCR image is the recommended deployment path for stable releases. It starts PostgreSQL, Redis, and <code>ghcr.io/231235375/nobe:latest</code>, runs migrations, and serves frontend plus API from <code>http://127.0.0.1:5555</code>.</p>
           <div class="code-block">
             <div class="code-header"><span>Docker Compose Prebuilt Image</span><button type="button" data-copy="#deploy-command">Copy</button></div>
-            <pre id="deploy-command"><code>git clone https://github.com/231235375/zzz.git
+            <pre id="deploy-command"><code>git clone https://github.com/231235375/zzz.git Nobe
 cd Nobe
 NOBE_COMPOSE_FILES=docker-compose.prebuilt.yml ./deploy.sh</code></pre>
           </div>
@@ -119,7 +119,7 @@ NOBE_COMPOSE_FILES=docker-compose.prebuilt.yml ./deploy.sh</code></pre>
           <div class="code-block compact"><pre><code>NOBE_IMAGE_TAG=v1.0.1 NOBE_COMPOSE_FILES=docker-compose.prebuilt.yml ./deploy.sh</code></pre></div>
           <h3>Docker Compose Source Build</h3>
           <p>Use source build when you want to build the image locally from this checkout.</p>
-          <div class="code-block compact"><pre><code>git clone https://github.com/231235375/zzz.git
+          <div class="code-block compact"><pre><code>git clone https://github.com/231235375/zzz.git Nobe
 cd Nobe
 ./deploy.sh</code></pre></div>
           <h3>Useful commands</h3>
