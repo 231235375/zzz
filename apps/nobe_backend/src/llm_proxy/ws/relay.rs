@@ -56,7 +56,7 @@ pub(super) async fn relay(state: LlmProxyState, request_id: String, connected: C
         outcome = upstream_to_client => outcome,
     };
     if let Err(error) = finish_relay(state, request_id, candidate, retry_index, started, outcome).await {
-        hook_tracing::warn_with_fields!("failed to finish websocket request candidate", error = error);
+        nobe_tracing::warn_with_fields!("failed to finish websocket request candidate", error = error);
     }
 }
 
