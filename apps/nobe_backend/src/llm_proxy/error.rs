@@ -102,10 +102,10 @@ impl LlmProxyError {
         }
     }
 
-    pub fn hook_api_forbidden(message: impl Into<String>, code: &'static str) -> Self {
+    pub fn nobe_api_forbidden(message: impl Into<String>, code: &'static str) -> Self {
         Self::CodedForbidden {
             message: message.into(),
-            error_type: client_error::HOOK_API_ERROR_TYPE,
+            error_type: client_error::NOBE_API_ERROR_TYPE,
             code,
         }
     }
