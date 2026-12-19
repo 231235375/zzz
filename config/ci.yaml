@@ -3,16 +3,16 @@ server:
   port: 5555
 
 database:
-  url: "postgres://hook:hook_ci_password@127.0.0.1:5432/hook_ci"
+  url: "postgres://nobe:nobe_ci_password@127.0.0.1:5432/nobe_ci"
   scheme: "postgres"
   host: "127.0.0.1"
   port: 5432
-  username: "hook"
-  password: "hook_ci_password"
-  name: "hook_ci"
+  username: "nobe"
+  password: "nobe_ci_password"
+  name: "nobe_ci"
 
 jwt:
-  secret: "hook-ci-jwt-secret-with-enough-length-for-validation"
+  secret: "nobe-ci-jwt-secret-with-enough-length-for-validation"
   access_token_ttl_seconds: 86400
   refresh_token_ttl_seconds: 604800
 
@@ -89,7 +89,7 @@ auth:
       path_pattern: "/api/notifications/{source_type}/{source_id}"
 
 security:
-  provider_key_secret: "hook-ci-provider-key-secret-with-enough-length"
+  provider_key_secret: "nobe-ci-provider-key-secret-with-enough-length"
 
 redis:
   url: "redis://127.0.0.1:6379?protocol=resp3"
@@ -100,7 +100,7 @@ redis:
   password:
   database:
   protocol: "resp3"
-  key_prefix: "hook-ci"
+  key_prefix: "nobe-ci"
   scheduling_snapshot_ttl_seconds: 3600
 
 tracing:
