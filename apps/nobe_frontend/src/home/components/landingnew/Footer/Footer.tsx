@@ -53,7 +53,7 @@ const Footer = ({ siteInfo }: FooterProps) => {
 
             <div className="ln-footer-col">
               <span className="ln-footer-col-title">{t('footer.community')}</span>
-              <a href="https://github.com/zzispp/Hook" target="_blank" rel="noopener noreferrer" className="ln-footer-link">
+              <a href="https://github.com/231235375/zzz" target="_blank" rel="noopener noreferrer" className="ln-footer-link">
                 GitHub
               </a>
             </div>

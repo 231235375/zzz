@@ -116,17 +116,17 @@
       "caption": "Gateway Control Plane",
       "title": "把分散的 AI 调用",
       "gradient": "收进一个网关",
-      "description": "Hook 的第一性目标很简单：调用入口统一，治理逻辑集中，供应商差异留在网关内处理。",
+      "description": "Nobe 的第一性目标很简单：调用入口统一，治理逻辑集中，供应商差异留在网关内处理。",
       "flow": {
         "client": "Client / CLI",
-        "gateway": "Hook Gateway",
+        "gateway": "Nobe Gateway",
         "policy": "Routing Policy",
         "provider": "AI Provider"
       },
       "capabilities": {
         "unifiedEntry": {
           "title": "一个入口接入多家 AI",
-          "description": "业务侧只维护统一 API 地址，Hook 在网关层映射 Claude、OpenAI、Gemini 与不同调用格式。"
+          "description": "业务侧只维护统一 API 地址，Nobe 在网关层映射 Claude、OpenAI、Gemini 与不同调用格式。"
         },
         "accessControl": {
           "title": "用户、分组和令牌分层管理",
@@ -142,7 +142,7 @@
       "caption": "Provider Mesh",
       "title": "供应商差异留在",
       "gradient": "网关内部",
-      "description": "统一入口不是简单代理。Hook 需要理解端点、模型、格式和健康状态，再把请求送到当前最合适的供应商。",
+      "description": "统一入口不是简单代理。Nobe 需要理解端点、模型、格式和健康状态，再把请求送到当前最合适的供应商。",
       "signals": {
         "health": "按健康状态剔除不可用端点",
         "priority": "按优先级和权重分配请求",
@@ -223,8 +223,8 @@
       "gradient": "最常见的问题",
       "items": {
         "sdk": {
-          "question": "Hook 需要业务系统改成新的 SDK 吗？",
-          "answer": "核心目标是不让业务侧感知供应商差异。已有 OpenAI 兼容调用、脚本和 CLI 工具可以指向统一网关入口，供应商路由与模型映射放在 Hook 里配置。"
+          "question": "Nobe 需要业务系统改成新的 SDK 吗？",
+          "answer": "核心目标是不让业务侧感知供应商差异。已有 OpenAI 兼容调用、脚本和 CLI 工具可以指向统一网关入口，供应商路由与模型映射放在 Nobe 里配置。"
         },
         "selfHosted": {
           "question": "自托管的边界是什么？",
@@ -232,7 +232,7 @@
         },
         "quota": {
           "question": "成本配额是怎么落地的？",
-          "answer": "Hook 在请求链路上记录 token、模型价格和用户余额，并按用户、分组或令牌维度聚合。额度不足时请求会被明确拒绝，而不是静默降级。"
+          "answer": "Nobe 在请求链路上记录 token、模型价格和用户余额，并按用户、分组或令牌维度聚合。额度不足时请求会被明确拒绝，而不是静默降级。"
         },
         "monitoring": {
           "question": "健康监控能解决什么问题？",
@@ -241,7 +241,7 @@
       }
     },
     "cta": {
-      "title": "用 Hook 统一你的 AI 调用入口",
+      "title": "用 Nobe 统一你的 AI 调用入口",
       "description": "从第一个 API Token 开始，把供应商、模型、额度和监控放到可见、可控、可审计的网关里。",
       "action": "进入控制台"
     }

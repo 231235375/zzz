@@ -116,17 +116,17 @@
       "caption": "Gateway Control Plane",
       "title": "Bring scattered AI calls",
       "gradient": "into one gateway",
-      "description": "Hook starts from a simple principle: unify the entry point, centralize governance, and keep provider differences inside the gateway.",
+      "description": "Nobe starts from a simple principle: unify the entry point, centralize governance, and keep provider differences inside the gateway.",
       "flow": {
         "client": "Client / CLI",
-        "gateway": "Hook Gateway",
+        "gateway": "Nobe Gateway",
         "policy": "Routing Policy",
         "provider": "AI Provider"
       },
       "capabilities": {
         "unifiedEntry": {
           "title": "One entry for multiple AI providers",
-          "description": "Applications keep one API base URL while Hook maps Claude, OpenAI, Gemini, and different request formats at the gateway layer."
+          "description": "Applications keep one API base URL while Nobe maps Claude, OpenAI, Gemini, and different request formats at the gateway layer."
         },
         "accessControl": {
           "title": "Users, groups, and tokens in layers",
@@ -142,7 +142,7 @@
       "caption": "Provider Mesh",
       "title": "Keep provider differences",
       "gradient": "inside the gateway",
-      "description": "A unified entry point is more than a proxy. Hook understands endpoints, models, formats, and health before sending traffic to the right provider.",
+      "description": "A unified entry point is more than a proxy. Nobe understands endpoints, models, formats, and health before sending traffic to the right provider.",
       "signals": {
         "health": "Exclude unhealthy endpoints",
         "priority": "Route by priority and weight",
@@ -223,8 +223,8 @@
       "gradient": "gateway rollout questions",
       "items": {
         "sdk": {
-          "question": "Does Hook require a new SDK in business systems?",
-          "answer": "The goal is to keep provider differences away from application code. Existing OpenAI-compatible calls, scripts, and CLI tools can point to the gateway, while provider routing and model mapping stay in Hook."
+          "question": "Does Nobe require a new SDK in business systems?",
+          "answer": "The goal is to keep provider differences away from application code. Existing OpenAI-compatible calls, scripts, and CLI tools can point to the gateway, while provider routing and model mapping stay in Nobe."
         },
         "selfHosted": {
           "question": "What does self-hosted mean here?",
@@ -232,7 +232,7 @@
         },
         "quota": {
           "question": "How do cost quotas work?",
-          "answer": "Hook records tokens, model prices, and user balances on the request path, then aggregates by user, group, or token. When a quota is exhausted, the request is explicitly rejected instead of silently degraded."
+          "answer": "Nobe records tokens, model prices, and user balances on the request path, then aggregates by user, group, or token. When a quota is exhausted, the request is explicitly rejected instead of silently degraded."
         },
         "monitoring": {
           "question": "What does health monitoring help solve?",
@@ -241,7 +241,7 @@
       }
     },
     "cta": {
-      "title": "Unify your AI traffic with Hook",
+      "title": "Unify your AI traffic with Nobe",
       "description": "Start with the first API token and bring providers, models, quotas, and monitoring into a visible, controllable, auditable gateway.",
       "action": "Open console"
     }

@@ -11,7 +11,7 @@ import { getDefaultConfig, RainbowKitProvider } from '@rainbow-me/rainbowkit';
 const WALLET_CONNECT_PROJECT_ID = '38e45fe486a77677b8522f7f182e242c';
 
 const walletConnectorConfig = getDefaultConfig({
-  appName: 'Hook',
+  appName: 'Nobe',
   projectId: WALLET_CONNECT_PROJECT_ID,
   chains: [mainnet, bsc, arbitrum],
   transports: {

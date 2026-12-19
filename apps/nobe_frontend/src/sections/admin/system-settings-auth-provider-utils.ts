@@ -12,7 +12,7 @@ export const DEFAULT_AUTH_PROVIDER_FORM = {
   auth_google_client_secret_set: false,
   auth_evm_enabled: false,
   auth_evm_chain_ids: '1',
-  auth_evm_statement: 'Sign in to Hook',
+  auth_evm_statement: 'Sign in to Nobe',
 };
 
 export function authProviderFormFromSettings(settings: SystemSettings) {

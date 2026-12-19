@@ -37,7 +37,7 @@ const CTA = ({ siteName }: CTAProps) => {
                 {t('cta.primaryAction')} <FiArrowRight size={15} />
               </Link>
               <a
-                href="https://github.com/zzispp/Hook"
+                href="https://github.com/231235375/zzz"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="ln-cta-btn ln-cta-btn--secondary"

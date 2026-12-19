@@ -14,7 +14,7 @@ import type { NextConfig } from 'next';
  * NOTE: Remove all "generateStaticParams()" functions if not using static exports.
  */
 const isStaticExport = process.env.BUILD_STATIC_EXPORT === 'true';
-const backendUrl = process.env.NOBE_BACKEND_URL ?? process.env.HOOK_BACKEND_URL ?? 'http://127.0.0.1:5555';
+const backendUrl = process.env.NOBE_BACKEND_URL ?? process.env.NOBE_BACKEND_URL ?? 'http://127.0.0.1:5555';
 
 // ----------------------------------------------------------------------
 

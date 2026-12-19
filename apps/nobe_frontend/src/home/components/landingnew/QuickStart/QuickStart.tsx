@@ -10,9 +10,9 @@ type DeployMethod = 'docker-compose' | 'source-build';
 const METHODS: readonly DeployMethod[] = ['docker-compose', 'source-build'];
 
 const COMMANDS: Readonly<Record<DeployMethod, string>> = {
-  'docker-compose': `git clone https://github.com/zzispp/Hook.git && cd Hook
+  'docker-compose': `git clone https://github.com/231235375/zzz.git && cd Nobe
 NOBE_COMPOSE_FILES=docker-compose.prebuilt.yml ./deploy.sh`,
-  'source-build': `git clone https://github.com/zzispp/Hook.git && cd Hook
+  'source-build': `git clone https://github.com/231235375/zzz.git && cd Nobe
 pnpm install
 cp config/config.yaml config.yaml
 scripts/generate-password-hash.sh "your-password"
