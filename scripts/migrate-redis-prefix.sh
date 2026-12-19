@@ -46,7 +46,7 @@ command -v "$REDIS_CLI" >/dev/null 2>&1 || {
 
 # Verify connectivity before scanning so an authentication/network error cannot
 # be mistaken for an empty keyspace.
-"$REDIS_CLI" PING >/dev/null
+"$REDIS_CLI" --raw PING >/dev/null
 
 scanned=0
 moved=0
@@ -64,19 +64,19 @@ while IFS= read -r source_key; do
     continue
   fi
 
-  if "$REDIS_CLI" EXISTS "$destination_key" | grep -qx '1'; then
+  if "$REDIS_CLI" --raw EXISTS "$destination_key" | grep -qx '1'; then
     printf 'COLLISION %s (destination already exists: %s)\n' "$source_key" "$destination_key" >&2
     collisions=$((collisions + 1))
     continue
   fi
 
-  if "$REDIS_CLI" RENAME "$source_key" "$destination_key" >/dev/null; then
+  if "$REDIS_CLI" --raw RENAME "$source_key" "$destination_key" >/dev/null; then
     moved=$((moved + 1))
   else
     printf 'FAILED %s -> %s\n' "$source_key" "$destination_key" >&2
     failed=$((failed + 1))
   fi
-done < <("$REDIS_CLI" --scan --pattern "$OLD_PREFIX:*")
+done < <("$REDIS_CLI" --raw --scan --pattern "$OLD_PREFIX:*")
 
 printf 'Scanned: %d; moved: %d; collisions: %d; failed: %d\n' "$scanned" "$moved" "$collisions" "$failed"
 
