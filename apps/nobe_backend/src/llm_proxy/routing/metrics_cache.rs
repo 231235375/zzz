@@ -61,7 +61,7 @@ impl RoutingMetricsCache {
                 interval.tick().await;
                 if let Err(error) = cache.refresh().await {
                     let snapshot_age_seconds = cache.snapshot_age_seconds().await.unwrap_or(-1);
-                    hook_tracing::error_with_fields!("routing metrics cache refresh failed", &error, snapshot_age_seconds = snapshot_age_seconds,);
+                    nobe_tracing::error_with_fields!("routing metrics cache refresh failed", &error, snapshot_age_seconds = snapshot_age_seconds,);
                 }
             }
         });
