@@ -62,7 +62,7 @@ Brand assets:
 
 ### Docker Compose (Recommended: Prebuilt GHCR Image)
 
-Stable release tags publish the multi-arch image `ghcr.io/231235375/nobe`. `latest` points to the latest stable release, while `edge` and `nightly` point to the latest `main` build. This deployment starts PostgreSQL, Redis, and the prebuilt Nobe image, runs `migration up`, then serves the frontend and API from `http://127.0.0.1:5555`.
+The workflow publishes multi-arch images to `ghcr.io/231235375/nobe`. `latest`, `edge`, and `nightly` track the latest `main` build; version tags are published separately for releases. This deployment starts PostgreSQL, Redis, and the prebuilt Nobe image, runs `migration up`, then serves the frontend and API from `http://127.0.0.1:5555`.
 
 ```bash
 git clone https://github.com/231235375/zzz.git
