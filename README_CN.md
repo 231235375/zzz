@@ -72,7 +72,7 @@ Nobe 是一个 Rust 与 pnpm monorepo，用于构建 AI API 网关、用户控�
 稳定版 tag 会发布多架构镜像 `ghcr.io/231235375/nobe`。`latest` 指向最新稳定版，`edge` 和 `nightly` 指向最新 `main` 构建。这个部署方式会启动 PostgreSQL、Redis 和预构建 Nobe 镜像，执行 `migration up`，然后在 `http://127.0.0.1:5555` 提供前端和 API。
 
 ```bash
-git clone https://github.com/zzispp/Nobe.git
+git clone https://github.com/231235375/zzz.git
 cd Nobe
 NOBE_COMPOSE_FILES=docker-compose.prebuilt.yml ./deploy.sh
 ```
@@ -88,7 +88,7 @@ NOBE_IMAGE_TAG=v1.0.1 NOBE_COMPOSE_FILES=docker-compose.prebuilt.yml ./deploy.sh
 常用部署命令：
 
 ```bash
-docker compose --env-file .env -f docker-compose.prebuilt.yml logs -f hook
+docker compose --env-file .env -f docker-compose.prebuilt.yml logs -f nobe
 docker compose --env-file .env -f docker-compose.prebuilt.yml ps
 docker compose --env-file .env -f docker-compose.prebuilt.yml down
 ```
@@ -110,7 +110,7 @@ NOBE_COMPOSE_FILES=docker-compose.prebuilt.yml ./update.sh
 如果你希望在服务器上从当前源码构建镜像，可以使用 Source Build 部署。它会在 Docker 内编译内嵌前端和后端，启动 PostgreSQL 和 Redis，执行 `migration up`，然后在 `http://127.0.0.1:5555` 提供前端和 API。
 
 ```bash
-git clone https://github.com/zzispp/Nobe.git
+git clone https://github.com/231235375/zzz.git
 cd Nobe
 ./deploy.sh
 ```
@@ -127,23 +127,23 @@ Source Build 部署可使用下面命令更新：
 
 GitHub Releases 会发布 Linux 与 macOS 平台包：
 
-- `hook-vX.Y.Z-linux-amd64.tar.gz`
-- `hook-vX.Y.Z-linux-arm64.tar.gz`
-- `hook-vX.Y.Z-macos-amd64.tar.gz`
-- `hook-vX.Y.Z-macos-arm64.tar.gz`
+- `nobe-vX.Y.Z-linux-amd64.tar.gz`
+- `nobe-vX.Y.Z-linux-arm64.tar.gz`
+- `nobe-vX.Y.Z-macos-amd64.tar.gz`
+- `nobe-vX.Y.Z-macos-arm64.tar.gz`
 - `install.sh`
 - `SHA256SUMS`
 
 这些包包含 `hook_backend`、`generate_password_hash`、二进制部署配置模板和许可证，适合 PostgreSQL 与 Redis 已经由外部托管的部署方式。它们不会启动 PostgreSQL 或 Redis。
 
 ```bash
-curl -fsSL https://github.com/zzispp/Nobe/releases/latest/download/install.sh | sudo bash
+curl -fsSL https://github.com/231235375/zzz/releases/latest/download/install.sh | sudo bash
 ```
 
 安装指定版本：
 
 ```bash
-curl -fsSL https://github.com/zzispp/Nobe/releases/download/v0.1.0/install.sh | sudo bash -s -- --version v0.1.0
+curl -fsSL https://github.com/231235375/zzz/releases/download/v0.1.0/install.sh | sudo bash -s -- --version v0.1.0
 ```
 
 安装脚本会下载当前平台包，按 `SHA256SUMS` 校验后安装到 `/opt/nobe/releases/<version>`，更新 `/opt/nobe/current`，写入 `/etc/nobe/config.example.yaml`，并在配置不存在时创建 `/etc/nobe/config.yaml`。编辑 `/etc/nobe/config.yaml` 后执行：
