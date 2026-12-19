@@ -69,10 +69,10 @@ Nobe 是一个 Rust 与 pnpm monorepo，用于构建 AI API 网关、用户控�
 
 ### Docker Compose（推荐：预构建 GHCR 镜像）
 
-稳定版 tag 会发布多架构镜像 `ghcr.io/231235375/nobe`。`latest` 指向最新稳定版，`edge` 和 `nightly` 指向最新 `main` 构建。这个部署方式会启动 PostgreSQL、Redis 和预构建 Nobe 镜像，执行 `migration up`，然后在 `http://127.0.0.1:5555` 提供前端和 API。
+稳定版 tag 会发布多架构镜像 `ghcr.io/231235375/nobe`。`latest`、`edge` 和 `nightly` 均指向最新 `main` 构建，版本 tag 单独发布。这个部署方式会启动 PostgreSQL、Redis 和预构建 Nobe 镜像，执行 `migration up`，然后在 `http://127.0.0.1:5555` 提供前端和 API。
 
 ```bash
-git clone https://github.com/231235375/zzz.git
+git clone https://github.com/231235375/zzz.git Nobe
 cd Nobe
 NOBE_COMPOSE_FILES=docker-compose.prebuilt.yml ./deploy.sh
 ```
@@ -110,7 +110,7 @@ NOBE_COMPOSE_FILES=docker-compose.prebuilt.yml ./update.sh
 如果你希望在服务器上从当前源码构建镜像，可以使用 Source Build 部署。它会在 Docker 内编译内嵌前端和后端，启动 PostgreSQL 和 Redis，执行 `migration up`，然后在 `http://127.0.0.1:5555` 提供前端和 API。
 
 ```bash
-git clone https://github.com/231235375/zzz.git
+git clone https://github.com/231235375/zzz.git Nobe
 cd Nobe
 ./deploy.sh
 ```
