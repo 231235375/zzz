@@ -61,14 +61,14 @@ fn spawn_worker(database: Database, mut receiver: mpsc::Receiver<RequestPayloadJ
         let semaphore = Arc::new(Semaphore::new(WRITER_CONCURRENCY));
         while let Some(job) = receiver.recv().await {
             let Ok(permit) = semaphore.clone().acquire_owned().await else {
-                hook_tracing::error("request payload writer semaphore closed", &io::Error::other("request payload worker stopped"));
+                nobe_tracing::error("request payload writer semaphore closed", &io::Error::other("request payload worker stopped"));
                 return;
             };
             let worker_database = database.clone();
             tokio::spawn(async move {
                 let _permit = permit;
                 if let Err(error) = write_job(worker_database, job).await {
-                    hook_tracing::error("request payload writer failed", &error);
+                    nobe_tracing::error("request payload writer failed", &error);
                 }
             });
         }
