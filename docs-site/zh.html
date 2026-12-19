@@ -106,7 +106,7 @@
           <p>稳定版推荐使用 Docker Compose 预构建 GHCR 镜像部署。它会启动 PostgreSQL、Redis 和 <code>ghcr.io/231235375/nobe:latest</code>，执行迁移，并在 <code>http://127.0.0.1:5555</code> 提供前端和 API。</p>
           <div class="code-block">
             <div class="code-header"><span>Docker Compose 预构建镜像</span><button type="button" data-copy="#deploy-command">复制</button></div>
-            <pre id="deploy-command"><code>git clone https://github.com/231235375/zzz.git
+            <pre id="deploy-command"><code>git clone https://github.com/231235375/zzz.git Nobe
 cd Nobe
 NOBE_COMPOSE_FILES=docker-compose.prebuilt.yml ./deploy.sh</code></pre>
           </div>
@@ -115,11 +115,11 @@ NOBE_COMPOSE_FILES=docker-compose.prebuilt.yml ./deploy.sh</code></pre>
             <p><code>./deploy.sh</code> 会创建 <code>.env</code>，要求输入管理员用户名、邮箱和密码，并自动生成 PostgreSQL 密码、JWT secret 和 provider key secret。</p>
           </div>
           <h3>固定镜像 tag</h3>
-          <p>稳定版会发布 <code>latest</code> 和版本 tag。main 分支构建会发布 <code>edge</code> 和 <code>nightly</code>。</p>
+          <p>main 分支构建会发布 <code>latest</code>、<code>edge</code> 和 <code>nightly</code>，版本 tag 单独发布。</p>
           <div class="code-block compact"><pre><code>NOBE_IMAGE_TAG=v1.0.1 NOBE_COMPOSE_FILES=docker-compose.prebuilt.yml ./deploy.sh</code></pre></div>
           <h3>Docker Compose Source Build</h3>
           <p>如果你希望在服务器上从当前源码构建镜像，可以使用 Source Build 部署。</p>
-          <div class="code-block compact"><pre><code>git clone https://github.com/231235375/zzz.git
+          <div class="code-block compact"><pre><code>git clone https://github.com/231235375/zzz.git Nobe
 cd Nobe
 ./deploy.sh</code></pre></div>
           <h3>常用命令</h3>
