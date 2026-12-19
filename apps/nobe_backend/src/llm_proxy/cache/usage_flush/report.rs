@@ -40,7 +40,7 @@ pub(super) fn log_skipped_usage(kind: &'static str, batch_id: &str, report: &Usa
         return;
     }
     let missing_ids = report.skipped_missing_resource_ids.join(",");
-    hook_tracing::warn_with_fields!(
+    nobe_tracing::warn_with_fields!(
         "llm proxy usage flush skipped missing resources",
         kind = kind,
         batch_id = batch_id,
@@ -56,7 +56,7 @@ pub(super) fn log_orphan_model_usage(orphan: &ModelProcessingOrphan) {
     } else {
         orphan.missing_user_model_ids.join(",")
     };
-    hook_tracing::warn_with_fields!(
+    nobe_tracing::warn_with_fields!(
         "llm proxy usage flush dropped orphan model processing batch",
         batch_id = batch_id,
         reason = orphan.reason,
