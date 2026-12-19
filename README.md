@@ -37,7 +37,7 @@ Users call Nobe with Nobe-issued tokens through `/v1` or `/v1beta`. Nobe routes 
 ```text
 .
 ├── apps/
-│   ├── hook_backend/      # Axum backend, LLM proxy, migrations, monitoring, scheduling
+│   ├── nobe_backend/      # Axum backend, LLM proxy, migrations, monitoring, scheduling
 │   └── hook_frontend/     # Next.js user console and admin panel
 ├── crates/                # Shared Rust domain modules
 ├── config/config.yaml     # Default local config
@@ -127,7 +127,7 @@ GitHub Releases publish platform packages for Linux and macOS:
 - `install.sh`
 - `SHA256SUMS`
 
-These packages contain `hook_backend`, `generate_password_hash`, a binary deployment config template, and the license. They are useful when PostgreSQL and Redis are already managed outside Nobe. They do not start PostgreSQL or Redis.
+These packages contain `nobe_backend`, `generate_password_hash`, a binary deployment config template, and the license. They are useful when PostgreSQL and Redis are already managed outside Nobe. They do not start PostgreSQL or Redis.
 
 ```bash
 curl -fsSL https://github.com/231235375/zzz/releases/latest/download/install.sh | sudo bash
@@ -143,8 +143,8 @@ The installer downloads the current platform package, verifies it against `SHA25
 
 ```bash
 /www/wwwroot/nobe/current/bin/generate_password_hash "your-password"
-/www/wwwroot/nobe/current/bin/hook_backend --config /etc/nobe/config.yaml migration up
-/www/wwwroot/nobe/current/bin/hook_backend --config /etc/nobe/config.yaml
+/www/wwwroot/nobe/current/bin/nobe_backend --config /etc/nobe/config.yaml migration up
+/www/wwwroot/nobe/current/bin/nobe_backend --config /etc/nobe/config.yaml
 ```
 
 ### Source Build Without Docker
@@ -156,9 +156,9 @@ pnpm install
 cp config/config.yaml config.yaml
 scripts/generate-password-hash.sh "your-password"
 # Update config.yaml with the printed password hash, database, Redis, and secret values.
-cargo run -p hook_backend -- migration up
+cargo run -p nobe_backend -- migration up
 pnpm build:frontend:embedded
-cargo run -p hook_backend
+cargo run -p nobe_backend
 ```
 
 ## Local Development
@@ -171,7 +171,7 @@ Install dependencies, prepare config, initialize the database, generate embedded
 pnpm install
 cp config/config.yaml config.yaml
 scripts/generate-password-hash.sh "your-password"
-cargo run -p hook_backend -- migration up
+cargo run -p nobe_backend -- migration up
 NEXT_PUBLIC_SERVER_URL=http://127.0.0.1:5555 pnpm build:frontend:embedded
 NEXT_PUBLIC_SERVER_URL=http://127.0.0.1:5555 pnpm dev
 ```
@@ -192,12 +192,12 @@ Important config keys include `server.*`, `database.*`, `redis.*`, `jwt.secret`,
 Migration commands:
 
 ```bash
-cargo run -p hook_backend -- migration up       # Apply baseline without clearing complete existing tables
-cargo run -p hook_backend -- migration status   # Show baseline table status
-cargo run -p hook_backend -- migration down     # Drop baseline tables and marker
-cargo run -p hook_backend -- migration fresh    # Drop and recreate baseline
-cargo run -p hook_backend -- migration refresh  # Drop and recreate baseline
-cargo run -p hook_backend -- migration reset    # Drop baseline tables and marker
+cargo run -p nobe_backend -- migration up       # Apply baseline without clearing complete existing tables
+cargo run -p nobe_backend -- migration status   # Show baseline table status
+cargo run -p nobe_backend -- migration down     # Drop baseline tables and marker
+cargo run -p nobe_backend -- migration fresh    # Drop and recreate baseline
+cargo run -p nobe_backend -- migration refresh  # Drop and recreate baseline
+cargo run -p nobe_backend -- migration reset    # Drop baseline tables and marker
 ```
 
 ## API Entrypoints
