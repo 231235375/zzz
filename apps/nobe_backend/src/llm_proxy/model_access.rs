@@ -119,15 +119,15 @@ pub(crate) fn token_user_for_snapshot<'a>(snapshot: &'a SchedulingSnapshot, toke
     };
     let user = snapshot.users.iter().find(|user| user.id == *user_id);
     if token.token_type == types::api_token::ApiTokenType::User && user.is_none() {
-        return Err(LlmProxyError::hook_api_forbidden(
+        return Err(LlmProxyError::nobe_api_forbidden(
             "user is disabled or unavailable",
-            client_error::HOOK_API_ERROR_TYPE,
+            client_error::NOBE_API_ERROR_TYPE,
         ));
     }
     if token.token_type == types::api_token::ApiTokenType::User && user.is_some_and(|user| !user.is_active) {
-        return Err(LlmProxyError::hook_api_forbidden(
+        return Err(LlmProxyError::nobe_api_forbidden(
             "user is disabled or unavailable",
-            client_error::HOOK_API_ERROR_TYPE,
+            client_error::NOBE_API_ERROR_TYPE,
         ));
     }
     Ok(user)
