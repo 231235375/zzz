@@ -8,12 +8,12 @@ ENV NODE_OPTIONS=--max-old-space-size=4096
 RUN corepack enable && corepack prepare pnpm@10.33.4 --activate
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-COPY apps/hook_frontend/package.json apps/hook_frontend/package.json
+COPY apps/nobe_frontend/package.json apps/nobe_frontend/package.json
 RUN pnpm install --frozen-lockfile
 
-COPY apps/hook_frontend apps/hook_frontend
+COPY apps/nobe_frontend apps/nobe_frontend
 COPY apps/nobe_backend/src/migration/defaults/i18n apps/nobe_backend/src/migration/defaults/i18n
-RUN BUILD_STATIC_EXPORT=true pnpm --filter hook_frontend build
+RUN BUILD_STATIC_EXPORT=true pnpm --filter nobe_frontend build
 
 FROM rust:1-bookworm AS backend-chef
 WORKDIR /app
@@ -48,7 +48,7 @@ ARG RUST_BUILD_PROFILE=release
 COPY Cargo.toml Cargo.lock ./
 COPY apps/nobe_backend apps/nobe_backend
 COPY crates crates
-COPY --from=frontend /app/apps/hook_frontend/out apps/hook_frontend/out
+COPY --from=frontend /app/apps/nobe_frontend/out apps/nobe_frontend/out
 
 RUN --mount=type=cache,id=nobe-cargo-registry,target=/usr/local/cargo/registry,sharing=locked \
     --mount=type=cache,id=nobe-cargo-git,target=/usr/local/cargo/git,sharing=locked \
