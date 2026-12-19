@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ENV_FILE="$ROOT_DIR/.env"
 COMPOSE_ARGS=()
-COMPOSE_FILES="${NOBE_COMPOSE_FILES:-${HOOK_COMPOSE_FILES:-}}"
+COMPOSE_FILES="${NOBE_COMPOSE_FILES:-}"
 
 set_compose_args() {
   COMPOSE_ARGS=(--env-file "$ENV_FILE")
@@ -31,13 +31,13 @@ create_env_if_missing() {
   "$ROOT_DIR/scripts/create-docker-env.sh"
 }
 
-deploy_hook() {
+deploy_nobe() {
   set_compose_args
   docker compose "${COMPOSE_ARGS[@]}" up -d --build
 }
 
 cd "$ROOT_DIR"
 create_env_if_missing
-deploy_hook
+deploy_nobe
 
 echo "Nobe is deployed from this repository source."
