@@ -97,8 +97,8 @@ jobs:
       postgres:
         image: postgres:16-alpine
         env:
-          POSTGRES_DB: hook_ci
-          POSTGRES_USER: hook
+          POSTGRES_DB: nobe_ci
+          POSTGRES_USER: nobe
           POSTGRES_PASSWORD: hook_ci_password
         ports:
           - 5432:5432
