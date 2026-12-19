@@ -12,7 +12,7 @@ const NOT_FOUND_BODY: &str = "404 Not Found";
 const RESERVED_BACKEND_PREFIXES: [&str; 3] = ["/api", "/v1", "/v1beta"];
 
 #[derive(Embed)]
-#[folder = "../hook_frontend/out"]
+#[folder = "../nobe_frontend/out"]
 #[allow_missing = true]
 struct FrontendAssets;
 
