@@ -123,7 +123,7 @@ impl SchedulerRuntime {
         };
         tokio::spawn(async move {
             if let Err(error) = runtime.run().await {
-                hook_tracing::error("scheduler runtime failed", &error);
+                nobe_tracing::error("scheduler runtime failed", &error);
             }
         });
         Ok(SchedulerHandle { sender })

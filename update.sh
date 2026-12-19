@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ENV_FILE="$ROOT_DIR/.env"
 COMPOSE_ARGS=()
-COMPOSE_FILES="${NOBE_COMPOSE_FILES:-${HOOK_COMPOSE_FILES:-}}"
+COMPOSE_FILES="${NOBE_COMPOSE_FILES:-}"
 
 set_compose_args() {
   COMPOSE_ARGS=(--env-file "$ENV_FILE")
@@ -43,7 +43,7 @@ update_dependency_images() {
   docker compose "${COMPOSE_ARGS[@]}" pull --ignore-buildable
 }
 
-rebuild_hook() {
+rebuild_nobe() {
   set_compose_args
   docker compose "${COMPOSE_ARGS[@]}" up -d --build
 }
@@ -52,6 +52,6 @@ require_env_file
 cd "$ROOT_DIR"
 update_source
 update_dependency_images
-rebuild_hook
+rebuild_nobe
 
 echo "Nobe is updated successfully. Docker named volumes were not removed."

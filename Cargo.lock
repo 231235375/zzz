@@ -1610,7 +1610,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "hook_backend"
+name = "nobe_backend"
 version = "1.0.2"
 dependencies = [
  "api_token",
@@ -1625,7 +1625,7 @@ dependencies = [
  "formats",
  "futures-util",
  "group 1.0.2",
- "hook_tracing",
+ "nobe_tracing",
  "i18n",
  "model",
  "model_status",
@@ -1663,7 +1663,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "hook_tracing"
+name = "nobe_tracing"
 version = "1.0.2"
 dependencies = [
  "tracing",
@@ -3036,7 +3036,7 @@ dependencies = [
  "axum",
  "currency",
  "hex",
- "hook_tracing",
+ "nobe_tracing",
  "rbac",
  "regex",
  "req",
@@ -3628,7 +3628,7 @@ dependencies = [
  "async-trait",
  "axum",
  "futures-util",
- "hook_tracing",
+ "nobe_tracing",
  "sea-orm",
  "serde",
  "serde_json",

@@ -1,5 +1,5 @@
 [package]
-name = "hook_tracing"
+name = "nobe_tracing"
 version.workspace = true
 edition.workspace = true
 

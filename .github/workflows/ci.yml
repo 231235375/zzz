@@ -46,11 +46,14 @@ jobs:
       - name: Cache cargo
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
 
+      - name: Audit source branding
+        run: bash scripts/audit-nobe-source-branding.sh
+
       - name: Check formatting
         run: cargo fmt --all --check
 
       - name: Check backend
-        run: cargo check -p hook_backend
+        run: cargo check -p nobe_backend
 
       - name: Lint workspace
         run: just lint
@@ -59,7 +62,7 @@ jobs:
         run: cargo test --workspace --all-targets --no-run
 
       - name: Test backend crate
-        run: timeout 60s cargo test -p hook_backend --all-targets
+        run: timeout 60s cargo test -p nobe_backend --all-targets
 
   frontend:
     name: Frontend
@@ -97,13 +100,13 @@ jobs:
       postgres:
         image: postgres:16-alpine
         env:
-          POSTGRES_DB: hook_ci
-          POSTGRES_USER: hook
-          POSTGRES_PASSWORD: hook_ci_password
+          POSTGRES_DB: nobe_ci
+          POSTGRES_USER: nobe
+          POSTGRES_PASSWORD: nobe_ci_password
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U hook -d hook_ci"
+          --health-cmd "pg_isready -U nobe -d nobe_ci"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 20
@@ -160,17 +163,17 @@ jobs:
       - name: Validate Docker Compose config
         run: |
           cat > .env.ci <<'EOF'
-          HOOK_PORT=15555
-          HOOK_IMAGE_TAG=ci
-          POSTGRES_DB=hook
-          POSTGRES_USER=hook
+          NOBE_PORT=15555
+          NOBE_IMAGE_TAG=ci
+          POSTGRES_DB=nobe
+          POSTGRES_USER=nobe
           POSTGRES_PASSWORD=ci-postgres-password
-          HOOK_LOG_LEVEL=info
-          HOOK_ADMIN_USERNAME=admin
-          HOOK_ADMIN_EMAIL=admin@example.com
-          HOOK_ADMIN_PASSWORD_B64=YWRtaW4tcGFzc3dvcmQtMTIz
-          HOOK_JWT_SECRET=ci-jwt-secret-with-enough-length-for-validation
-          HOOK_PROVIDER_KEY_SECRET=ci-provider-key-secret-with-enough-length
+          NOBE_LOG_LEVEL=info
+          NOBE_ADMIN_USERNAME=admin
+          NOBE_ADMIN_EMAIL=admin@example.com
+          NOBE_ADMIN_PASSWORD_B64=YWRtaW4tcGFzc3dvcmQtMTIz
+          NOBE_JWT_SECRET=ci-jwt-secret-with-enough-length-for-validation
+          NOBE_PROVIDER_KEY_SECRET=ci-provider-key-secret-with-enough-length
           EOF
           docker compose --env-file .env.ci config >/dev/null
           docker compose --env-file .env.ci -f docker-compose.prebuilt.yml config >/dev/null
@@ -183,9 +186,9 @@ jobs:
           load: true
           push: false
           platforms: linux/amd64
+          tags: nobe:local
           build-args: |
             RUST_BUILD_PROFILE=ci
-          tags: nobe:ci
           cache-from: type=gha,scope=ci-smoke
           cache-to: type=gha,mode=max,scope=ci-smoke
 

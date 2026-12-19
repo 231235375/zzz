@@ -1,23 +1,23 @@
 #!/usr/bin/env sh
 set -eu
 
-# NOBE_* is canonical; preserve compatibility with existing HOOK_* deployments.
-export HOOK_CONFIG_PATH="${NOBE_CONFIG_PATH:-${HOOK_CONFIG_PATH:-/app/config.yaml}}"
-export HOOK_SERVER_HOST="${NOBE_SERVER_HOST:-${HOOK_SERVER_HOST:-0.0.0.0}}"
-export HOOK_SERVER_PORT="${NOBE_SERVER_PORT:-${HOOK_SERVER_PORT:-5555}}"
-export HOOK_LOG_LEVEL="${NOBE_LOG_LEVEL:-${HOOK_LOG_LEVEL:-info}}"
-export HOOK_DATABASE_URL="${NOBE_DATABASE_URL:-${HOOK_DATABASE_URL:-}}"
-export HOOK_REDIS_URL="${NOBE_REDIS_URL:-${HOOK_REDIS_URL:-}}"
-export HOOK_JWT_SECRET="${NOBE_JWT_SECRET:-${HOOK_JWT_SECRET:-}}"
-export HOOK_PROVIDER_KEY_SECRET="${NOBE_PROVIDER_KEY_SECRET:-${HOOK_PROVIDER_KEY_SECRET:-}}"
-export HOOK_ADMIN_USERNAME="${NOBE_ADMIN_USERNAME:-${HOOK_ADMIN_USERNAME:-}}"
-export HOOK_ADMIN_EMAIL="${NOBE_ADMIN_EMAIL:-${HOOK_ADMIN_EMAIL:-}}"
-export HOOK_ADMIN_PASSWORD_B64="${NOBE_ADMIN_PASSWORD_B64:-${HOOK_ADMIN_PASSWORD_B64:-}}"
+# NOBE_* is canonical; preserve compatibility with existing NOBE_* deployments.
+export NOBE_CONFIG_PATH="${NOBE_CONFIG_PATH:-/app/config.yaml}"
+export NOBE_SERVER_HOST="${NOBE_SERVER_HOST:-0.0.0.0}"
+export NOBE_SERVER_PORT="${NOBE_SERVER_PORT:-5555}"
+export NOBE_LOG_LEVEL="${NOBE_LOG_LEVEL:-info}"
+export NOBE_DATABASE_URL="${NOBE_DATABASE_URL:-}"
+export NOBE_REDIS_URL="${NOBE_REDIS_URL:-}"
+export NOBE_JWT_SECRET="${NOBE_JWT_SECRET:-}"
+export NOBE_PROVIDER_KEY_SECRET="${NOBE_PROVIDER_KEY_SECRET:-}"
+export NOBE_ADMIN_USERNAME="${NOBE_ADMIN_USERNAME:-}"
+export NOBE_ADMIN_EMAIL="${NOBE_ADMIN_EMAIL:-}"
+export NOBE_ADMIN_PASSWORD_B64="${NOBE_ADMIN_PASSWORD_B64:-}"
 
-CONFIG_PATH="${HOOK_CONFIG_PATH:-/app/config.yaml}"
-SERVER_HOST="${HOOK_SERVER_HOST:-0.0.0.0}"
-SERVER_PORT="${HOOK_SERVER_PORT:-5555}"
-LOG_LEVEL="${HOOK_LOG_LEVEL:-info}"
+CONFIG_PATH="${NOBE_CONFIG_PATH:-/app/config.yaml}"
+SERVER_HOST="${NOBE_SERVER_HOST:-0.0.0.0}"
+SERVER_PORT="${NOBE_SERVER_PORT:-5555}"
+LOG_LEVEL="${NOBE_LOG_LEVEL:-info}"
 
 required_env() {
   name="$1"
@@ -34,8 +34,8 @@ yaml_quote() {
 }
 
 decode_admin_password() {
-  if ! decoded="$(printf '%s' "$HOOK_ADMIN_PASSWORD_B64" | base64 -d)"; then
-    echo "HOOK_ADMIN_PASSWORD_B64 must be valid base64" >&2
+  if ! decoded="$(printf '%s' "$NOBE_ADMIN_PASSWORD_B64" | base64 -d)"; then
+    echo "NOBE_ADMIN_PASSWORD_B64 must be valid base64" >&2
     exit 1
   fi
 
@@ -49,23 +49,23 @@ server:
   port: $SERVER_PORT
 
 database:
-  url: $(yaml_quote "$HOOK_DATABASE_URL")
+  url: $(yaml_quote "$NOBE_DATABASE_URL")
   scheme: "postgres"
   host: "postgres"
   port: 5432
-  username: "hook"
+  username: "nobe"
   password:
-  name: "hook"
+  name: "nobe"
 
 jwt:
-  secret: $(yaml_quote "$HOOK_JWT_SECRET")
+  secret: $(yaml_quote "$NOBE_JWT_SECRET")
   access_token_ttl_seconds: 86400
   refresh_token_ttl_seconds: 604800
 
 admin:
   id: "00000000-0000-7000-8000-000000000000"
-  username: $(yaml_quote "$HOOK_ADMIN_USERNAME")
-  email: $(yaml_quote "$HOOK_ADMIN_EMAIL")
+  username: $(yaml_quote "$NOBE_ADMIN_USERNAME")
+  email: $(yaml_quote "$NOBE_ADMIN_EMAIL")
   role: "admin"
   is_active: true
   password_hash: $(yaml_quote "$admin_password_hash")
@@ -158,10 +158,10 @@ EOF
 append_runtime_config() {
   cat >> "$CONFIG_PATH" <<EOF
 security:
-  provider_key_secret: $(yaml_quote "$HOOK_PROVIDER_KEY_SECRET")
+  provider_key_secret: $(yaml_quote "$NOBE_PROVIDER_KEY_SECRET")
 
 redis:
-  url: $(yaml_quote "$HOOK_REDIS_URL")
+  url: $(yaml_quote "$NOBE_REDIS_URL")
   scheme: "redis"
   host: "redis"
   port: 6379
@@ -169,7 +169,7 @@ redis:
   password:
   database:
   protocol: "resp3"
-  key_prefix: "hook"
+  key_prefix: "nobe"
   scheduling_snapshot_ttl_seconds: 3600
 
 tracing:
@@ -189,19 +189,19 @@ write_config() {
   append_runtime_config
 }
 
-required_env HOOK_DATABASE_URL
-required_env HOOK_REDIS_URL
-required_env HOOK_JWT_SECRET
-required_env HOOK_PROVIDER_KEY_SECRET
-required_env HOOK_ADMIN_USERNAME
-required_env HOOK_ADMIN_EMAIL
-required_env HOOK_ADMIN_PASSWORD_B64
+required_env NOBE_DATABASE_URL
+required_env NOBE_REDIS_URL
+required_env NOBE_JWT_SECRET
+required_env NOBE_PROVIDER_KEY_SECRET
+required_env NOBE_ADMIN_USERNAME
+required_env NOBE_ADMIN_EMAIL
+required_env NOBE_ADMIN_PASSWORD_B64
 
 write_config
 
 if [ "$#" -eq 0 ]; then
-  hook_backend --config "$CONFIG_PATH" migration up
-  exec hook_backend --config "$CONFIG_PATH"
+  nobe_backend --config "$CONFIG_PATH" migration up
+  exec nobe_backend --config "$CONFIG_PATH"
 fi
 
-exec hook_backend --config "$CONFIG_PATH" "$@"
+exec nobe_backend --config "$CONFIG_PATH" "$@"

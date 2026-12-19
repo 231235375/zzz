@@ -85,7 +85,7 @@ async fn execute_task_run(
     let code = claim.record.code.clone();
     mark_running(running.clone(), &code, true).await;
     if let Err(error) = execute_claimed_task_run(&store, task, database, claim).await {
-        hook_tracing::error("scheduler execute claimed task failed", &error);
+        nobe_tracing::error("scheduler execute claimed task failed", &error);
     }
     mark_running(running, &code, false).await;
 }
@@ -128,7 +128,7 @@ async fn execute_claimed_task_run(
     let patch = finish_patch(task.run(ScheduleTaskContext { database }, config).await, claim.started_at);
     heartbeat.stop().await;
     if let Err(error) = store.finish_run(&run_id, patch.clone()).await {
-        hook_tracing::error("scheduler finish run failed", &error);
+        nobe_tracing::error("scheduler finish run failed", &error);
     }
     let finish_result = finish_claim(store, &claim, patch).await;
     commit_task_lock(lock).await;
@@ -156,14 +156,14 @@ impl ClaimHeartbeat {
                 match store.renew_claim(&task_code, &lock_owner, now).await {
                     Ok(true) => {}
                     Ok(false) => {
-                        hook_tracing::error(
+                        nobe_tracing::error(
                             "scheduler claim heartbeat lost ownership",
                             &SchedulerError::Infrastructure(format!("task_code={task_code}, lock_owner={lock_owner}")),
                         );
                         return;
                     }
                     Err(error) => {
-                        hook_tracing::error("scheduler claim heartbeat failed", &error);
+                        nobe_tracing::error("scheduler claim heartbeat failed", &error);
                         return;
                     }
                 }
@@ -280,7 +280,7 @@ async fn finish_claim(store: &SchedulerStore, claim: &ScheduledTaskClaim, patch:
     if !updated {
         let task_code = claim.record.code.as_str();
         let lock_owner = claim.lock_owner.as_str();
-        hook_tracing::warn_with_fields!(
+        nobe_tracing::warn_with_fields!(
             "scheduler claim finish ignored because lease owner changed",
             task_code = task_code,
             lock_owner = lock_owner
@@ -291,7 +291,7 @@ async fn finish_claim(store: &SchedulerStore, claim: &ScheduledTaskClaim, patch:
 
 async fn commit_task_lock(lock: sea_orm::DatabaseTransaction) {
     if let Err(error) = lock.commit().await {
-        hook_tracing::error("scheduler advisory lock transaction commit failed", &error);
+        nobe_tracing::error("scheduler advisory lock transaction commit failed", &error);
     }
 }
 

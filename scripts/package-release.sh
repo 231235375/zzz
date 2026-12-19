@@ -30,7 +30,7 @@ prepare_package_dir() {
 }
 
 copy_package_files() {
-  copy_binary hook_backend
+  copy_binary nobe_backend
   copy_binary generate_password_hash
   install -m 0644 "${ROOT_DIR}/packaging/config.example.yaml" "${PACKAGE_DIR}/config/config.example.yaml"
   install -m 0644 "${ROOT_DIR}/README_RELEASE.md" "${PACKAGE_DIR}/README_RELEASE.md"

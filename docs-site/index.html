@@ -149,8 +149,8 @@ docker compose --env-file .env -f docker-compose.prebuilt.yml down</code></pre><
           </div>
           <p>The installer verifies the downloaded package, installs it under <code>/opt/nobe/releases/&lt;version&gt;</code>, updates <code>/opt/nobe/current</code>, writes <code>/etc/nobe/config.example.yaml</code>, and creates <code>/etc/nobe/config.yaml</code> when it does not already exist. Edit <code>/etc/nobe/config.yaml</code> before running Nobe.</p>
           <div class="code-block compact"><pre><code>/opt/nobe/current/bin/generate_password_hash "your-password"
-/opt/nobe/current/bin/hook_backend --config /etc/nobe/config.yaml migration up
-/opt/nobe/current/bin/hook_backend --config /etc/nobe/config.yaml</code></pre></div>
+/opt/nobe/current/bin/nobe_backend --config /etc/nobe/config.yaml migration up
+/opt/nobe/current/bin/nobe_backend --config /etc/nobe/config.yaml</code></pre></div>
         </section>
 
         <section id="local-development" class="doc-section">
@@ -161,7 +161,7 @@ docker compose --env-file .env -f docker-compose.prebuilt.yml down</code></pre><
             <pre id="local-command"><code>pnpm install
 cp config/config.yaml config.yaml
 scripts/generate-password-hash.sh "your-password"
-cargo run -p hook_backend -- migration up
+cargo run -p nobe_backend -- migration up
 NEXT_PUBLIC_SERVER_URL=http://127.0.0.1:5555 pnpm build:frontend:embedded
 NEXT_PUBLIC_SERVER_URL=http://127.0.0.1:5555 pnpm dev</code></pre>
           </div>
@@ -169,7 +169,7 @@ NEXT_PUBLIC_SERVER_URL=http://127.0.0.1:5555 pnpm dev</code></pre>
             <tbody>
               <tr><th>Backend</th><td><code>http://127.0.0.1:5555</code></td></tr>
               <tr><th>Frontend</th><td><code>http://127.0.0.1:8082</code></td></tr>
-              <tr><th>Checks</th><td><code>cargo check -p hook_backend</code>, <code>pnpm lint:frontend</code>, <code>pnpm build:frontend</code></td></tr>
+              <tr><th>Checks</th><td><code>cargo check -p nobe_backend</code>, <code>pnpm lint:frontend</code>, <code>pnpm build:frontend</code></td></tr>
             </tbody>
           </table>
         </section>

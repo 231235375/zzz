@@ -1,7 +1,7 @@
 # Nobe
 
 <p align="center">
-  <img src="apps/hook_frontend/public/logo/logo.svg" width="240" alt="Nobe Logo">
+  <img src="apps/nobe_frontend/public/logo/logo.svg" width="240" alt="Nobe Logo">
 </p>
 
 <p align="center">
@@ -37,8 +37,8 @@ Nobe 是一个 Rust 与 pnpm monorepo，用于构建 AI API 网关、用户控�
 ```text
 .
 ├── apps/
-│   ├── hook_backend/      # Axum 后端入口、LLM 代理、迁移、监控和调度
-│   └── hook_frontend/     # Next.js 前端控制台和管理后台
+│   ├── nobe_backend/      # Axum 后端入口、LLM 代理、迁移、监控和调度
+│   └── nobe_frontend/     # Next.js 前端控制台和管理后台
 ├── crates/
 │   ├── api_token/         # API 令牌
 │   ├── model/             # 全局模型目录
@@ -50,7 +50,7 @@ Nobe 是一个 Rust 与 pnpm monorepo，用于构建 AI API 网关、用户控�
 ├── config/config.yaml     # 默认本地配置
 ├── Dockerfile             # 多阶段镜像，内嵌前端静态产物
 ├── docker-compose.yml     # PostgreSQL、Redis 和 Nobe 源码构建部署
-├── docker-compose.prebuilt.yml # PostgreSQL、Redis 和 GHCR 镜像部署
+├── docker-compose.prebuilt.yml # 备用 Docker Compose 配置
 ├── deploy.sh              # Docker Compose 一键部署脚本
 ├── install.sh             # GitHub Release 二进制包安装脚本
 ├── update.sh              # Docker Compose 一键更新脚本
@@ -62,56 +62,18 @@ Nobe 是一个 Rust 与 pnpm monorepo，用于构建 AI API 网关、用户控�
 
 品牌资源：
 
-- `apps/hook_frontend/public/logo/logo.svg`：完整 logo 和文字。
-- `apps/hook_frontend/public/logo/logo-icon.svg`：icon 版本。
+- `apps/nobe_frontend/public/logo/logo.svg`：完整 logo 和文字。
+- `apps/nobe_frontend/public/logo/logo-icon.svg`：icon 版本。
 
 ## 部署
-
-### Docker Compose（推荐：预构建 GHCR 镜像）
-
-稳定版 tag 会发布多架构镜像 `ghcr.io/231235375/nobe`。`latest`、`edge` 和 `nightly` 均指向最新 `main` 构建，版本 tag 单独发布。这个部署方式会启动 PostgreSQL、Redis 和预构建 Nobe 镜像，执行 `migration up`，然后在 `http://127.0.0.1:5555` 提供前端和 API。
-
-```bash
-git clone https://github.com/231235375/zzz.git Nobe
-cd Nobe
-NOBE_COMPOSE_FILES=docker-compose.prebuilt.yml ./deploy.sh
-```
-
-`./deploy.sh` 首次运行会创建 `.env`，要求输入管理员用户名、邮箱和密码，然后启动 Docker Compose。PostgreSQL 密码、JWT secret、provider key 加密密钥会自动生成。PostgreSQL 和 Redis 的运行数据保存在 `nobe-postgres` 与 `nobe-redis` Docker named volumes。
-
-如果要固定到某个已发布镜像 tag，可设置 `NOBE_IMAGE_TAG`：
-
-```bash
-NOBE_IMAGE_TAG=v1.0.1 NOBE_COMPOSE_FILES=docker-compose.prebuilt.yml ./deploy.sh
-```
-
-常用部署命令：
-
-```bash
-docker compose --env-file .env -f docker-compose.prebuilt.yml logs -f nobe
-docker compose --env-file .env -f docker-compose.prebuilt.yml ps
-docker compose --env-file .env -f docker-compose.prebuilt.yml down
-```
-
-`docker compose down` 只停止容器，不删除 named volumes。只有明确要删除部署数据时才执行 `docker compose down -v`。
-
-### 一键更新
-
-预构建镜像 Docker Compose 部署后，可在部署目录直接执行：
-
-```bash
-NOBE_COMPOSE_FILES=docker-compose.prebuilt.yml ./update.sh
-```
-
-`update.sh` 会拉取最新的 `ghcr.io/231235375/nobe:${NOBE_IMAGE_TAG:-latest}` 镜像，拉取 PostgreSQL 和 Redis 基础镜像，并重建容器。它不会删除 Docker named volumes。
 
 ### Docker Compose Source Build
 
 如果你希望在服务器上从当前源码构建镜像，可以使用 Source Build 部署。它会在 Docker 内编译内嵌前端和后端，启动 PostgreSQL 和 Redis，执行 `migration up`，然后在 `http://127.0.0.1:5555` 提供前端和 API。
 
 ```bash
-git clone https://github.com/231235375/zzz.git Nobe
-cd Nobe
+git clone https://github.com/231235375/zzz.git /www/wwwroot/nobe
+cd /www/wwwroot/nobe
 ./deploy.sh
 ```
 
@@ -134,7 +96,7 @@ GitHub Releases 会发布 Linux 与 macOS 平台包：
 - `install.sh`
 - `SHA256SUMS`
 
-这些包包含 `hook_backend`、`generate_password_hash`、二进制部署配置模板和许可证，适合 PostgreSQL 与 Redis 已经由外部托管的部署方式。它们不会启动 PostgreSQL 或 Redis。
+这些包包含 `nobe_backend`、`generate_password_hash`、二进制部署配置模板和许可证，适合 PostgreSQL 与 Redis 已经由外部托管的部署方式。它们不会启动 PostgreSQL 或 Redis。
 
 ```bash
 curl -fsSL https://github.com/231235375/zzz/releases/latest/download/install.sh | sudo bash
@@ -146,12 +108,12 @@ curl -fsSL https://github.com/231235375/zzz/releases/latest/download/install.sh 
 curl -fsSL https://github.com/231235375/zzz/releases/download/v0.1.0/install.sh | sudo bash -s -- --version v0.1.0
 ```
 
-安装脚本会下载当前平台包，按 `SHA256SUMS` 校验后安装到 `/opt/nobe/releases/<version>`，更新 `/opt/nobe/current`，写入 `/etc/nobe/config.example.yaml`，并在配置不存在时创建 `/etc/nobe/config.yaml`。编辑 `/etc/nobe/config.yaml` 后执行：
+安装脚本会下载当前平台包，按 `SHA256SUMS` 校验后安装到 `/www/wwwroot/nobe/releases/<version>`，更新 `/www/wwwroot/nobe/current`，写入 `/etc/nobe/config.example.yaml`，并在配置不存在时创建 `/etc/nobe/config.yaml`。编辑 `/etc/nobe/config.yaml` 后执行：
 
 ```bash
-/opt/nobe/current/bin/generate_password_hash "your-password"
-/opt/nobe/current/bin/hook_backend --config /etc/nobe/config.yaml migration up
-/opt/nobe/current/bin/hook_backend --config /etc/nobe/config.yaml
+/www/wwwroot/nobe/current/bin/generate_password_hash "your-password"
+/www/wwwroot/nobe/current/bin/nobe_backend --config /etc/nobe/config.yaml migration up
+/www/wwwroot/nobe/current/bin/nobe_backend --config /etc/nobe/config.yaml
 ```
 
 ### 不使用 Docker 的源码构建
@@ -163,9 +125,9 @@ pnpm install
 cp config/config.yaml config.yaml
 scripts/generate-password-hash.sh "your-password"
 # 将输出的密码 hash、数据库、Redis 和密钥配置写入 config.yaml。
-cargo run -p hook_backend -- migration up
+cargo run -p nobe_backend -- migration up
 pnpm build:frontend:embedded
-cargo run -p hook_backend
+cargo run -p nobe_backend
 ```
 
 ## 本地开发
@@ -178,7 +140,7 @@ cargo run -p hook_backend
 pnpm install
 cp config/config.yaml config.yaml
 scripts/generate-password-hash.sh "your-password"
-cargo run -p hook_backend -- migration up
+cargo run -p nobe_backend -- migration up
 NEXT_PUBLIC_SERVER_URL=http://127.0.0.1:5555 pnpm build:frontend:embedded
 NEXT_PUBLIC_SERVER_URL=http://127.0.0.1:5555 pnpm dev
 ```
@@ -199,12 +161,12 @@ NEXT_PUBLIC_SERVER_URL=http://127.0.0.1:5555 pnpm start:embedded
 迁移命令：
 
 ```bash
-cargo run -p hook_backend -- migration up       # 应用 baseline，不清空已有完整表
-cargo run -p hook_backend -- migration status   # 查看 baseline 表状态
-cargo run -p hook_backend -- migration down     # 删除 baseline 表和迁移标记
-cargo run -p hook_backend -- migration fresh    # 删除后重建 baseline
-cargo run -p hook_backend -- migration refresh  # 删除后重建 baseline
-cargo run -p hook_backend -- migration reset    # 删除 baseline 表和迁移标记
+cargo run -p nobe_backend -- migration up       # 应用 baseline，不清空已有完整表
+cargo run -p nobe_backend -- migration status   # 查看 baseline 表状态
+cargo run -p nobe_backend -- migration down     # 删除 baseline 表和迁移标记
+cargo run -p nobe_backend -- migration fresh    # 删除后重建 baseline
+cargo run -p nobe_backend -- migration refresh  # 删除后重建 baseline
+cargo run -p nobe_backend -- migration reset    # 删除 baseline 表和迁移标记
 ```
 
 ## API 入口

@@ -265,7 +265,7 @@ fn validate_update_rejects_empty_template_html() {
 
 fn system_settings_response() -> SystemSettingsResponse {
     SystemSettingsResponse {
-        site_name: "Hook".into(),
+        site_name: "Nobe".into(),
         site_subtitle: String::new(),
         public_base_url: "https://hook.test".into(),
         site_logo_base64: String::new(),
@@ -285,7 +285,7 @@ fn system_settings_response() -> SystemSettingsResponse {
         auth_google_client_secret_set: false,
         auth_evm_enabled: false,
         auth_evm_chain_ids: "1".into(),
-        auth_evm_statement: "Sign in to Hook".into(),
+        auth_evm_statement: "Sign in to Nobe".into(),
         password_reset_enabled: false,
         email_config_enabled: false,
         support_ticket_email_notifications_enabled: false,
@@ -328,7 +328,7 @@ fn system_settings_response() -> SystemSettingsResponse {
         smtp_username: String::new(),
         smtp_password_set: false,
         smtp_from_email: String::new(),
-        smtp_from_name: "Hook".into(),
+        smtp_from_name: "Nobe".into(),
         smtp_encryption: SmtpEncryption::Tls,
         email_suffix_mode: EmailSuffixMode::None,
         email_suffixes: String::new(),

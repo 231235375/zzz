@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ENV_FILE="${HOOK_CI_ENV_FILE:-.env.ci}"
+ENV_FILE="${NOBE_CI_ENV_FILE:-.env.ci}"
 COMPOSE_PROJECT_NAME="nobe-ci-smoke-${GITHUB_RUN_ID:-local}-${GITHUB_RUN_ATTEMPT:-1}"
 OVERRIDE_FILE="$(mktemp)"
 
@@ -40,10 +40,10 @@ cleanup() {
 }
 
 wait_for_health() {
-  local health_url="http://127.0.0.1:${HOOK_PORT:-15555}/health"
+  local health_url="http://127.0.0.1:${NOBE_PORT:-15555}/health"
   for attempt in $(seq 1 60); do
-    if curl -fsS "$health_url" >/tmp/hook-ci-health.json; then
-      cat /tmp/hook-ci-health.json
+    if curl -fsS "$health_url" >/tmp/nobe-ci-health.json; then
+      cat /tmp/nobe-ci-health.json
       return
     fi
     echo "Waiting for Nobe health endpoint (${attempt}/60): $health_url"
@@ -61,7 +61,7 @@ main() {
   write_override_file
   trap cleanup EXIT
 
-  compose up -d
+  compose up --no-build -d
   wait_for_health
 }
 

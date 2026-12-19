@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-CONFIG_PATH="${HOOK_CI_CONFIG_PATH:-config/ci.yaml}"
-DATABASE_URL="${HOOK_CI_DATABASE_URL:-postgres://hook:hook_ci_password@127.0.0.1:5432/hook_ci}"
+CONFIG_PATH="${NOBE_CI_CONFIG_PATH:-config/ci.yaml}"
+DATABASE_URL="${NOBE_CI_DATABASE_URL:-postgres://nobe:nobe_ci_password@127.0.0.1:5432/nobe_ci}"
 BASELINE_VERSION="m20260605_000001_initial_stable_baseline"
 SENTINEL_ID="00000000-0000-7000-8000-00000000c101"
 SENTINEL_CODE="ci-preserve"
 
 run_migration_up() {
-  cargo run -p hook_backend -- --config "$CONFIG_PATH" migration up
+  cargo run -p nobe_backend -- --config "$CONFIG_PATH" migration up
 }
 
 query_scalar() {

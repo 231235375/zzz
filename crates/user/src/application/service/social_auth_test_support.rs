@@ -172,7 +172,7 @@ impl Default for TestAuthProviderConfig {
             wallet: WalletProviderSettings {
                 evm_enabled: true,
                 evm_chain_ids: vec![1],
-                evm_statement: "Sign in to Hook".into(),
+                evm_statement: "Sign in to Nobe".into(),
                 domain: "app.example.com".into(),
             },
         }

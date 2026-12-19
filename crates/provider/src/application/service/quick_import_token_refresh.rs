@@ -26,7 +26,7 @@ where
     for source in sources {
         if let Err(error) = refresh_source(&args, source.clone(), &mut report, options.refresh_threshold_minutes).await {
             report.failed_count += 1;
-            hook_tracing::warn_with_fields!(
+            nobe_tracing::warn_with_fields!(
                 "sub2api quick import token refresh skipped source after failure",
                 provider_id = source.provider_id,
                 source_id = source.id,
