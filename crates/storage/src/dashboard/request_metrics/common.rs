@@ -41,5 +41,5 @@ pub(super) fn request_is_timeout(record: &request_records::Model) -> bool {
 }
 
 pub(super) fn request_is_quota_limited(record: &request_records::Model) -> bool {
-    record.client_error_type.as_deref() == Some("hook_api_error") || record.client_error_message.as_deref().is_some_and(|value| value.contains("quota"))
+    record.client_error_type.as_deref() == Some("nobe_api_error") || record.client_error_message.as_deref().is_some_and(|value| value.contains("quota"))
 }
