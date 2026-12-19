@@ -94,21 +94,21 @@ validate_email() {
   fi
 }
 
-echo "Initialize Hook Docker Compose deployment."
-HOOK_ADMIN_USERNAME="$(prompt_with_default "Admin username" "$DEFAULT_ADMIN_USERNAME")"
-HOOK_ADMIN_EMAIL="$(prompt_with_default "Admin email" "$DEFAULT_ADMIN_EMAIL")"
-HOOK_ADMIN_PASSWORD="$(prompt_required_password)"
+echo "Initialize Nobe Docker Compose deployment."
+NOBE_ADMIN_USERNAME="$(prompt_with_default "Admin username" "$DEFAULT_ADMIN_USERNAME")"
+NOBE_ADMIN_EMAIL="$(prompt_with_default "Admin email" "$DEFAULT_ADMIN_EMAIL")"
+NOBE_ADMIN_PASSWORD="$(prompt_required_password)"
 
-validate_required "Admin username" "$HOOK_ADMIN_USERNAME"
-validate_required "Admin email" "$HOOK_ADMIN_EMAIL"
-validate_env_scalar "Admin username" "$HOOK_ADMIN_USERNAME"
-validate_env_scalar "Admin email" "$HOOK_ADMIN_EMAIL"
-validate_email "$HOOK_ADMIN_EMAIL"
+validate_required "Admin username" "$NOBE_ADMIN_USERNAME"
+validate_required "Admin email" "$NOBE_ADMIN_EMAIL"
+validate_env_scalar "Admin username" "$NOBE_ADMIN_USERNAME"
+validate_env_scalar "Admin email" "$NOBE_ADMIN_EMAIL"
+validate_email "$NOBE_ADMIN_EMAIL"
 
 POSTGRES_PASSWORD="$(random_secret 32)"
-HOOK_JWT_SECRET="$(random_secret 64)"
-HOOK_PROVIDER_KEY_SECRET="$(random_secret 64)"
-HOOK_ADMIN_PASSWORD_B64="$(base64_value "$HOOK_ADMIN_PASSWORD")"
+NOBE_JWT_SECRET="$(random_secret 64)"
+NOBE_PROVIDER_KEY_SECRET="$(random_secret 64)"
+NOBE_ADMIN_PASSWORD_B64="$(base64_value "$NOBE_ADMIN_PASSWORD")"
 
 umask 077
 cat > "$ENV_FILE" <<EOF
@@ -116,15 +116,15 @@ POSTGRES_DB=hook
 POSTGRES_USER=hook
 POSTGRES_PASSWORD=$POSTGRES_PASSWORD
 
-HOOK_PORT=5555
-HOOK_LOG_LEVEL=info
-HOOK_ADMIN_USERNAME=$HOOK_ADMIN_USERNAME
-HOOK_ADMIN_EMAIL=$HOOK_ADMIN_EMAIL
-HOOK_ADMIN_PASSWORD_B64=$HOOK_ADMIN_PASSWORD_B64
-HOOK_JWT_SECRET=$HOOK_JWT_SECRET
-HOOK_PROVIDER_KEY_SECRET=$HOOK_PROVIDER_KEY_SECRET
+NOBE_PORT=5555
+NOBE_LOG_LEVEL=info
+NOBE_ADMIN_USERNAME=$NOBE_ADMIN_USERNAME
+NOBE_ADMIN_EMAIL=$NOBE_ADMIN_EMAIL
+NOBE_ADMIN_PASSWORD_B64=$NOBE_ADMIN_PASSWORD_B64
+NOBE_JWT_SECRET=$NOBE_JWT_SECRET
+NOBE_PROVIDER_KEY_SECRET=$NOBE_PROVIDER_KEY_SECRET
 EOF
 
 echo "Created $ENV_FILE"
-echo "Admin username: $HOOK_ADMIN_USERNAME"
-echo "Admin email: $HOOK_ADMIN_EMAIL"
+echo "Admin username: $NOBE_ADMIN_USERNAME"
+echo "Admin email: $NOBE_ADMIN_EMAIL"
