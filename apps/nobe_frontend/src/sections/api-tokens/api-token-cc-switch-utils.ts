@@ -130,7 +130,7 @@ function ccSwitchUsageScript() {
 }
 
 function providerName(siteName: string | null | undefined, tokenName: string) {
-  const prefix = siteName?.trim() || 'Hook';
+  const prefix = siteName?.trim() || 'Nobe';
   return `${prefix} - ${tokenName}`;
 }
 

@@ -100,14 +100,14 @@ impl RegistrationEmailConfig for TestEmailConfig {
 
 fn ready_email_settings(email_config_enabled: bool) -> EmailSettings {
     EmailSettings {
-        site_name: "Hook".into(),
+        site_name: "Nobe".into(),
         feature_enabled: true,
         email_config_enabled,
         smtp_host: "smtp.example.com".into(),
         smtp_username: "smtp-user".into(),
         smtp_password_set: true,
         smtp_from_email: "noreply@example.com".into(),
-        smtp_from_name: "Hook".into(),
+        smtp_from_name: "Nobe".into(),
         smtp_encryption: SmtpEncryption::Tls,
     }
 }

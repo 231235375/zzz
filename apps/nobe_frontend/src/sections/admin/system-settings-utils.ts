@@ -140,7 +140,7 @@ export const DEFAULT_SETTINGS_FORM: SystemSettingsForm = {
   smtp_password: '',
   smtp_password_set: false,
   smtp_from_email: '',
-  smtp_from_name: 'Hook',
+  smtp_from_name: 'Nobe',
   smtp_encryption: 'tls',
   email_suffix_mode: 'none',
   email_suffixes: '',

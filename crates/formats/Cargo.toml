@@ -2,7 +2,7 @@
 name = "formats"
 version.workspace = true
 edition.workspace = true
-description = "AI API format conversion and planning logic for Hook"
+description = "AI API format conversion and planning logic for Nobe"
 
 [dependencies]
 base64.workspace = true

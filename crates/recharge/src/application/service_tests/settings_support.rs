@@ -4,7 +4,7 @@ use types::system_setting::{EmailSuffixMode, RequestRecordLevel, SmtpEncryption,
 
 pub(super) fn system_settings() -> SystemSettings {
     SystemSettings {
-        site_name: "Hook".into(),
+        site_name: "Nobe".into(),
         site_subtitle: String::new(),
         public_base_url: "https://hook.test".into(),
         site_logo_base64: String::new(),
@@ -24,7 +24,7 @@ pub(super) fn system_settings() -> SystemSettings {
         auth_google_client_secret_set: false,
         auth_evm_enabled: false,
         auth_evm_chain_ids: "1".into(),
-        auth_evm_statement: "Sign in to Hook".into(),
+        auth_evm_statement: "Sign in to Nobe".into(),
         password_reset_enabled: false,
         email_config_enabled: false,
         support_ticket_email_notifications_enabled: false,

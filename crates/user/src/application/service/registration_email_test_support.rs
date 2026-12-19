@@ -132,14 +132,14 @@ fn test_registration_policy() -> TestRegistrationPolicy {
 fn test_email_config() -> TestRegistrationEmailConfig {
     TestRegistrationEmailConfig {
         settings: EmailSettings {
-            site_name: "Hook".into(),
+            site_name: "Nobe".into(),
             feature_enabled: true,
             email_config_enabled: true,
             smtp_host: "smtp.example.com".into(),
             smtp_username: "smtp-user".into(),
             smtp_password_set: true,
             smtp_from_email: "noreply@example.com".into(),
-            smtp_from_name: "Hook".into(),
+            smtp_from_name: "Nobe".into(),
             smtp_encryption: SmtpEncryption::Tls,
         },
         template: RegistrationEmailTemplate {
