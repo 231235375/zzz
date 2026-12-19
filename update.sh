@@ -7,7 +7,9 @@ COMPOSE_ARGS=()
 
 set_compose_args() {
   COMPOSE_ARGS=(--env-file "$ENV_FILE")
-  if [[ -n "${HOOK_COMPOSE_FILES:-}" ]]; then
+  if [[ -z "${HOOK_COMPOSE_FILES:-}" ]]; then
+    COMPOSE_ARGS+=(-f docker-compose.yml)
+  else
     local old_ifs="$IFS"
     local file
     IFS=':'
@@ -51,4 +53,4 @@ update_source
 update_dependency_images
 rebuild_hook
 
-echo "Hook is updated. Docker named volumes were not removed."
+echo "Hook is rebuilt from this repository source. Docker named volumes were not removed."
