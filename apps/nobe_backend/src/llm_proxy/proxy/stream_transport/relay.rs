@@ -312,7 +312,7 @@ impl Drop for StreamRelay {
         let record = drop_record::drop_terminal_record(self);
         tokio::spawn(async move {
             if let Err(error) = record_stream_attempt(record).await {
-                hook_tracing::warn_with_fields!("failed to record dropped streaming request candidate", error = error);
+                nobe_tracing::warn_with_fields!("failed to record dropped streaming request candidate", error = error);
             }
         });
     }
