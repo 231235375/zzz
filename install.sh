@@ -17,11 +17,11 @@ Usage:
              [--config-dir /etc/nobe] [--bin-dir /usr/local/bin]
 
 Environment variables:
-  HOOK_VERSION      Release tag. Defaults to the latest GitHub Release.
-  HOOK_REPO         GitHub repository. Defaults to zzispp/Hook.
-  HOOK_INSTALL_DIR  Install root. Defaults to /opt/nobe.
-  HOOK_CONFIG_DIR   Config directory. Defaults to /etc/nobe.
-  HOOK_BIN_DIR      Symlink directory. Defaults to /usr/local/bin.
+  NOBE_VERSION      Release tag. Defaults to the latest GitHub Release.
+  NOBE_REPO         GitHub repository. Defaults to 231235375/zzz.
+  NOBE_INSTALL_DIR  Install root. Defaults to /opt/nobe.
+  NOBE_CONFIG_DIR   Config directory. Defaults to /etc/nobe.
+  NOBE_BIN_DIR      Symlink directory. Defaults to /usr/local/bin.
 USAGE
 }
 
