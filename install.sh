@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO="${NOBE_REPO:-${HOOK_REPO:-231235375/zzz}}"
-VERSION="${NOBE_VERSION:-${HOOK_VERSION:-}}"
-INSTALL_DIR="${NOBE_INSTALL_DIR:-${HOOK_INSTALL_DIR:-/www/wwwroot/nobe}}"
-CONFIG_DIR="${NOBE_CONFIG_DIR:-${HOOK_CONFIG_DIR:-/etc/nobe}}"
-BIN_DIR="${NOBE_BIN_DIR:-${HOOK_BIN_DIR:-/usr/local/bin}}"
+REPO="${NOBE_REPO:-231235375/zzz}"
+VERSION="${NOBE_VERSION:-}"
+INSTALL_DIR="${NOBE_INSTALL_DIR:-/www/wwwroot/nobe}"
+CONFIG_DIR="${NOBE_CONFIG_DIR:-/etc/nobe}"
+BIN_DIR="${NOBE_BIN_DIR:-/usr/local/bin}"
 TMP_DIR=""
 
 usage() {
@@ -171,7 +171,7 @@ install_config_example() {
 
 install_binary_links() {
   mkdir -p "$BIN_DIR"
-  ln -sfn "${INSTALL_DIR}/current/bin/hook_backend" "${BIN_DIR}/hook_backend"
+  ln -sfn "${INSTALL_DIR}/current/bin/nobe_backend" "${BIN_DIR}/nobe_backend"
   ln -sfn "${INSTALL_DIR}/current/bin/generate_password_hash" "${BIN_DIR}/generate_password_hash"
 }
 
@@ -186,8 +186,8 @@ Generate an admin password hash with:
   ${INSTALL_DIR}/current/bin/generate_password_hash "your-password"
 
 Then run:
-  ${INSTALL_DIR}/current/bin/hook_backend --config ${CONFIG_DIR}/config.yaml migration up
-  ${INSTALL_DIR}/current/bin/hook_backend --config ${CONFIG_DIR}/config.yaml
+  ${INSTALL_DIR}/current/bin/nobe_backend --config ${CONFIG_DIR}/config.yaml migration up
+  ${INSTALL_DIR}/current/bin/nobe_backend --config ${CONFIG_DIR}/config.yaml
 EOF
 }
 
