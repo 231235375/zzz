@@ -169,7 +169,7 @@ redis:
   password:
   database:
   protocol: "resp3"
-  key_prefix: "nobe"
+  key_prefix: "hook"
   scheduling_snapshot_ttl_seconds: 3600
 
 tracing:
