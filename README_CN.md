@@ -1,7 +1,7 @@
-# Hook
+# Nobe
 
 <p align="center">
-  <img src="apps/hook_frontend/public/logo/logo.svg" width="240" alt="Hook Logo">
+  <img src="apps/hook_frontend/public/logo/logo.svg" width="240" alt="Nobe Logo">
 </p>
 
 <p align="center">
@@ -16,9 +16,9 @@
 
 ## 简介
 
-Hook 是一个 Rust 与 pnpm monorepo，用于构建 AI API 网关、用户控制台和运营管理后台。后端基于 Axum、SeaORM、Redis 和 PostgreSQL，负责代理、鉴权、调度、计费、监控和管理接口；前端基于 Next.js、React、MUI 和 TypeScript，提供用户与管理员界面。
+Nobe 是一个 Rust 与 pnpm monorepo，用于构建 AI API 网关、用户控制台和运营管理后台。后端基于 Axum、SeaORM、Redis 和 PostgreSQL，负责代理、鉴权、调度、计费、监控和管理接口；前端基于 Next.js、React、MUI 和 TypeScript，提供用户与管理员界面。
 
-用户通过 Hook 令牌访问 `/v1` 或 `/v1beta`，系统按模型、供应商、分组、钱包余额和权限策略完成路由、计费、记录和监控。
+用户通过 Nobe 令牌访问 `/v1` 或 `/v1beta`，系统按模型、供应商、分组、钱包余额和权限策略完成路由、计费、记录和监控。
 
 ## 功能
 
