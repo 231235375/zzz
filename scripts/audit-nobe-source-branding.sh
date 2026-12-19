@@ -5,7 +5,7 @@ set -euo pipefail
 # Generic programming terms such as React "hooks" and hook-form are intentional
 # and are not considered product-brand residue.
 ROOTS=(apps/nobe_backend/src apps/nobe_frontend/src crates)
-PATTERN='HOOK_[A-Z0-9_]+|hook_(backend|frontend|tracing)|hook-(backend|frontend|tracing)|/opt/hook(-[[:alnum:]_-]+)?([^[:alnum:]_-]|$)|/www/wwwroot/hook(-[[:alnum:]_-]+)?([^[:alnum:]_-]|$)|/etc/hook(-[[:alnum:]_-]+)?([^[:alnum:]_-]|$)|ghcr\.io'
+PATTERN='HOOK_[A-Z0-9_]+|hook_(backend|frontend|tracing)|hook_api_[a-z0-9_]+|hook-(backend|frontend|tracing)|/opt/hook(-[[:alnum:]_-]+)?([^[:alnum:]_-]|$)|/www/wwwroot/hook(-[[:alnum:]_-]+)?([^[:alnum:]_-]|$)|/etc/hook(-[[:alnum:]_-]+)?([^[:alnum:]_-]|$)|ghcr\.io'
 
 if grep -RInE --binary-files=without-match \
   --include='*.rs' --include='*.ts' --include='*.tsx' --include='*.js' \
