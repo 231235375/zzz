@@ -72,8 +72,8 @@ Nobe 是一个 Rust 与 pnpm monorepo，用于构建 AI API 网关、用户控�
 稳定版 tag 会发布多架构镜像 `ghcr.io/231235375/nobe`。`latest`、`edge` 和 `nightly` 均指向最新 `main` 构建，版本 tag 单独发布。这个部署方式会启动 PostgreSQL、Redis 和预构建 Nobe 镜像，执行 `migration up`，然后在 `http://127.0.0.1:5555` 提供前端和 API。
 
 ```bash
-git clone https://github.com/231235375/zzz.git Nobe
-cd Nobe
+git clone https://github.com/231235375/zzz.git /www/wwwroot/nobe
+cd /www/wwwroot/nobe
 NOBE_COMPOSE_FILES=docker-compose.prebuilt.yml ./deploy.sh
 ```
 
@@ -110,8 +110,8 @@ NOBE_COMPOSE_FILES=docker-compose.prebuilt.yml ./update.sh
 如果你希望在服务器上从当前源码构建镜像，可以使用 Source Build 部署。它会在 Docker 内编译内嵌前端和后端，启动 PostgreSQL 和 Redis，执行 `migration up`，然后在 `http://127.0.0.1:5555` 提供前端和 API。
 
 ```bash
-git clone https://github.com/231235375/zzz.git Nobe
-cd Nobe
+git clone https://github.com/231235375/zzz.git /www/wwwroot/nobe
+cd /www/wwwroot/nobe
 ./deploy.sh
 ```
 
@@ -146,12 +146,12 @@ curl -fsSL https://github.com/231235375/zzz/releases/latest/download/install.sh 
 curl -fsSL https://github.com/231235375/zzz/releases/download/v0.1.0/install.sh | sudo bash -s -- --version v0.1.0
 ```
 
-安装脚本会下载当前平台包，按 `SHA256SUMS` 校验后安装到 `/opt/nobe/releases/<version>`，更新 `/opt/nobe/current`，写入 `/etc/nobe/config.example.yaml`，并在配置不存在时创建 `/etc/nobe/config.yaml`。编辑 `/etc/nobe/config.yaml` 后执行：
+安装脚本会下载当前平台包，按 `SHA256SUMS` 校验后安装到 `/www/wwwroot/nobe/releases/<version>`，更新 `/www/wwwroot/nobe/current`，写入 `/etc/nobe/config.example.yaml`，并在配置不存在时创建 `/etc/nobe/config.yaml`。编辑 `/etc/nobe/config.yaml` 后执行：
 
 ```bash
-/opt/nobe/current/bin/generate_password_hash "your-password"
-/opt/nobe/current/bin/hook_backend --config /etc/nobe/config.yaml migration up
-/opt/nobe/current/bin/hook_backend --config /etc/nobe/config.yaml
+/www/wwwroot/nobe/current/bin/generate_password_hash "your-password"
+/www/wwwroot/nobe/current/bin/hook_backend --config /etc/nobe/config.yaml migration up
+/www/wwwroot/nobe/current/bin/hook_backend --config /etc/nobe/config.yaml
 ```
 
 ### 不使用 Docker 的源码构建
