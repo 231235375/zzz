@@ -1,7 +1,7 @@
 # Nobe
 
 <p align="center">
-  <img src="apps/hook_frontend/public/logo/logo.svg" width="240" alt="Nobe Logo">
+  <img src="apps/nobe_frontend/public/logo/logo.svg" width="240" alt="Nobe Logo">
 </p>
 
 <p align="center">
@@ -37,8 +37,8 @@ Nobe 是一个 Rust 与 pnpm monorepo，用于构建 AI API 网关、用户控�
 ```text
 .
 ├── apps/
-│   ├── hook_backend/      # Axum 后端入口、LLM 代理、迁移、监控和调度
-│   └── hook_frontend/     # Next.js 前端控制台和管理后台
+│   ├── nobe_backend/      # Axum 后端入口、LLM 代理、迁移、监控和调度
+│   └── nobe_frontend/     # Next.js 前端控制台和管理后台
 ├── crates/
 │   ├── api_token/         # API 令牌
 │   ├── model/             # 全局模型目录
@@ -62,8 +62,8 @@ Nobe 是一个 Rust 与 pnpm monorepo，用于构建 AI API 网关、用户控�
 
 品牌资源：
 
-- `apps/hook_frontend/public/logo/logo.svg`：完整 logo 和文字。
-- `apps/hook_frontend/public/logo/logo-icon.svg`：icon 版本。
+- `apps/nobe_frontend/public/logo/logo.svg`：完整 logo 和文字。
+- `apps/nobe_frontend/public/logo/logo-icon.svg`：icon 版本。
 
 ## 部署
 
@@ -134,7 +134,7 @@ GitHub Releases 会发布 Linux 与 macOS 平台包：
 - `install.sh`
 - `SHA256SUMS`
 
-这些包包含 `hook_backend`、`generate_password_hash`、二进制部署配置模板和许可证，适合 PostgreSQL 与 Redis 已经由外部托管的部署方式。它们不会启动 PostgreSQL 或 Redis。
+这些包包含 `nobe_backend`、`generate_password_hash`、二进制部署配置模板和许可证，适合 PostgreSQL 与 Redis 已经由外部托管的部署方式。它们不会启动 PostgreSQL 或 Redis。
 
 ```bash
 curl -fsSL https://github.com/231235375/zzz/releases/latest/download/install.sh | sudo bash
@@ -150,8 +150,8 @@ curl -fsSL https://github.com/231235375/zzz/releases/download/v0.1.0/install.sh 
 
 ```bash
 /www/wwwroot/nobe/current/bin/generate_password_hash "your-password"
-/www/wwwroot/nobe/current/bin/hook_backend --config /etc/nobe/config.yaml migration up
-/www/wwwroot/nobe/current/bin/hook_backend --config /etc/nobe/config.yaml
+/www/wwwroot/nobe/current/bin/nobe_backend --config /etc/nobe/config.yaml migration up
+/www/wwwroot/nobe/current/bin/nobe_backend --config /etc/nobe/config.yaml
 ```
 
 ### 不使用 Docker 的源码构建
@@ -163,9 +163,9 @@ pnpm install
 cp config/config.yaml config.yaml
 scripts/generate-password-hash.sh "your-password"
 # 将输出的密码 hash、数据库、Redis 和密钥配置写入 config.yaml。
-cargo run -p hook_backend -- migration up
+cargo run -p nobe_backend -- migration up
 pnpm build:frontend:embedded
-cargo run -p hook_backend
+cargo run -p nobe_backend
 ```
 
 ## 本地开发
@@ -178,7 +178,7 @@ cargo run -p hook_backend
 pnpm install
 cp config/config.yaml config.yaml
 scripts/generate-password-hash.sh "your-password"
-cargo run -p hook_backend -- migration up
+cargo run -p nobe_backend -- migration up
 NEXT_PUBLIC_SERVER_URL=http://127.0.0.1:5555 pnpm build:frontend:embedded
 NEXT_PUBLIC_SERVER_URL=http://127.0.0.1:5555 pnpm dev
 ```
@@ -199,12 +199,12 @@ NEXT_PUBLIC_SERVER_URL=http://127.0.0.1:5555 pnpm start:embedded
 迁移命令：
 
 ```bash
-cargo run -p hook_backend -- migration up       # 应用 baseline，不清空已有完整表
-cargo run -p hook_backend -- migration status   # 查看 baseline 表状态
-cargo run -p hook_backend -- migration down     # 删除 baseline 表和迁移标记
-cargo run -p hook_backend -- migration fresh    # 删除后重建 baseline
-cargo run -p hook_backend -- migration refresh  # 删除后重建 baseline
-cargo run -p hook_backend -- migration reset    # 删除 baseline 表和迁移标记
+cargo run -p nobe_backend -- migration up       # 应用 baseline，不清空已有完整表
+cargo run -p nobe_backend -- migration status   # 查看 baseline 表状态
+cargo run -p nobe_backend -- migration down     # 删除 baseline 表和迁移标记
+cargo run -p nobe_backend -- migration fresh    # 删除后重建 baseline
+cargo run -p nobe_backend -- migration refresh  # 删除后重建 baseline
+cargo run -p nobe_backend -- migration reset    # 删除 baseline 表和迁移标记
 ```
 
 ## API 入口
