@@ -1,7 +1,7 @@
 # Nobe
 
 <p align="center">
-  <img src="apps/hook_frontend/public/logo/logo.svg" width="240" alt="Nobe Logo">
+  <img src="apps/nobe_frontend/public/logo/logo.svg" width="240" alt="Nobe Logo">
 </p>
 
 <p align="center">
@@ -38,7 +38,7 @@ Users call Nobe with Nobe-issued tokens through `/v1` or `/v1beta`. Nobe routes 
 .
 ├── apps/
 │   ├── nobe_backend/      # Axum backend, LLM proxy, migrations, monitoring, scheduling
-│   └── hook_frontend/     # Next.js user console and admin panel
+│   └── nobe_frontend/     # Next.js user console and admin panel
 ├── crates/                # Shared Rust domain modules
 ├── config/config.yaml     # Default local config
 ├── Dockerfile             # Multi-stage image with embedded frontend assets
@@ -55,8 +55,8 @@ Users call Nobe with Nobe-issued tokens through `/v1` or `/v1beta`. Nobe routes 
 
 Brand assets:
 
-- `apps/hook_frontend/public/logo/logo.svg`: full logo with text.
-- `apps/hook_frontend/public/logo/logo-icon.svg`: icon logo.
+- `apps/nobe_frontend/public/logo/logo.svg`: full logo with text.
+- `apps/nobe_frontend/public/logo/logo-icon.svg`: icon logo.
 
 ## Deployment
 
