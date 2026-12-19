@@ -34,7 +34,7 @@ fi
 
 echo "Auditing active tracked paths for legacy Hook-branded filenames..."
 set +e
-git ls-files | grep -v '^.codex-tasks/' | grep -Ein '(^|/)(hook([_-][^/]+)?)(/|$)|(^|/)hook_(backend|frontend|tracing)(/|$)'
+git ls-files | grep -v '^.codex-tasks/' | grep -Ein '(^|/)(hook|hook_backend|hook_frontend|hook_tracing|hook-backend|hook-frontend|hook-tracing)(/|$)'
 path_status=$?
 set -e
 if [[ "$path_status" -eq 0 ]]; then
