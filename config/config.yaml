@@ -7,12 +7,12 @@ database:
   scheme: "postgres"
   host: "localhost"
   port: 5433
-  username: "postgres"
+  username: "nobe"
   password: "123456"
   name: "postgres"
 
 jwt:
-  secret: "hook-local-development-jwt-secret-change-before-deploy"
+  secret: "nobe-local-development-jwt-secret-change-before-deploy"
   access_token_ttl_seconds: 86400
   refresh_token_ttl_seconds: 604800
 
@@ -89,7 +89,7 @@ auth:
       path_pattern: "/api/notifications/{source_type}/{source_id}"
 
 security:
-  provider_key_secret: "hook-local-development-provider-key-secret-change-before-deploy"
+  provider_key_secret: "nobe-local-development-provider-key-secret-change-before-deploy"
 
 redis:
   url: "redis://default:@localhost:6380?protocol=resp3"
@@ -100,7 +100,7 @@ redis:
   password: ""
   database:
   protocol: "resp3"
-  key_prefix: "hook"
+  key_prefix: "nobe"
   scheduling_snapshot_ttl_seconds: 3600
 
 tracing:
