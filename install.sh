@@ -3,7 +3,7 @@ set -euo pipefail
 
 REPO="${NOBE_REPO:-${HOOK_REPO:-231235375/zzz}}"
 VERSION="${NOBE_VERSION:-${HOOK_VERSION:-}}"
-INSTALL_DIR="${NOBE_INSTALL_DIR:-${HOOK_INSTALL_DIR:-/opt/nobe}}"
+INSTALL_DIR="${NOBE_INSTALL_DIR:-${HOOK_INSTALL_DIR:-/www/wwwroot/nobe}}"
 CONFIG_DIR="${NOBE_CONFIG_DIR:-${HOOK_CONFIG_DIR:-/etc/nobe}}"
 BIN_DIR="${NOBE_BIN_DIR:-${HOOK_BIN_DIR:-/usr/local/bin}}"
 TMP_DIR=""
@@ -13,13 +13,13 @@ usage() {
 Install or update Nobe from GitHub Release assets.
 
 Usage:
-  install.sh [--version vX.Y.Z] [--repo owner/name] [--install-dir /opt/nobe]
+  install.sh [--version vX.Y.Z] [--repo owner/name] [--install-dir /www/wwwroot/nobe]
              [--config-dir /etc/nobe] [--bin-dir /usr/local/bin]
 
 Environment variables:
   NOBE_VERSION      Release tag. Defaults to the latest GitHub Release.
   NOBE_REPO         GitHub repository. Defaults to 231235375/zzz.
-  NOBE_INSTALL_DIR  Install root. Defaults to /opt/nobe.
+  NOBE_INSTALL_DIR  Install root. Defaults to /www/wwwroot/nobe.
   NOBE_CONFIG_DIR   Config directory. Defaults to /etc/nobe.
   NOBE_BIN_DIR      Symlink directory. Defaults to /usr/local/bin.
 USAGE
