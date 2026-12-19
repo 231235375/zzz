@@ -65,8 +65,8 @@ Brand assets:
 The workflow publishes multi-arch images to `ghcr.io/231235375/nobe`. `latest`, `edge`, and `nightly` track the latest `main` build; version tags are published separately for releases. This deployment starts PostgreSQL, Redis, and the prebuilt Nobe image, runs `migration up`, then serves the frontend and API from `http://127.0.0.1:5555`.
 
 ```bash
-git clone https://github.com/231235375/zzz.git Nobe
-cd Nobe
+git clone https://github.com/231235375/zzz.git /www/wwwroot/nobe
+cd /www/wwwroot/nobe
 NOBE_COMPOSE_FILES=docker-compose.prebuilt.yml ./deploy.sh
 ```
 
@@ -103,8 +103,8 @@ NOBE_COMPOSE_FILES=docker-compose.prebuilt.yml ./update.sh
 Use source-build deployment when you want to build the image locally from this checkout. It compiles the embedded frontend and backend inside Docker, starts PostgreSQL and Redis, runs `migration up`, then serves the frontend and API from `http://127.0.0.1:5555`.
 
 ```bash
-git clone https://github.com/231235375/zzz.git Nobe
-cd Nobe
+git clone https://github.com/231235375/zzz.git /www/wwwroot/nobe
+cd /www/wwwroot/nobe
 ./deploy.sh
 ```
 
@@ -139,12 +139,12 @@ To install a specific version:
 curl -fsSL https://github.com/231235375/zzz/releases/download/v0.1.0/install.sh | sudo bash -s -- --version v0.1.0
 ```
 
-The installer downloads the current platform package, verifies it against `SHA256SUMS`, installs it under `/opt/nobe/releases/<version>`, updates `/opt/nobe/current`, writes `/etc/nobe/config.example.yaml`, and creates `/etc/nobe/config.yaml` when it does not already exist. Edit `/etc/nobe/config.yaml`, then run:
+The installer downloads the current platform package, verifies it against `SHA256SUMS`, installs it under `/www/wwwroot/nobe/releases/<version>`, updates `/www/wwwroot/nobe/current`, writes `/etc/nobe/config.example.yaml`, and creates `/etc/nobe/config.yaml` when it does not already exist. Edit `/etc/nobe/config.yaml`, then run:
 
 ```bash
-/opt/nobe/current/bin/generate_password_hash "your-password"
-/opt/nobe/current/bin/hook_backend --config /etc/nobe/config.yaml migration up
-/opt/nobe/current/bin/hook_backend --config /etc/nobe/config.yaml
+/www/wwwroot/nobe/current/bin/generate_password_hash "your-password"
+/www/wwwroot/nobe/current/bin/hook_backend --config /etc/nobe/config.yaml migration up
+/www/wwwroot/nobe/current/bin/hook_backend --config /etc/nobe/config.yaml
 ```
 
 ### Source Build Without Docker
