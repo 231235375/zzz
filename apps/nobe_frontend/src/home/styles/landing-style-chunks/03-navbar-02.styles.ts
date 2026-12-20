@@ -143,12 +143,18 @@ export const landingStyles03Navbar02 = String.raw`
   padding: 14px;
   margin-bottom: 6px;
   border-radius: 12px;
-  background: linear-gradient(125deg, rgba(var(--pro-glow-dark, 124, 58, 237), 0.35), rgba(var(--pro-glow, 168, 85, 247), 0.35), rgba(var(--pro-glow-light, 217, 70, 239), 0.3));
-  border: 1px solid rgba(var(--pro-glow, 168, 85, 247), 0.35);
-  box-shadow: 0 0 24px rgba(var(--pro-glow, 168, 85, 247), 0.22);
+  background: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   text-decoration: none;
   color: #fff;
-  transition: transform 0.15s ease, box-shadow 0.2s ease;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.ln-navbar-mobile-pro:hover {
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .ln-navbar-mobile-pro:active {
