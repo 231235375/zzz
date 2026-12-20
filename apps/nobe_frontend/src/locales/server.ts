@@ -65,7 +65,7 @@ function detectHeaderLanguage(header?: string | null): LangCode {
   const preferred = (header ?? '')
     .split(',')
     .map(parseHeaderLanguage)
-    .filter((item): item is HeaderLanguage => Boolean(item) && item!.weight > 0)
+    .filter((item): item is HeaderLanguage => item !== undefined && item.weight > 0)
     .sort((left, right) => right.weight - left.weight || left.index - right.index);
 
   for (const item of preferred) {
