@@ -209,6 +209,27 @@ export const landingStyles03Navbar01 = String.raw`
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
 }
 
+/* Keep sign-in / console actions crisp: no frosted-glass surface. */
+.ln-navbar-right > .ln-navbar-pro {
+  background: transparent;
+  background-size: auto;
+  animation: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  border-color: transparent;
+  text-shadow: none;
+}
+
+.ln-navbar-right > .ln-navbar-pro::before {
+  display: none;
+}
+
+.ln-navbar-right > .ln-navbar-pro:hover {
+  box-shadow: none;
+  background: rgba(255, 255, 255, 0.08);
+}
+
 .ln-navbar-pro::before {
   content: '';
   position: absolute;
