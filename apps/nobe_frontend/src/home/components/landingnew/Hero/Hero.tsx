@@ -1,6 +1,6 @@
 'use client';
 
-import type { RefObject, CSSProperties } from 'react';
+import type { RefObject } from 'react';
 import type { PublicSiteInfo } from 'src/types/system-setting';
 import type { ThemeColorPreset } from 'src/theme/with-settings';
 
@@ -20,13 +20,10 @@ import { useAuthContext } from 'src/auth/hooks';
 import { getHeroCodeSnippets, type HeroCodeSnippet } from './hero-content';
 
 const DEFAULT_API_BASE_URL = '/v1';
-const THEME_ATTRIBUTE = 'data-color-scheme';
 
 type HeroPalette = {
   readonly accentColor: string;
   readonly accentForeground: string;
-  readonly dotGradientFrom: string;
-  readonly dotGradientTo: string;
 };
 
 type HeroCodeDropdownProps = {
@@ -63,54 +60,14 @@ function useApiBaseUrl(): string {
   return apiBaseUrl;
 }
 
-function hexToRgba(hex: string, alpha: number): string {
-  const cleanHex = hex.replace('#', '').trim();
-  let r = 0;
-  let g = 0;
-  let b = 0;
-
-  if (cleanHex.length === 3) {
-    r = parseInt(cleanHex[0] + cleanHex[0], 16);
-    g = parseInt(cleanHex[1] + cleanHex[1], 16);
-    b = parseInt(cleanHex[2] + cleanHex[2], 16);
-  } else if (cleanHex.length === 6) {
-    r = parseInt(cleanHex.slice(0, 2), 16);
-    g = parseInt(cleanHex.slice(2, 4), 16);
-    b = parseInt(cleanHex.slice(4, 6), 16);
-  }
-
-  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
-}
-
-function getHeroPalette(primaryColor: ThemeColorPreset, isDark: boolean): HeroPalette {
-  const preset = primaryColorPresets[primaryColor] || primaryColorPresets.default;
+function useHeroPalette(): HeroPalette {
+  const { state } = useSettingsContext();
+  const preset = primaryColorPresets[state.primaryColor] || primaryColorPresets.default;
 
   return {
     accentColor: preset.main,
     accentForeground: preset.contrastText,
-    dotGradientFrom: hexToRgba(preset.main, isDark ? 0.3 : 0.35),
-    dotGradientTo: hexToRgba(isDark ? (preset.light || preset.main) : (preset.dark || preset.main), 0.24),
   };
-}
-
-function useHeroPalette(): HeroPalette {
-  const { state } = useSettingsContext();
-  const [isDark, setIsDark] = useState(false);
-
-  useEffect(() => {
-    const checkDark = () => {
-      setIsDark(document.documentElement.getAttribute(THEME_ATTRIBUTE) === 'dark');
-    };
-
-    checkDark();
-
-    const observer = new MutationObserver(checkDark);
-    observer.observe(document.documentElement, { attributeFilter: [THEME_ATTRIBUTE] });
-
-    return () => observer.disconnect();
-  }, []);
-
-  return getHeroPalette(state.primaryColor, isDark);
 }
 
 function HeroCodeDropdown(props: HeroCodeDropdownProps) {
@@ -280,7 +237,7 @@ type HeroProps = {
   readonly visualReady: boolean;
 };
 
-export default function Hero({ siteInfo, visualReady }: HeroProps) {
+export default function Hero({ siteInfo }: HeroProps) {
   const palette = useHeroPalette();
   return (
     <section className="ln-hero">
