@@ -169,6 +169,10 @@ export const landingStyles03Navbar02 = String.raw`
 }
 
 @media (max-width: 768px) {
+  .ln-navbar-right > .ln-navbar-language-control {
+    display: none;
+  }
+
   .ln-navbar-language {
     display: none;
   }
