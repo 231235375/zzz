@@ -2,7 +2,6 @@
 
 import type { RefObject } from 'react';
 import type { PublicSiteInfo } from 'src/types/system-setting';
-import type { ThemeColorPreset } from 'src/theme/with-settings';
 
 import { FaArrowRight } from 'react-icons/fa6';
 import { useRef, useState, useEffect, useCallback } from 'react';
