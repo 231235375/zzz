@@ -188,10 +188,19 @@ export const landingStyles03Navbar02 = String.raw`
     letter-spacing: 0.04em;
   }
 
+  .ln-navbar-mobile-language .ln-navbar-language-control {
+    display: inline-flex;
+    flex: 0 1 auto;
+    min-width: 142px;
+    justify-content: flex-start;
+    padding: 0 10px;
+  }
+
   .ln-navbar-mobile-language .ln-navbar-language {
     display: block;
-    flex: 0 1 130px;
-    max-width: 130px;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 110px;
   }
 
   .ln-navbar-hamburger {
