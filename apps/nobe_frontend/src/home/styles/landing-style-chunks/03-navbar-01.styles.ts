@@ -124,6 +124,19 @@ export const landingStyles03Navbar01 = String.raw`
   color: #fff;
 }
 
+/* Desktop language selector uses a light surface for clear contrast. */
+.ln-navbar-right > .ln-navbar-language {
+  background: #fff;
+  color: #18151f;
+  border-color: rgba(24, 21, 31, 0.16);
+  color-scheme: light;
+}
+
+.ln-navbar-right > .ln-navbar-language option {
+  background: #fff;
+  color: #18151f;
+}
+
 .ln-navbar-right {
   display: flex;
   align-items: center;
