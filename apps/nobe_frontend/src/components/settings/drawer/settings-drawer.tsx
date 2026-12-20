@@ -2,12 +2,12 @@
 
 import type { SettingsState, SettingsDrawerProps } from '../types';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { hasKeys, varAlpha } from 'minimal-shared/utils';
 
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
 import Badge from '@mui/material/Badge';
+import Button from '@mui/material/Button';
 import Drawer from '@mui/material/Drawer';
 import SvgIcon from '@mui/material/SvgIcon';
 import Tooltip from '@mui/material/Tooltip';
@@ -15,9 +15,10 @@ import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 
 import { themeConfig } from 'src/theme/theme-config';
-import { useAuthContext } from 'src/auth/hooks';
-import { updateSystemSettings } from 'src/actions/system-settings';
 import { primaryColorPresets } from 'src/theme/with-settings';
+
+import { updateSystemSettings } from 'src/actions/system-settings';
+import { useAuthContext } from 'src/auth/hooks';
 
 import { settingIcons } from './icons';
 import { Iconify } from '../../iconify';
