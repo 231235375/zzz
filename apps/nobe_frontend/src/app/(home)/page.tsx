@@ -4,6 +4,10 @@ import { CONFIG } from 'src/global-config';
 import LandingPage from 'src/home/pages/LandingPage';
 import enLanding from 'src/locales/langs/en/landing.json';
 import cnLanding from 'src/locales/langs/cn/landing.json';
+import koLanding from 'src/locales/langs/ko/landing.json';
+import jaLanding from 'src/locales/langs/ja/landing.json';
+import deLanding from 'src/locales/langs/de/landing.json';
+import esLanding from 'src/locales/langs/es/landing.json';
 import { getServerTranslations } from 'src/locales/server';
 import { getSiteInfo } from 'src/actions/site-info-server';
 import { fallbackLng, type LangCode } from 'src/locales/locales-config';
@@ -13,10 +17,10 @@ import { fallbackLng, type LangCode } from 'src/locales/locales-config';
 const STATIC_LANDING_METADATA: Record<LangCode, typeof cnLanding.pageMetadata> = {
   cn: cnLanding.pageMetadata,
   en: enLanding.pageMetadata,
-  ko: enLanding.pageMetadata,
-  ja: enLanding.pageMetadata,
-  de: enLanding.pageMetadata,
-  es: enLanding.pageMetadata,
+  ko: koLanding.pageMetadata,
+  ja: jaLanding.pageMetadata,
+  de: deLanding.pageMetadata,
+  es: esLanding.pageMetadata,
 };
 
 export async function generateMetadata(): Promise<Metadata> {
