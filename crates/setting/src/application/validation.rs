@@ -53,10 +53,18 @@ pub fn validate_update(input: &SystemSettingsUpdate) -> SettingResult<()> {
         return Err(SettingError::InvalidInput("update payload is empty".into()));
     }
     validate_site_name(input.site_name.as_deref())?;
-    if input.theme_primary_color.as_deref().is_some_and(|v| !matches!(v, "default" | "preset1" | "preset2" | "preset3" | "preset4" | "preset5")) {
+    if input
+        .theme_primary_color
+        .as_deref()
+        .is_some_and(|v| !matches!(v, "default" | "preset1" | "preset2" | "preset3" | "preset4" | "preset5"))
+    {
         return Err(SettingError::InvalidInput("theme_primary_color is not supported".into()));
     }
-    if input.theme_font_family.as_deref().is_some_and(|v| !matches!(v, "Public Sans Variable" | "Inter Variable" | "DM Sans Variable" | "Nunito Sans Variable")) {
+    if input
+        .theme_font_family
+        .as_deref()
+        .is_some_and(|v| !matches!(v, "Public Sans Variable" | "Inter Variable" | "DM Sans Variable" | "Nunito Sans Variable"))
+    {
         return Err(SettingError::InvalidInput("theme_font_family is not supported".into()));
     }
     if input.theme_font_size.is_some_and(|v| !(12..=20).contains(&v)) {
