@@ -14,6 +14,7 @@ import { useSettingsContext } from 'src/components/settings';
 import { useAuthContext } from 'src/auth/hooks';
 
 import { Logo } from '../../common/SVGComponents';
+import { ColorSchemeToggle } from 'src/components/color-scheme-toggle';
 
 function hexToRgbChannels(hex: string): string {
   const cleanHex = hex.replace('#', '').trim();
@@ -217,6 +218,7 @@ const Navbar = ({ siteInfo }: NavbarProps) => {
         </div>
 
         <div className="ln-navbar-right">
+          <ColorSchemeToggle />
           <div className="ln-navbar-language-control">
             <span className="ln-navbar-language-icon" aria-hidden="true">文A</span>
             <select
@@ -293,6 +295,10 @@ const Navbar = ({ siteInfo }: NavbarProps) => {
 
         {menuOpen && (
           <div className="ln-navbar-mobile-menu">
+            <div className="ln-navbar-mobile-language">
+              <span>Appearance</span>
+              <ColorSchemeToggle />
+            </div>
             <div className="ln-navbar-mobile-language">
               <label htmlFor="ln-navbar-mobile-language">{t('navbar.docs.language')}</label>
               <div className="ln-navbar-language-control">
