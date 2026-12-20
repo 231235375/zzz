@@ -288,6 +288,26 @@ const Navbar = ({ siteInfo }: NavbarProps) => {
 
         {menuOpen && (
           <div className="ln-navbar-mobile-menu">
+            <div className="ln-navbar-mobile-language">
+              <label htmlFor="ln-navbar-mobile-language">{t('navbar.docs.language')}</label>
+              <select
+                id="ln-navbar-mobile-language"
+                className="ln-navbar-language"
+                aria-label={t('navbar.docs.language')}
+                value={currentLang.value}
+                onChange={(event) => {
+                  const nextLanguage = event.target.value;
+                  void i18n.changeLanguage(nextLanguage);
+                  document.cookie = 'nobe-language=' + nextLanguage + '; path=/; max-age=31536000; samesite=lax';
+                  document.documentElement.lang = nextLanguage;
+                  setMenuOpen(false);
+                }}
+              >
+                {allLangs.map((language) => (
+                  <option key={language.value} value={language.value}>{language.label}</option>
+                ))}
+              </select>
+            </div>
             {authenticated ? (
               <>
                 <Link to={paths.dashboard.root} className="ln-navbar-mobile-pro" onClick={() => setMenuOpen(false)}>
