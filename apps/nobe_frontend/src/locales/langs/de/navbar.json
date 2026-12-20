@@ -1,0 +1,12 @@
+{
+  "app": "App",
+  "job": "Aufgabe",
+  "user": "Benutzer",
+  "travel": "Reise",
+  "invoice": "Rechnung",
+  "blog": {
+    "title": "Blog",
+    "caption": "Benutzerdefinierte Tastenkombinationen."
+  },
+  "subheader": "Unterüberschrift"
+}
