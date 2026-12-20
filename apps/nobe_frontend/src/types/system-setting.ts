@@ -26,6 +26,9 @@ export type SystemSettings = {
   site_subtitle: string;
   public_base_url: string;
   site_logo_base64: string;
+  theme_primary_color: string;
+  theme_font_family: string;
+  theme_font_size: number;
   contact_methods: ContactMethod[];
   api_endpoints: ApiEndpoint[];
   allow_registration: boolean;
@@ -102,6 +105,9 @@ export type SystemSettingsUpdate = Partial<{
   site_subtitle: string;
   public_base_url: string;
   site_logo_base64: string;
+  theme_primary_color: string;
+  theme_font_family: string;
+  theme_font_size: number;
   contact_methods: ContactMethod[];
   api_endpoints: ApiEndpoint[];
   allow_registration: boolean;
@@ -178,6 +184,9 @@ export type PublicSiteInfo = {
   site_logo_base64: string;
   contact_methods: ContactMethod[];
   api_endpoints: ApiEndpoint[];
+  theme_primary_color: string;
+  theme_font_family: string;
+  theme_font_size: number;
 };
 
 export type SystemSettingsSmtpTestRequest = Partial<{
