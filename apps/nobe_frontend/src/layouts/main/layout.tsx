@@ -16,6 +16,7 @@ import { paths } from 'src/routes/paths';
 import { useTranslate } from 'src/locales';
 
 import { Logo } from 'src/components/logo';
+import { ColorSchemeToggle } from 'src/components/color-scheme-toggle';
 
 import { Footer } from './footer';
 import { NavMobile } from './nav/mobile';
@@ -94,6 +95,8 @@ export function MainLayout({
           <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1, sm: 1.5 } }}>
             {/** @slot Contacts popover */}
             <ContactsPopover />
+
+            <ColorSchemeToggle />
 
             {/** @slot Settings button */}
             <SettingsButton />
