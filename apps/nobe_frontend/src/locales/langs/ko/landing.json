@@ -1,0 +1,370 @@
+{
+  "pageMetadata": {
+    "title": "통합 AI 게이트웨이",
+    "titleSuffix": "통합 AI 게이트웨이",
+    "description": "OpenAI, Claude, Gemini 및 CLI 트래픽을 하나의 진입점으로 통합하고 라우팅, 토큰 관리, 비용 한도 및 상태 모니터링을 단일 제어 영역에서 제공합니다."
+  },
+  "siteInfoStatus": {
+    "loading": "사이트 정보 로딩 중",
+    "errorTitle": "사이트 정보를 불러오지 못했습니다",
+    "invalidSiteName": "백엔드 사이트 이름이 비어 있습니다",
+    "retry": "다시 시도"
+  },
+  "navbar": {
+    "links": {
+      "features": "기능",
+      "demo": "실시간 데모",
+      "quickStart": "빠른 시작",
+      "providers": "제공업체"
+    },
+    "actions": {
+      "console": "콘솔 열기",
+      "catalog": "모델 카탈로그 보기",
+      "signIn": "로그인",
+      "signUp": "가입",
+      "github": "GitHub",
+      "menu": "메뉴"
+    },
+    "docs": {
+      "search": "검색",
+      "searchPlaceholder": "검색...",
+      "preferences": "환경설정",
+      "language": "언어",
+      "styling": "스타일",
+      "favorites": "즐겨찾기"
+    }
+  },
+  "hero": {
+    "badge": "AI 게이트웨이",
+    "badgeSuffix": "OpenAI 호환",
+    "headlineSuffix": "통합 AI 게이트웨이",
+    "description": "Claude, OpenAI, Gemini 및 CLI 도구 트래픽을 하나의 진입점으로 통합하고 모델 라우팅, 사용자 토큰, 비용 한도 및 상태 모니터링을 단일 제어 영역에서 제공합니다.",
+    "buttons": {
+      "console": "콘솔 열기",
+      "catalog": "모델 카탈로그 보기",
+      "signIn": "로그인",
+      "signUp": "가입"
+    },
+    "code": {
+      "baseUrl": "기본 URL",
+      "prompt": "{{siteName}}을 통해 통합 AI 게이트웨이 호출"
+    }
+  },
+  "features": {
+    "title": "핵심 기능",
+    "cards": {
+      "models": {
+        "title": "300개 이상의 모델 연결",
+        "description": "OpenAI, Claude, Gemini, DeepSeek, Qwen 및 기타 주요 모델 제공업체를 하나의 진입점으로 통합하여 채팅, 임베딩, 이미지 및 오디오 작업을 지원합니다."
+      },
+      "tokens": {
+        "title": "토큰 및 접근 제어",
+        "description": "사용자와 팀에 API 토큰을 발급하고 그룹 및 역할별로 모델 접근을 제어합니다."
+      },
+      "routing": {
+        "title": "스마트 부하 분산",
+        "description": "우선순위, 가중치 및 상태에 따라 여러 제공업체 엔드포인트로 요청을 라우팅하고 장애 발생 시 자동 전환합니다."
+      },
+      "deployment": {
+        "title": "자체 호스팅 배포",
+        "description": "Docker Compose로 사전 빌드된 GHCR 이미지를 실행하거나 완전한 제어가 필요하면 소스에서 빌드하세요. 데이터와 인증 정보는 자체 환경에 보관됩니다."
+      },
+      "monitoring": {
+        "title": "상태 모니터링 및 감사",
+        "description": "성공률, 지연 시간 및 제공업체 상태를 실시간으로 추적하고 필요할 때 로그와 요청 기록을 확인합니다."
+      },
+      "quota": {
+        "title": "비용 및 할당량 제어",
+        "description": "사용자, 그룹 및 모델별 사용량과 비용을 기록하고 예산이 소진되면 트래픽을 명시적으로 차단합니다."
+      }
+    },
+    "quota": {
+      "monthly": "월간 할당량"
+    },
+    "monitor": {
+      "title": "{{siteName}} 게이트웨이",
+      "frames": {
+        "health": {
+          "prompt": "제공업체 상태 확인",
+          "line1": {
+            "name": "OpenAI    ",
+            "status": "● 정상",
+            "metric": "  45ms"
+          },
+          "line2": {
+            "name": "Claude    ",
+            "status": "● 정상",
+            "metric": "  62ms"
+          },
+          "line3": {
+            "name": "Gemini    ",
+            "status": "○ 성능 저하",
+            "metric": " 380ms"
+          }
+        },
+        "stats": {
+          "prompt": "요청 통계 표시",
+          "line1": {
+            "label": "전체:   ",
+            "value": "12,847",
+            "suffix": " 요청"
+          },
+          "line2": {
+            "label": "성공: ",
+            "value": "99.2%",
+            "suffix": " 가동률"
+          },
+          "line3": {
+            "label": "평균:     ",
+            "value": "124ms",
+            "suffix": " 지연 시간"
+          }
+        },
+        "tokens": {
+          "prompt": "활성 토큰 목록",
+          "line1": {
+            "name": "sk-***xK9  ",
+            "status": "활성",
+            "metric": "  개발팀"
+          },
+          "line2": {
+            "name": "sk-***mP4  ",
+            "status": "활성",
+            "metric": "  스테이징"
+          },
+          "line3": {
+            "name": "sk-***zR7  ",
+            "status": "만료됨",
+            "metric": " 개인용"
+          }
+        }
+      }
+    },
+    "deployOptions": {
+      "dockerCompose": "Docker Compose",
+      "kubernetes": "Kubernetes",
+      "binary": "바이너리",
+      "sourceBuild": "소스 빌드"
+    }
+  },
+  "ecosystem": {
+    "title": "호환 생태계",
+    "items": {
+      "openai": {
+        "models": "GPT-4o · GPT-4.1 · o3 · DALL·E",
+        "badge": "채팅 / 이미지 / 임베딩"
+      },
+      "anthropic": {
+        "models": "Claude 4 Opus · Sonnet · Haiku",
+        "badge": "채팅 / Claude Code"
+      },
+      "google": {
+        "models": "Gemini 2.5 Pro · Flash · Imagen",
+        "badge": "채팅 / 이미지 / 임베딩"
+      },
+      "deepseek": {
+        "models": "DeepSeek R1 · V3 · Coder",
+        "badge": "채팅 / 추론"
+      },
+      "qwen": {
+        "models": "Qwen 3 · Qwen-VL · Qwen-Audio",
+        "badge": "채팅 / 비전 / 오디오"
+      },
+      "azure": {
+        "models": "GPT-4o · Whisper · TTS",
+        "badge": "채팅 / 오디오 / 음성"
+      },
+      "bedrock": {
+        "models": "Claude · Llama · Titan",
+        "badge": "채팅 / 임베딩"
+      },
+      "zhipu": {
+        "models": "GLM-4 · CogView · CogVideo",
+        "badge": "채팅 / 이미지 / 동영상"
+      },
+      "mistral": {
+        "models": "Mistral Large · Medium · Codestral",
+        "badge": "채팅 / 코드"
+      },
+      "ernie": {
+        "models": "ERNIE 4.5 · ERNIE Speed",
+        "badge": "채팅 / 임베딩"
+      },
+      "llama": {
+        "models": "Llama 4 · Llama 3.3",
+        "badge": "채팅 / 코드"
+      },
+      "moonshot": {
+        "models": "Kimi · Moonshot-v1",
+        "badge": "채팅 / 긴 컨텍스트"
+      },
+      "midjourney": {
+        "models": "MJ v6.1 · niji",
+        "badge": "이미지 생성"
+      },
+      "cursor": {
+        "models": "Cursor를 {{siteName}} 게이트웨이에 연결",
+        "badge": "IDE 통합"
+      },
+      "claudeCode": {
+        "models": "API Base를 {{siteName}}으로 설정",
+        "badge": "CLI 통합"
+      },
+      "suno": {
+        "models": "Suno v4 · v3.5",
+        "badge": "음악 생성"
+      },
+      "yi": {
+        "models": "Yi-Lightning · Yi-Large",
+        "badge": "채팅 / 비전"
+      },
+      "custom": {
+        "models": "모든 OpenAI 호환 서비스",
+        "badge": "사용자 지정 헤더 / 본문"
+      }
+    }
+  },
+  "liveDemo": {
+    "title": "{{siteName}} 실제 작동 보기",
+    "subtitle": "다중 제공업체 액세스, 고가용성 부하 분산 및 자동 장애 조치를 몇 초 만에 시뮬레이션합니다",
+    "controls": {
+      "modelLabel": "모델 선택",
+      "presetLabel": "프롬프트 템플릿",
+      "promptLabel": "프롬프트 입력",
+      "promptPlaceholder": "테스트 프롬프트를 입력하세요...",
+      "failoverTitle": "제공업체 장애 시뮬레이션",
+      "failoverDescription": "기본 채널에 장애를 강제로 발생시켜 게이트웨이의 자동 장애 조치를 확인합니다",
+      "send": "게이트웨이 요청 보내기",
+      "running": "시뮬레이션 실행 중..."
+    },
+    "terminalTitle": "{{siteName}} 추적 로그",
+    "emptyState": "요청 대기 중... 왼쪽의 '게이트웨이 요청 보내기'를 클릭해 전달 추적을 확인하세요",
+    "streamTitle": "스트리밍 응답",
+    "streamOutput": "서버 스트림 출력",
+    "modelOptions": {
+      "gpt4o": "gpt-4o (OpenAI 호환 / 일반적인 선택)",
+      "claude": "claude-3-5-sonnet (Anthropic / 강력한 추론)",
+      "gemini": "gemini-1-5-pro (Google / 긴 컨텍스트)",
+      "deepseek": "deepseek-r1 (DeepSeek / 심층 추론)"
+    },
+    "presets": {
+      "gateway": {
+        "label": "AI 게이트웨이란?",
+        "text": "AI 게이트웨이란 무엇이며 핵심 장점은 무엇인가요?"
+      },
+      "joke": {
+        "label": "프로그래머 농담 들려주기",
+        "text": "프로그래머와 버그에 관한 농담을 들려주세요."
+      },
+      "rust": {
+        "label": "Rust Hello World 작성",
+        "text": "가장 기본적인 Rust Hello World 예제를 작성하세요."
+      }
+    },
+    "responses": {
+      "gpt4o": {
+        "gateway": "AI 게이트웨이는 클라이언트와 상위 AI 서비스 사이의 통합 프록시 계층입니다. 인증, 모델 라우팅, 스마트 부하 분산, 속도 제어, 감사 및 자동 장애 조치를 처리하여 팀의 키 노출을 줄이고 장애 발생 시 몇 초 안에 트래픽을 전환합니다.",
+        "joke": "프로그래머가 다크 모드를 좋아하는 이유는 무엇일까요? 밝은 곳에는 버그가 꼬이기 때문입니다.",
+        "rust": "```rust\nfn main() {\n    println!(\"Hello, World!\");\n}\n```\n이 코드는 `println!` 매크로를 사용해 콘솔에 출력하는 표준 Rust 시작 예제입니다."
+      },
+      "claude": {
+        "gateway": "AI 게이트웨이는 여러 모델을 통합하는 원스톱 솔루션입니다. 각 제공업체의 차이를 애플리케이션 코드에 노출하는 대신 프로토콜과 가격 차이를 표준 인터페이스 뒤에 숨기고 우선순위나 가중치에 따라 트래픽을 분배합니다.",
+        "joke": "세상에는 10가지 종류의 사람이 있습니다. 이진수를 이해하는 사람과 이해하지 못하는 사람입니다.",
+        "rust": "```rust\nfn main() {\n    println!(\"Hello, World!\");\n}\n```\nRust에서 `main` 함수는 진입점이며 `println!`은 출력을 기록하는 매크로입니다."
+      },
+      "gemini": {
+        "gateway": "AI 게이트웨이는 모델 제공업체마다 다른 스트리밍, 오류 처리 및 과금 방식으로부터 애플리케이션을 보호하는 고성능 미들웨어 계층입니다. 비용 제어, 보안 및 가용성을 하나의 요청 경로로 통합합니다.",
+        "joke": "한 프로그래머가 쇼핑을 갔습니다. 파트너가 말했습니다. “빵 한 덩이를 사고, 수박이 있으면 하나 사 와.” 가게에 수박이 있었기 때문에 프로그래머는 빵 한 덩이만 사 왔습니다.",
+        "rust": "```rust\nfn main() {\n    println!(\"Hello, World!\");\n}\n```\n`cargo run`을 실행하면 코드를 컴파일하고 실행할 수 있습니다."
+      },
+      "deepseek": {
+        "gateway": "<think>\n사고 과정:\n1. 사용자는 AI 게이트웨이의 정의와 가치를 묻고 있습니다.\n2. 프로토콜 파편화, 자격 증명 분산, 장애 조치 부재라는 핵심 문제를 요약합니다.\n3. 기업 환경에 적합한 구조로 답변합니다.\n</think>\nAI 게이트웨이는 기업 AI 시스템의 핵심 인프라입니다. 주요 제공업체 간 API 형식을 통합하고 통합 라우팅, 스마트 부하 분산 및 장애 조치를 제공하여 여러 상위 채널 간에 트래픽을 안전하게 이동할 수 있습니다.",
+        "joke": "<think>\n사고 과정:\n1. 널리 알려진 프로그래머 농담을 선택합니다.\n2. 바로 이해할 수 있는 진법 변환 농담을 사용합니다.\n</think>\n프로그래머가 핼러윈과 크리스마스를 자주 혼동하는 이유는 무엇일까요? Oct 31과 Dec 25가 같기 때문입니다.",
+        "rust": "<think>\n사고 과정:\n1. 가장 작은 실행 가능한 Rust 프로그램을 생성합니다.\n2. 코드 블록으로 반환합니다.\n</think>\n```rust\nfn main() {\n    println!(\"Hello, World!\");\n}\n```"
+      },
+      "custom": {
+        "deepseek": "<think>\n추론:\n사용자가 입력한 사용자 지정 프롬프트: \"{{prompt}}\". 게이트웨이는 요청을 매핑하고 구성된 {{model}} 상위 제공업체로 전달합니다.\n</think>\n[{{siteName}} Gateway] 사용자 지정 프롬프트에 대한 시뮬레이션 응답입니다. 운영 환경에서는 {{siteName}}이 요청을 구성된 {{model}} 제공업체로 라우팅하고 실제 결과를 스트리밍합니다.",
+        "default": "[{{siteName}} Gateway] 사용자 지정 입력을 받았습니다: \"{{prompt}}\".\n이 환경은 미리보기용입니다. 운영 환경에서는 요청이 {{siteName}}을 통해 구성된 {{model}} 상위 제공업체로 안전하게 라우팅되고 토큰 및 할당량 요금제에 따라 청구됩니다."
+      }
+    },
+    "logs": {
+      "request": "POST /v1/chat/completions (모델: \"{{model}}\")",
+      "authPassed": "API 키 [sk-hook-demo***] 검증 완료... 통과 (사용자: test-dev-team)",
+      "quotaChecked": "할당량 및 지갑 잔액 확인... 정상. 남은 잔액: $84.21",
+      "routeMatched": "라우팅 정책 일치... 대상 모델: \"{{model}}\"",
+      "primarySelected": "스마트 부하 분산: 기본 채널 A 선택 [OpenAI 공식 - 가중치 50%]",
+      "primaryForwarding": "채널 A로 요청 전달 중...",
+      "primaryFailed": "채널 A 실패: [HTTP 503] 서비스를 사용할 수 없음 (상위 속도 제한 또는 장애)",
+      "failoverTriggered": "게이트웨이 장애 조치가 시작되었습니다. 기본 요청이 실패하여 자동 재시도 전략으로 전환합니다.",
+      "secondarySelected": "스마트 부하 분산: 백업 채널 B 선택 [Azure OpenAI 백업 - 우선순위 2]",
+      "secondaryForwarding": "채널 B로 요청 전달 중...",
+      "secondarySuccess": "채널 B가 200 OK를 반환하고 Server-Sent Events 스트림을 설정했습니다.",
+      "primarySuccess": "채널 A가 200 OK를 반환하고 Server-Sent Events 스트림을 설정했습니다.",
+      "streamComplete": "스트리밍이 완료되었습니다. API 연결을 종료했습니다.",
+      "billing": "요금 적용: 토큰 840개 사용 (입력 40 / 출력 800).",
+      "walletUpdated": "지갑 잔액 업데이트: $84.2088."
+    }
+  },
+  "quickStart": {
+    "title": "몇 초 만에 배포 시작",
+    "methods": {
+      "dockerCompose": "Docker Compose 사전 빌드",
+      "sourceBuild": "소스 빌드"
+    },
+    "copyCommand": "명령 복사",
+    "hint": "기본 방식은 Docker Compose를 사용해 저장소에서 Nobe를 직접 빌드합니다."
+  },
+  "providers": {
+    "title": "지원되는 제공업체 채널 및 생태계 통합",
+    "subtitle": "내장된 제공업체 간 프로토콜 변환 기능으로 서로 다른 API를 주요 클라이언트와 개발 프레임워크를 위한 표준 형식으로 통합합니다",
+    "items": {
+      "openai": {
+        "tag": "공식 모델",
+        "description": "GPT-4o, o1, DALL·E 3, 임베딩"
+      },
+      "anthropic": {
+        "tag": "공식 모델",
+        "description": "Claude 3.5 Sonnet, Claude 3 Opus"
+      },
+      "gemini": {
+        "tag": "공식 모델",
+        "description": "Gemini 1.5 Pro, Flash, 2.0 Flash"
+      },
+      "deepseek": {
+        "tag": "주요 채널",
+        "description": "DeepSeek-R1, DeepSeek-V3, 채팅"
+      },
+      "local": {
+        "tag": "자체 호스팅",
+        "description": "Ollama, vLLM, LocalAI, Llama.cpp"
+      },
+      "midjourney": {
+        "tag": "멀티모달",
+        "description": "이미지 생성, 업스케일 및 변형 워크플로"
+      },
+      "qwen": {
+        "tag": "중국 모델",
+        "description": "Qwen 및 전체 Qwen-2.5 Coder/Math 제품군"
+      },
+      "groq": {
+        "tag": "고속 추론",
+        "description": "낮은 지연 시간 추론을 위한 LLaMA 3.1 및 Mixtral"
+      }
+    }
+  },
+  "cta": {
+    "title": "AI 트래픽을 직접 제어하세요",
+    "description": "{{siteName}}을 한 단계로 배포하고 안전한 자체 호스팅 환경에서 모델 라우팅, 부하 분산, 토큰 제한 및 관측 기능을 운영하세요. 오픈 소스이며 무료이고 기본적으로 개인정보를 보호합니다.",
+    "primaryAction": "콘솔 열기",
+    "secondaryAction": "GitHub 저장소"
+  },
+  "footer": {
+    "navigation": "탐색",
+    "community": "커뮤니티",
+    "console": "콘솔 열기",
+    "catalog": "모델 카탈로그",
+    "status": "채널 상태",
+    "createdWith": "제작 도구",
+    "by": "제작"
+  }
+}

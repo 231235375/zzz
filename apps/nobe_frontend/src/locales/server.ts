@@ -1,8 +1,8 @@
 import type { LangCode } from './locales-config';
 
 import { cache } from 'react';
-import { headers } from 'next/headers';
 import { createInstance } from 'i18next';
+import { cookies, headers } from 'next/headers';
 import { initReactI18next } from 'react-i18next/initReactI18next';
 
 import {
@@ -17,13 +17,21 @@ import {
 /**
  * Internationalization configuration for Next.js server-side.
  *
- * Language detection uses only the request Accept-Language header.
+ * A saved language preference takes precedence; otherwise detect the browser language.
  */
 
 const DEFAULT_ACCEPT_LANGUAGE_WEIGHT = 1;
 const DISABLED_ACCEPT_LANGUAGE_WEIGHT = 0;
 const Q_PARAM_PREFIX = 'q=';
-const ENGLISH_LANGUAGE_PREFIX = 'en';
+const LANGUAGE_PREFIXES: Record<string, LangCode> = {
+  zh: 'cn',
+  cn: 'cn',
+  en: 'en',
+  ko: 'ko',
+  ja: 'ja',
+  de: 'de',
+  es: 'es',
+};
 
 type HeaderLanguage = {
   readonly value: string;
@@ -31,24 +39,11 @@ type HeaderLanguage = {
   readonly index: number;
 };
 
-function isChineseLanguage(value?: string | null): boolean {
-  if (!value) {
-    return false;
-  }
-
-  const lower = value.toLowerCase();
-
-  return lower === 'cn' || lower === 'zh' || lower.startsWith('zh-') || lower.startsWith('zh_');
-}
-
-function isEnglishLanguage(value?: string | null): boolean {
-  if (!value) {
-    return false;
-  }
-
-  const lower = value.toLowerCase();
-
-  return lower === ENGLISH_LANGUAGE_PREFIX || lower.startsWith(`${ENGLISH_LANGUAGE_PREFIX}-`);
+function getSupportedLanguage(value?: string | null): LangCode | undefined {
+  if (!value) return undefined;
+  const normalized = value.trim().toLowerCase().replace('_', '-');
+  const language = normalized.split('-')[0];
+  return LANGUAGE_PREFIXES[language];
 }
 
 function parseHeaderLanguage(part: string, index: number): HeaderLanguage | undefined {
@@ -70,19 +65,24 @@ function detectHeaderLanguage(header?: string | null): LangCode {
   const preferred = (header ?? '')
     .split(',')
     .map(parseHeaderLanguage)
-    .filter((item): item is HeaderLanguage => Boolean(item))
-    .sort((left, right) => right.weight - left.weight || left.index - right.index)[0];
+    .filter((item): item is HeaderLanguage => item !== undefined && item.weight > 0)
+    .sort((left, right) => right.weight - left.weight || left.index - right.index);
 
-  if (isChineseLanguage(preferred?.value)) {
-    return 'cn';
+  for (const item of preferred) {
+    const language = getSupportedLanguage(item.value);
+    if (language) return language;
   }
 
-  return isEnglishLanguage(preferred?.value) ? 'en' : fallbackLng;
+  return fallbackLng;
 }
 
 export async function detectLanguage() {
+  const cookieStore = await cookies();
+  const savedLanguage = cookieStore.get('nobe-language')?.value;
+  if (savedLanguage && ['cn', 'en', 'ko', 'ja', 'de', 'es'].includes(savedLanguage)) {
+    return savedLanguage as LangCode;
+  }
   const headerStore = await headers();
-
   return detectHeaderLanguage(headerStore.get('accept-language'));
 }
 

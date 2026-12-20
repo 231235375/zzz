@@ -1,0 +1,249 @@
+{
+  "demo": {
+    "lang": "Español",
+    "description": "El punto de partida de tu próximo proyecto está basado en MUI. Su fácil personalización te permite crear aplicaciones más rápido y mejor."
+  },
+  "nav": {
+    "home": "Inicio",
+    "dashboard": "Panel de control",
+    "signIn": "Iniciar sesión",
+    "logout": "Cerrar sesión"
+  },
+  "metadata": {
+    "pages": {
+      "aboutUs": "Acerca de nosotros",
+      "comingSoon": "Próximamente",
+      "maintenance": "Mantenimiento",
+      "payment": "Pago",
+      "pricing": "Precios",
+      "page403": "403 Acceso prohibido",
+      "page404": "404 Página no encontrada",
+      "page500": "500 Error interno del servidor"
+    }
+  },
+  "auth": {
+    "logoutError": "No se pudo cerrar la sesión"
+  },
+  "contacts": {
+    "title": "Contactos",
+    "viewQrCode": "Haz clic para ver el código QR",
+    "value": "Valor",
+    "qrCode": "Código QR",
+    "types": {
+      "wechat": "WeChat",
+      "telegram": "Telegram",
+      "discord": "Discord",
+      "qq": "QQ",
+      "qq_group": "Grupo QQ",
+      "custom": "Contacto"
+    }
+  },
+  "profile": {
+    "title": "Perfil",
+    "menu": "Perfil",
+    "accountTitle": "Información de la cuenta",
+    "passwordTitle": "Contraseña local",
+    "providersTitle": "Proveedores vinculados",
+    "username": "Nombre de usuario",
+    "email": "Correo electrónico",
+    "emailVerified": "Correo verificado",
+    "emailUnverified": "Correo sin verificar",
+    "passwordSet": "Contraseña local configurada",
+    "passwordNotSet": "Contraseña local no configurada",
+    "passwordDescription": "Usa un código por correo cuando el servicio esté disponible. Si no está disponible, las cuentas con contraseña local pueden usar la contraseña actual.",
+    "verifyEmailTitle": "Verificar correo",
+    "verifyEmailDescription": "Haz clic en el botón de envío para recibir un código y luego introdúcelo para verificar el correo de la cuenta actual.",
+    "changePasswordTitle": "Cambiar contraseña",
+    "changePasswordDescription": "Haz clic en el botón de envío para recibir un código y después introduce el código y la nueva contraseña para completar el cambio.",
+    "changePasswordWithCurrentDescription": "La configuración del correo está desactivada. Introduce tu contraseña actual y la nueva para continuar.",
+    "sendCode": "Enviar código por correo",
+    "sendCodeLoading": "Enviando...",
+    "emailCode": "Código de verificación por correo",
+    "currentPassword": "Contraseña actual",
+    "newPassword": "Nueva contraseña",
+    "confirmPassword": "Confirmar nueva contraseña",
+    "passwordPlaceholder": "{{min}} caracteres o más",
+    "verifyEmail": "Verificar correo",
+    "verifyEmailLoading": "Verificando correo...",
+    "changePassword": "Cambiar contraseña",
+    "changePasswordLoading": "Cambiando contraseña...",
+    "backToProfile": "Volver al perfil",
+    "systemPasswordBlocked": "Los usuarios del sistema no pueden cambiar su contraseña mediante el autoservicio de cuenta.",
+    "noProviders": "No hay proveedores vinculados",
+    "linkProvider": "Vincular {{provider}}",
+    "providerLinked": "{{provider}} vinculado",
+    "unlink": "Desvincular",
+    "cancel": "Cancelar",
+    "unlinkConfirmTitle": "Desvincular proveedor",
+    "unlinkConfirmContent": "¿Desvincular {{provider}}? Ya no podrás iniciar sesión con este proveedor.",
+    "messages": {
+      "codeSent": "Código enviado. Revisa tu bandeja de entrada.",
+      "emailVerified": "Correo verificado.",
+      "passwordChanged": "Contraseña cambiada.",
+      "emailConfigUnavailable": "La configuración del correo del sistema está desactivada. Contacta con un administrador.",
+      "passwordResetRequiresAdmin": "El correo del sistema está desactivado y esta cuenta no tiene contraseña local. Contacta con un administrador para restablecerla.",
+      "providerLinked": "Proveedor vinculado.",
+      "providerUnlinked": "Proveedor desvinculado.",
+      "saveFailed": "La operación ha fallado"
+    },
+    "validation": {
+      "emailCodeInvalid": "El código de verificación debe tener {{length}} dígitos",
+      "passwordLength": "La contraseña debe tener entre {{min}} y {{max}} caracteres",
+      "passwordMismatch": "Las contraseñas no coinciden"
+    }
+  },
+  "home": {
+    "hero": {
+      "headingSuffix": "Gateway",
+      "description": "Unifica el tráfico de Claude, OpenAI, Gemini y herramientas CLI en un único punto de entrada, con tokens de usuario, enrutamiento de modelos, cuotas de costes y supervisión del estado en un solo plano de control.",
+      "signals": {
+        "tokenManagement": "Gestión de tokens de usuario",
+        "loadBalancing": "Balanceo de carga inteligente",
+        "costQuota": "Control de cuotas y costes",
+        "healthMonitoring": "Supervisión del estado"
+      },
+      "primaryAction": "Abrir consola",
+      "secondaryAction": "Ver catálogo de modelos",
+      "compatibilityCaption": "Compatible con los principales servicios de IA",
+      "compatibleTargets": {
+        "openai": "OpenAI",
+        "claude": "Claude",
+        "gemini": "Gemini",
+        "cliTools": "Herramientas CLI"
+      }
+    },
+    "overview": {
+      "caption": "Plano de control del gateway",
+      "title": "Reúne las llamadas de IA",
+      "gradient": "en un único gateway",
+      "description": "Nobe parte de un principio sencillo: unificar el punto de entrada, centralizar la gestión y mantener las diferencias entre proveedores dentro del gateway.",
+      "flow": {
+        "client": "Cliente / CLI",
+        "gateway": "Nobe Gateway",
+        "policy": "Política de enrutamiento",
+        "provider": "Proveedor de IA"
+      },
+      "capabilities": {
+        "unifiedEntry": {
+          "title": "Un único punto de entrada para varios proveedores de IA",
+          "description": "Las aplicaciones conservan una sola URL base de API mientras Nobe asigna Claude, OpenAI, Gemini y los distintos formatos de solicitud en la capa del gateway."
+        },
+        "accessControl": {
+          "title": "Usuarios, grupos y tokens organizados por niveles",
+          "description": "Usuarios, grupos, tokens de API y permisos convergen en una sola consola para evitar que las credenciales se dispersen entre scripts y entornos."
+        },
+        "quotaControl": {
+          "title": "Cuotas de costes basadas en tráfico real",
+          "description": "Controla tokens, costes y saldos por modelo, grupo y usuario allí donde realmente pasan las solicitudes."
+        }
+      }
+    },
+    "providers": {
+      "caption": "Red de proveedores",
+      "title": "Mantén las diferencias entre proveedores",
+      "gradient": "dentro del gateway",
+      "description": "Un punto de entrada unificado es mucho más que un proxy. Nobe entiende los endpoints, modelos, formatos y estados antes de enviar el tráfico al proveedor adecuado.",
+      "signals": {
+        "health": "Excluir endpoints no saludables",
+        "priority": "Enrutar por prioridad y peso",
+        "modelMapping": "Asignar modelos públicos a modelos de proveedores",
+        "formatRewrite": "Reescribir solicitudes y respuestas según el formato de API"
+      },
+      "items": {
+        "openai": {
+          "name": "OpenAI",
+          "note": "Chat Completions / Responses / CLI"
+        },
+        "claude": {
+          "name": "Claude",
+          "note": "Anthropic Messages / Claude Code"
+        },
+        "gemini": {
+          "name": "Gemini",
+          "note": "Gemini API / flujos compatibles con Google"
+        },
+        "custom": {
+          "name": "Personalizado",
+          "note": "Endpoints, encabezados y reglas de cuerpo personalizados"
+        }
+      }
+    },
+    "operations": {
+      "caption": "Operaciones",
+      "title": "Gobernanza cerca de",
+      "gradient": "la ruta de las solicitudes",
+      "description": "Un gateway de IA debe hacer más que reenviar tráfico. Los equipos necesitan cuotas, registros de auditoría, estado y estrategias de proveedores en la misma ruta de solicitud.",
+      "metrics": {
+        "entry": "Entrada de solicitudes",
+        "access": "Objetos de acceso",
+        "budget": "Base del presupuesto",
+        "health": "Dimensiones de estado"
+      },
+      "items": {
+        "loadBalancing": {
+          "title": "Balanceo de carga inteligente",
+          "description": "Agrupa varios endpoints de proveedores en una política y distribuye el tráfico según la prioridad, el peso y el estado."
+        },
+        "quota": {
+          "title": "Control de costes y cuotas",
+          "description": "Agrega el uso de tokens de API por usuarios, grupos y modelos, y bloquea explícitamente las solicitudes reales cuando se agota el presupuesto."
+        },
+        "monitoring": {
+          "title": "Supervisión del estado y trazabilidad",
+          "description": "Registra la tasa de éxito, latencia, errores y respuestas de los proveedores para que la depuración parta de la cadena real."
+        },
+        "adminConfig": {
+          "title": "Configuración controlada por administradores",
+          "description": "Gestiona modelos, proveedores, precios, menús y permisos desde el panel, sin cambiar el código con cada actualización de estrategia."
+        }
+      }
+    },
+    "useCases": {
+      "caption": "Casos de uso",
+      "title": "De scripts personales a plataformas de equipo",
+      "gradient": "un punto de entrada compartido",
+      "items": {
+        "individual": {
+          "title": "Desarrolladores individuales",
+          "description": "Gestiona todas las credenciales de servicios de IA detrás de un endpoint local o privado para que las herramientas CLI, los scripts y los proyectos no tengan que cambiar constantemente la configuración del proveedor."
+        },
+        "team": {
+          "title": "Equipos de ingeniería",
+          "description": "Comparte un catálogo de modelos y una política de cuotas entre proyectos, y añade proveedores en el gateway sin interrumpir el código de las aplicaciones."
+        },
+        "admin": {
+          "title": "Administradores de plataforma",
+          "description": "Consulta registros de solicitudes, estado de proveedores, saldos de usuarios y precios de modelos en un único panel operativo."
+        }
+      }
+    },
+    "faqs": {
+      "caption": "Preguntas frecuentes",
+      "title": "Respuestas a preguntas habituales",
+      "gradient": "sobre la puesta en marcha del gateway",
+      "items": {
+        "sdk": {
+          "question": "¿Nobe requiere un nuevo SDK en los sistemas empresariales?",
+          "answer": "El objetivo es mantener las diferencias entre proveedores fuera del código de la aplicación. Las llamadas compatibles con OpenAI, los scripts y las herramientas CLI existentes pueden apuntar al gateway; Nobe se encarga del enrutamiento y la asignación de modelos."
+        },
+        "selfHosted": {
+          "question": "¿Qué significa el alojamiento propio en este caso?",
+          "answer": "Tú despliegas y administras el gateway, los usuarios, tokens, precios, registros y políticas. Las capacidades reales de los modelos siguen procediendo de Claude, OpenAI, Gemini o de los endpoints de proveedores personalizados que configures."
+        },
+        "quota": {
+          "question": "¿Cómo funcionan las cuotas de costes?",
+          "answer": "Nobe registra los tokens, los precios de los modelos y los saldos de usuario en la ruta de solicitud, y después agrega los datos por usuario, grupo o token. Cuando se agota una cuota, la solicitud se rechaza explícitamente en lugar de degradarse de forma silenciosa."
+        },
+        "monitoring": {
+          "question": "¿Qué problemas resuelve la supervisión del estado?",
+          "answer": "Centraliza la latencia, los errores, la tasa de éxito y los registros de solicitudes de los proveedores para que los administradores puedan identificar interrupciones upstream, errores de asignación de modelos, problemas de tokens o solicitudes empresariales mal formadas."
+        }
+      }
+    },
+    "cta": {
+      "title": "Unifica tu tráfico de IA con Nobe",
+      "description": "Empieza con el primer token de API y reúne proveedores, modelos, cuotas y supervisión en un gateway visible, controlable y auditable.",
+      "action": "Abrir consola"
+    }
+  }
+}

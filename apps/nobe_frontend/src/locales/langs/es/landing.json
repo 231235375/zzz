@@ -1,0 +1,370 @@
+{
+  "pageMetadata": {
+    "title": "Puerta de enlace de IA unificada",
+    "titleSuffix": "Puerta de enlace de IA unificada",
+    "description": "Unifica el tráfico de OpenAI, Claude, Gemini y CLI tras un único punto de entrada, con enrutamiento, gestión de tokens, límites de costes y supervisión del estado en un solo plano de control."
+  },
+  "siteInfoStatus": {
+    "loading": "Cargando información del sitio",
+    "errorTitle": "No se pudo cargar la información del sitio",
+    "invalidSiteName": "El nombre del sitio del backend está vacío",
+    "retry": "Reintentar"
+  },
+  "navbar": {
+    "links": {
+      "features": "Funciones",
+      "demo": "Demostración en vivo",
+      "quickStart": "Inicio rápido",
+      "providers": "Proveedores"
+    },
+    "actions": {
+      "console": "Abrir consola",
+      "catalog": "Ver catálogo de modelos",
+      "signIn": "Iniciar sesión",
+      "signUp": "Registrarse",
+      "github": "GitHub",
+      "menu": "Menú"
+    },
+    "docs": {
+      "search": "Buscar",
+      "searchPlaceholder": "Buscar...",
+      "preferences": "Preferencias",
+      "language": "Idioma",
+      "styling": "Estilo",
+      "favorites": "Favoritos"
+    }
+  },
+  "hero": {
+    "badge": "Puerta de enlace de IA",
+    "badgeSuffix": "Compatible con OpenAI",
+    "headlineSuffix": "Puerta de enlace de IA unificada",
+    "description": "Unifica el tráfico de Claude, OpenAI, Gemini y herramientas CLI tras un único punto de entrada, con enrutamiento de modelos, tokens de usuario, límites de costes y supervisión del estado en un solo plano de control.",
+    "buttons": {
+      "console": "Abrir consola",
+      "catalog": "Ver catálogo de modelos",
+      "signIn": "Iniciar sesión",
+      "signUp": "Registrarse"
+    },
+    "code": {
+      "baseUrl": "URL base",
+      "prompt": "Llama a una puerta de enlace de IA unificada mediante {{siteName}}"
+    }
+  },
+  "features": {
+    "title": "Funciones principales",
+    "cards": {
+      "models": {
+        "title": "Conecta más de 300 modelos",
+        "description": "Reúne OpenAI, Claude, Gemini, DeepSeek, Qwen y otros proveedores líderes de modelos en un único punto de entrada para tareas de chat, embeddings, imagen y audio."
+      },
+      "tokens": {
+        "title": "Control de tokens y acceso",
+        "description": "Emite tokens API para usuarios y equipos y controla el acceso a los modelos por grupo y rol."
+      },
+      "routing": {
+        "title": "Balanceo de carga inteligente",
+        "description": "Enruta solicitudes entre varios endpoints de proveedores según prioridad, peso y estado; cambia automáticamente cuando se producen fallos."
+      },
+      "deployment": {
+        "title": "Despliegue autogestionado",
+        "description": "Inicia la imagen GHCR preconstruida mediante Docker Compose o compila desde el código fuente si necesitas control total. Mantén tus datos y credenciales en tu propio entorno."
+      },
+      "monitoring": {
+        "title": "Supervisión del estado y auditoría",
+        "description": "Sigue en tiempo real la tasa de éxito, la latencia y el estado de los proveedores; consulta registros e historial de solicitudes cuando lo necesites."
+      },
+      "quota": {
+        "title": "Control de costes y cuotas",
+        "description": "Registra el uso y el coste por usuario, grupo y modelo, y bloquea explícitamente el tráfico cuando se agote el presupuesto."
+      }
+    },
+    "quota": {
+      "monthly": "Cuota mensual"
+    },
+    "monitor": {
+      "title": "Gateway de {{siteName}}",
+      "frames": {
+        "health": {
+          "prompt": "comprobar el estado del proveedor",
+          "line1": {
+            "name": "OpenAI    ",
+            "status": "● correcto",
+            "metric": "  45ms"
+          },
+          "line2": {
+            "name": "Claude    ",
+            "status": "● correcto",
+            "metric": "  62ms"
+          },
+          "line3": {
+            "name": "Gemini    ",
+            "status": "○ degradado",
+            "metric": " 380ms"
+          }
+        },
+        "stats": {
+          "prompt": "mostrar estadísticas de solicitudes",
+          "line1": {
+            "label": "Total:   ",
+            "value": "12,847",
+            "suffix": " solicitudes"
+          },
+          "line2": {
+            "label": "Éxito: ",
+            "value": "99.2%",
+            "suffix": " disponibilidad"
+          },
+          "line3": {
+            "label": "Prom.:     ",
+            "value": "124ms",
+            "suffix": " latencia"
+          }
+        },
+        "tokens": {
+          "prompt": "listar tokens activos",
+          "line1": {
+            "name": "sk-***xK9  ",
+            "status": "activo",
+            "metric": "  equipo de desarrollo"
+          },
+          "line2": {
+            "name": "sk-***mP4  ",
+            "status": "activo",
+            "metric": "  preproducción"
+          },
+          "line3": {
+            "name": "sk-***zR7  ",
+            "status": "caducado",
+            "metric": " personal"
+          }
+        }
+      }
+    },
+    "deployOptions": {
+      "dockerCompose": "Docker Compose",
+      "kubernetes": "Kubernetes",
+      "binary": "Binario",
+      "sourceBuild": "Compilación desde el código fuente"
+    }
+  },
+  "ecosystem": {
+    "title": "Ecosistema compatible",
+    "items": {
+      "openai": {
+        "models": "GPT-4o · GPT-4.1 · o3 · DALL·E",
+        "badge": "Chat / Imagen / Embeddings"
+      },
+      "anthropic": {
+        "models": "Claude 4 Opus · Sonnet · Haiku",
+        "badge": "Chat / Claude Code"
+      },
+      "google": {
+        "models": "Gemini 2.5 Pro · Flash · Imagen",
+        "badge": "Chat / Imagen / Embeddings"
+      },
+      "deepseek": {
+        "models": "DeepSeek R1 · V3 · Coder",
+        "badge": "Chat / Razonamiento"
+      },
+      "qwen": {
+        "models": "Qwen 3 · Qwen-VL · Qwen-Audio",
+        "badge": "Chat / Visión / Audio"
+      },
+      "azure": {
+        "models": "GPT-4o · Whisper · TTS",
+        "badge": "Chat / Audio / Voz"
+      },
+      "bedrock": {
+        "models": "Claude · Llama · Titan",
+        "badge": "Chat / Embeddings"
+      },
+      "zhipu": {
+        "models": "GLM-4 · CogView · CogVideo",
+        "badge": "Chat / Imagen / Vídeo"
+      },
+      "mistral": {
+        "models": "Mistral Large · Medium · Codestral",
+        "badge": "Chat / Código"
+      },
+      "ernie": {
+        "models": "ERNIE 4.5 · ERNIE Speed",
+        "badge": "Chat / Embeddings"
+      },
+      "llama": {
+        "models": "Llama 4 · Llama 3.3",
+        "badge": "Chat / Código"
+      },
+      "moonshot": {
+        "models": "Kimi · Moonshot-v1",
+        "badge": "Chat / Contexto largo"
+      },
+      "midjourney": {
+        "models": "MJ v6.1 · niji",
+        "badge": "Generación de imágenes"
+      },
+      "cursor": {
+        "models": "Conecta Cursor al gateway de {{siteName}}",
+        "badge": "Integración con IDE"
+      },
+      "claudeCode": {
+        "models": "Configura {{siteName}} como API Base",
+        "badge": "Integración CLI"
+      },
+      "suno": {
+        "models": "Suno v4 · v3.5",
+        "badge": "Generación musical"
+      },
+      "yi": {
+        "models": "Yi-Lightning · Yi-Large",
+        "badge": "Chat / Visión"
+      },
+      "custom": {
+        "models": "Cualquier servicio compatible con OpenAI",
+        "badge": "Encabezados / cuerpo personalizados"
+      }
+    }
+  },
+  "liveDemo": {
+    "title": "Descubre {{siteName}} en acción",
+    "subtitle": "Simula en segundos el acceso a varios proveedores, el balanceo de carga de alta disponibilidad y la conmutación automática por error",
+    "controls": {
+      "modelLabel": "Seleccionar modelo",
+      "presetLabel": "Prompts predefinidos",
+      "promptLabel": "Entrada del prompt",
+      "promptPlaceholder": "Escribe aquí tu prompt de prueba...",
+      "failoverTitle": "Simular un fallo del proveedor",
+      "failoverDescription": "Fuerza el fallo del canal principal y prueba la conmutación automática del gateway",
+      "send": "Enviar solicitud al gateway",
+      "running": "Ejecutando simulación..."
+    },
+    "terminalTitle": "Registros de trazas de {{siteName}}",
+    "emptyState": "Esperando una solicitud... Haz clic en «Enviar solicitud al gateway» a la izquierda para inspeccionar el seguimiento del reenvío",
+    "streamTitle": "Respuesta en streaming",
+    "streamOutput": "Salida del flujo del servidor",
+    "modelOptions": {
+      "gpt4o": "gpt-4o (compatible con OpenAI / opción habitual)",
+      "claude": "claude-3-5-sonnet (Anthropic / razonamiento avanzado)",
+      "gemini": "gemini-1-5-pro (Google / contexto largo)",
+      "deepseek": "deepseek-r1 (DeepSeek / razonamiento profundo)"
+    },
+    "presets": {
+      "gateway": {
+        "label": "¿Qué es una puerta de enlace de IA?",
+        "text": "¿Qué es una puerta de enlace de IA y cuáles son sus principales ventajas?"
+      },
+      "joke": {
+        "label": "Cuéntame un chiste de programadores",
+        "text": "Cuéntame un chiste sobre programadores y errores."
+      },
+      "rust": {
+        "label": "Escribir Hello World en Rust",
+        "text": "Escribe el ejemplo Hello World más básico en Rust."
+      }
+    },
+    "responses": {
+      "gpt4o": {
+        "gateway": "Una puerta de enlace de IA es una capa proxy unificada entre los clientes y los servicios de IA ascendentes. Gestiona la autenticación, el enrutamiento de modelos, el balanceo de carga inteligente, el control de velocidad, las auditorías y la conmutación automática por error. Así, los equipos reducen la exposición de claves y cambian el tráfico en segundos durante una interrupción.",
+        "joke": "¿Por qué los programadores prefieren el modo oscuro? Porque la luz atrae a los errores.",
+        "rust": "```rust\nfn main() {\n    println!(\"Hello, World!\");\n}\n```\nEste es el ejemplo inicial habitual de Rust y utiliza la macro `println!` para imprimir en la consola."
+      },
+      "claude": {
+        "gateway": "Una puerta de enlace de IA es una solución integral para integrar varios modelos. En lugar de exponer las diferencias entre proveedores al código de la aplicación, oculta las diferencias de protocolo y precios tras una interfaz estándar y distribuye el tráfico según la prioridad o el peso.",
+        "joke": "Hay 10 tipos de personas en el mundo: las que entienden el sistema binario y las que no.",
+        "rust": "```rust\nfn main() {\n    println!(\"Hello, World!\");\n}\n```\nEn Rust, la función `main` es el punto de entrada y `println!` es la macro que escribe la salida."
+      },
+      "gemini": {
+        "gateway": "Una puerta de enlace de IA es una capa de middleware de alto rendimiento que protege las aplicaciones de las diferencias de transmisión, gestión de errores y facturación entre proveedores de modelos. Reúne el control de costes, la seguridad y la disponibilidad en una sola ruta de solicitud.",
+        "joke": "Un programador fue de compras. Su pareja le dijo: «Compra una barra de pan y, si tienen sandías, compra una». El programador volvió con una sola barra de pan porque la tienda sí tenía sandías.",
+        "rust": "```rust\nfn main() {\n    println!(\"Hello, World!\");\n}\n```\nEjecuta `cargo run` para compilar y ejecutar el código."
+      },
+      "deepseek": {
+        "gateway": "<think>\nProceso de razonamiento:\n1. El usuario pregunta por la definición y el valor de una puerta de enlace de IA.\n2. Resumir los problemas clave: fragmentación de protocolos, dispersión de credenciales y falta de conmutación por error.\n3. Responder de forma estructurada y orientada a empresas.\n</think>\nUna puerta de enlace de IA es una infraestructura esencial para los sistemas de IA empresariales. Unifica los formatos de API de los principales proveedores y ofrece enrutamiento, balanceo de carga inteligente y conmutación por error para mover el tráfico de forma segura entre varios canales ascendentes.",
+        "joke": "<think>\nProceso de razonamiento:\n1. Elegir un chiste clásico de programadores.\n2. Usar un juego de conversión de bases numéricas fácil de reconocer.\n</think>\n¿Por qué los programadores confunden Halloween y Navidad? Porque Oct 31 es igual a Dec 25.",
+        "rust": "<think>\nProceso de razonamiento:\n1. Generar el programa Rust ejecutable más pequeño.\n2. Devolverlo en un bloque de código.\n</think>\n```rust\nfn main() {\n    println!(\"Hello, World!\");\n}\n```"
+      },
+      "custom": {
+        "deepseek": "<think>\nRazonamiento:\nEl usuario ha introducido este prompt personalizado: «{{prompt}}». El gateway asigna la solicitud y la reenvía al proveedor ascendente {{model}} configurado.\n</think>\n[{{siteName}} Gateway] Esta es una respuesta simulada al prompt personalizado. En producción, {{siteName}} dirigiría la solicitud al proveedor {{model}} configurado y transmitiría el resultado real.",
+        "default": "[{{siteName}} Gateway] Se recibió una entrada personalizada: «{{prompt}}».\nEste es un entorno de vista previa. En producción, la solicitud se dirigiría de forma segura a través de {{siteName}} al proveedor ascendente {{model}} configurado y se facturaría según tu plan de tokens y cuotas."
+      }
+    },
+    "logs": {
+      "request": "POST /v1/chat/completions (modelo: «{{model}}»)",
+      "authPassed": "Clave API [sk-hook-demo***] validada... correcto (usuario: test-dev-team)",
+      "quotaChecked": "Cuota y saldo de la cartera comprobados... correcto. Saldo restante: $84.21",
+      "routeMatched": "Política de enrutamiento coincidente... modelo de destino: «{{model}}»",
+      "primarySelected": "Balanceo de carga inteligente: seleccionado el canal principal A [OpenAI oficial - peso 50 %]",
+      "primaryForwarding": "Reenviando la solicitud al canal A...",
+      "primaryFailed": "Fallo del canal A: [HTTP 503] Servicio no disponible (límite de solicitudes o interrupción del proveedor)",
+      "failoverTriggered": "Se activó la conmutación por error del gateway: la solicitud principal falló y se cambia a la estrategia de reintento automático.",
+      "secondarySelected": "Balanceo de carga inteligente: seleccionado el canal de respaldo B [respaldo de Azure OpenAI - prioridad 2]",
+      "secondaryForwarding": "Reenviando la solicitud al canal B...",
+      "secondarySuccess": "El canal B devolvió 200 OK y estableció un flujo de Server-Sent Events.",
+      "primarySuccess": "El canal A devolvió 200 OK y estableció un flujo de Server-Sent Events.",
+      "streamComplete": "Transmisión completada. Conexión API cerrada.",
+      "billing": "Facturación aplicada: 840 tokens consumidos (entrada 40 / salida 800).",
+      "walletUpdated": "Saldo de la cartera actualizado: $84.2088."
+    }
+  },
+  "quickStart": {
+    "title": "Empieza a desplegar en segundos",
+    "methods": {
+      "dockerCompose": "Docker Compose preconstruido",
+      "sourceBuild": "Compilación desde el código fuente"
+    },
+    "copyCommand": "Copiar comando",
+    "hint": "La opción predeterminada compila Nobe directamente desde el repositorio mediante Docker Compose."
+  },
+  "providers": {
+    "title": "Canales de proveedores e integraciones del ecosistema compatibles",
+    "subtitle": "La reescritura de protocolos entre proveedores integrada unifica API heterogéneas en un formato estándar para clientes y frameworks de desarrollo habituales",
+    "items": {
+      "openai": {
+        "tag": "Modelos oficiales",
+        "description": "GPT-4o, o1, DALL·E 3, embeddings"
+      },
+      "anthropic": {
+        "tag": "Modelos oficiales",
+        "description": "Claude 3.5 Sonnet, Claude 3 Opus"
+      },
+      "gemini": {
+        "tag": "Modelos oficiales",
+        "description": "Gemini 1.5 Pro, Flash, 2.0 Flash"
+      },
+      "deepseek": {
+        "tag": "Canal principal",
+        "description": "DeepSeek-R1, DeepSeek-V3, chat"
+      },
+      "local": {
+        "tag": "Autogestionado",
+        "description": "Ollama, vLLM, LocalAI, Llama.cpp"
+      },
+      "midjourney": {
+        "tag": "Multimodal",
+        "description": "Flujos de trabajo para imaginar, ampliar y crear variaciones de imágenes"
+      },
+      "qwen": {
+        "tag": "Modelos nacionales",
+        "description": "Qwen y toda la gama Qwen-2.5 Coder/Math"
+      },
+      "groq": {
+        "tag": "Inferencia rápida",
+        "description": "LLaMA 3.1 y Mixtral para inferencia de baja latencia"
+      }
+    }
+  },
+  "cta": {
+    "title": "Toma el control de tu tráfico de IA",
+    "description": "Despliega {{siteName}} en un solo paso y gestiona el enrutamiento de modelos, el balanceo de carga, los límites de tokens y la observabilidad en un entorno seguro autogestionado. Código abierto, gratuito y privado por defecto.",
+    "primaryAction": "Abrir consola",
+    "secondaryAction": "Repositorio de GitHub"
+  },
+  "footer": {
+    "navigation": "Navegación",
+    "community": "Comunidad",
+    "console": "Abrir consola",
+    "catalog": "Catálogo de modelos",
+    "status": "Estado del canal",
+    "createdWith": "Creado con",
+    "by": "por"
+  }
+}

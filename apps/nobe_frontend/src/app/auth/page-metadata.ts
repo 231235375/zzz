@@ -17,6 +17,10 @@ const STATIC_AUTH_RESOURCE_DIR = '../nobe_backend/src/migration/defaults/i18n';
 const STATIC_AUTH_RESOURCE_FILES: Record<LangCode, string> = {
   cn: 'auth.cn.json',
   en: 'auth.en.json',
+  ko: 'auth.en.json',
+  ja: 'auth.en.json',
+  de: 'auth.en.json',
+  es: 'auth.en.json',
 };
 
 export async function authPageMetadata(titlePath: string): Promise<Metadata> {

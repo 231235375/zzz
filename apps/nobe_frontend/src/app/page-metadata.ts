@@ -11,6 +11,10 @@ type CommonPageTitleKey = keyof (typeof cnCommon)['metadata']['pages'];
 const STATIC_COMMON_RESOURCES: Record<LangCode, typeof cnCommon> = {
   cn: cnCommon,
   en: enCommon,
+  ko: enCommon,
+  ja: enCommon,
+  de: enCommon,
+  es: enCommon,
 };
 
 export async function commonPageMetadata(key: CommonPageTitleKey): Promise<Metadata> {

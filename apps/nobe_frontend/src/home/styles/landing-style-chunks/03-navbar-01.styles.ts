@@ -105,6 +105,25 @@ export const landingStyles03Navbar01 = String.raw`
   color: #fff;
 }
 
+.ln-navbar-language {
+  height: 34px;
+  max-width: 118px;
+  padding: 0 26px 0 10px;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  background: rgba(18, 15, 23, 0.45);
+  color-scheme: dark;
+  cursor: pointer;
+}
+
+.ln-navbar-language option {
+  background: #18151f;
+  color: #fff;
+}
+
 .ln-navbar-right {
   display: flex;
   align-items: center;

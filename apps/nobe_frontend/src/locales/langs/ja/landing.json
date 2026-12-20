@@ -1,0 +1,370 @@
+{
+  "pageMetadata": {
+    "title": "統合AIゲートウェイ",
+    "titleSuffix": "統合AIゲートウェイ",
+    "description": "OpenAI、Claude、Gemini、CLIのトラフィックを単一の入口に集約。ルーティング、トークン管理、コスト上限、ヘルスモニタリングを一元管理します。"
+  },
+  "siteInfoStatus": {
+    "loading": "サイト情報を読み込み中",
+    "errorTitle": "サイト情報の読み込みに失敗しました",
+    "invalidSiteName": "バックエンドのサイト名が空です",
+    "retry": "再試行"
+  },
+  "navbar": {
+    "links": {
+      "features": "機能",
+      "demo": "ライブデモ",
+      "quickStart": "クイックスタート",
+      "providers": "プロバイダー"
+    },
+    "actions": {
+      "console": "コンソールを開く",
+      "catalog": "モデル一覧を見る",
+      "signIn": "ログイン",
+      "signUp": "新規登録",
+      "github": "GitHub",
+      "menu": "メニュー"
+    },
+    "docs": {
+      "search": "検索",
+      "searchPlaceholder": "検索...",
+      "preferences": "設定",
+      "language": "言語",
+      "styling": "スタイル",
+      "favorites": "お気に入り"
+    }
+  },
+  "hero": {
+    "badge": "AIゲートウェイ",
+    "badgeSuffix": "OpenAI互換",
+    "headlineSuffix": "統合AIゲートウェイ",
+    "description": "Claude、OpenAI、Gemini、CLIツールのトラフィックを単一の入口に集約。モデルルーティング、ユーザートークン、コスト上限、ヘルスモニタリングを一元管理します。",
+    "buttons": {
+      "console": "コンソールを開く",
+      "catalog": "モデル一覧を見る",
+      "signIn": "ログイン",
+      "signUp": "新規登録"
+    },
+    "code": {
+      "baseUrl": "ベースURL",
+      "prompt": "{{siteName}}を通じて統合AIゲートウェイを呼び出す"
+    }
+  },
+  "features": {
+    "title": "主な機能",
+    "cards": {
+      "models": {
+        "title": "300以上のモデルに接続",
+        "description": "OpenAI、Claude、Gemini、DeepSeek、Qwenなど主要なモデルプロバイダーを単一の入口に集約し、チャット、埋め込み、画像、音声に対応します。"
+      },
+      "tokens": {
+        "title": "トークンとアクセス制御",
+        "description": "ユーザーやチームにAPIトークンを発行し、グループやロールごとにモデルへのアクセスを制御します。"
+      },
+      "routing": {
+        "title": "スマート負荷分散",
+        "description": "優先度、重み、ヘルス状態に基づいて複数のプロバイダーへルーティングし、障害時には自動的に切り替えます。"
+      },
+      "deployment": {
+        "title": "セルフホスト型デプロイ",
+        "description": "Docker Composeで事前ビルド済みGHCRイメージを起動するか、完全な制御が必要な場合はソースからビルドできます。データと認証情報は自分の環境で管理できます。"
+      },
+      "monitoring": {
+        "title": "ヘルス監視と監査",
+        "description": "成功率、レイテンシ、プロバイダーの状態をリアルタイムで追跡し、必要に応じてログやリクエスト記録を確認できます。"
+      },
+      "quota": {
+        "title": "コストと利用枠の管理",
+        "description": "ユーザー、グループ、モデルごとの使用量とコストを記録し、予算超過時にはトラフィックを明示的に停止します。"
+      }
+    },
+    "quota": {
+      "monthly": "月間利用枠"
+    },
+    "monitor": {
+      "title": "{{siteName}} ゲートウェイ",
+      "frames": {
+        "health": {
+          "prompt": "プロバイダーの状態を確認",
+          "line1": {
+            "name": "OpenAI    ",
+            "status": "● 正常",
+            "metric": "  45ms"
+          },
+          "line2": {
+            "name": "Claude    ",
+            "status": "● 正常",
+            "metric": "  62ms"
+          },
+          "line3": {
+            "name": "Gemini    ",
+            "status": "○ 劣化",
+            "metric": " 380ms"
+          }
+        },
+        "stats": {
+          "prompt": "リクエスト統計を表示",
+          "line1": {
+            "label": "合計:   ",
+            "value": "12,847",
+            "suffix": " 件のリクエスト"
+          },
+          "line2": {
+            "label": "成功: ",
+            "value": "99.2%",
+            "suffix": " 稼働率"
+          },
+          "line3": {
+            "label": "平均:     ",
+            "value": "124ms",
+            "suffix": " レイテンシ"
+          }
+        },
+        "tokens": {
+          "prompt": "有効なトークンを一覧表示",
+          "line1": {
+            "name": "sk-***xK9  ",
+            "status": "有効",
+            "metric": "  開発チーム"
+          },
+          "line2": {
+            "name": "sk-***mP4  ",
+            "status": "有効",
+            "metric": "  ステージング"
+          },
+          "line3": {
+            "name": "sk-***zR7  ",
+            "status": "期限切れ",
+            "metric": " 個人用"
+          }
+        }
+      }
+    },
+    "deployOptions": {
+      "dockerCompose": "Docker Compose",
+      "kubernetes": "Kubernetes",
+      "binary": "バイナリ",
+      "sourceBuild": "ソースビルド"
+    }
+  },
+  "ecosystem": {
+    "title": "互換エコシステム",
+    "items": {
+      "openai": {
+        "models": "GPT-4o · GPT-4.1 · o3 · DALL·E",
+        "badge": "チャット / 画像 / 埋め込み"
+      },
+      "anthropic": {
+        "models": "Claude 4 Opus · Sonnet · Haiku",
+        "badge": "チャット / Claude Code"
+      },
+      "google": {
+        "models": "Gemini 2.5 Pro · Flash · Imagen",
+        "badge": "チャット / 画像 / 埋め込み"
+      },
+      "deepseek": {
+        "models": "DeepSeek R1 · V3 · Coder",
+        "badge": "チャット / 推論"
+      },
+      "qwen": {
+        "models": "Qwen 3 · Qwen-VL · Qwen-Audio",
+        "badge": "チャット / 視覚 / 音声"
+      },
+      "azure": {
+        "models": "GPT-4o · Whisper · TTS",
+        "badge": "チャット / 音声 / 音声認識"
+      },
+      "bedrock": {
+        "models": "Claude · Llama · Titan",
+        "badge": "チャット / 埋め込み"
+      },
+      "zhipu": {
+        "models": "GLM-4 · CogView · CogVideo",
+        "badge": "チャット / 画像 / 動画"
+      },
+      "mistral": {
+        "models": "Mistral Large · Medium · Codestral",
+        "badge": "チャット / コード"
+      },
+      "ernie": {
+        "models": "ERNIE 4.5 · ERNIE Speed",
+        "badge": "チャット / 埋め込み"
+      },
+      "llama": {
+        "models": "Llama 4 · Llama 3.3",
+        "badge": "チャット / コード"
+      },
+      "moonshot": {
+        "models": "Kimi · Moonshot-v1",
+        "badge": "チャット / 長文コンテキスト"
+      },
+      "midjourney": {
+        "models": "MJ v6.1 · niji",
+        "badge": "画像生成"
+      },
+      "cursor": {
+        "models": "Cursorを{{siteName}}ゲートウェイに接続",
+        "badge": "IDE連携"
+      },
+      "claudeCode": {
+        "models": "API Baseに{{siteName}}を設定",
+        "badge": "CLI連携"
+      },
+      "suno": {
+        "models": "Suno v4 · v3.5",
+        "badge": "音楽生成"
+      },
+      "yi": {
+        "models": "Yi-Lightning · Yi-Large",
+        "badge": "チャット / 視覚"
+      },
+      "custom": {
+        "models": "あらゆるOpenAI互換サービス",
+        "badge": "カスタムヘッダー / 本文"
+      }
+    }
+  },
+  "liveDemo": {
+    "title": "{{siteName}}の動作を見る",
+    "subtitle": "複数プロバイダーへのアクセス、高可用性負荷分散、自動フェイルオーバーを数秒でシミュレーション",
+    "controls": {
+      "modelLabel": "モデルを選択",
+      "presetLabel": "プロンプトのプリセット",
+      "promptLabel": "プロンプト入力",
+      "promptPlaceholder": "テスト用プロンプトを入力...",
+      "failoverTitle": "プロバイダー障害をシミュレーション",
+      "failoverDescription": "プライマリチャネルを強制的に失敗させ、ゲートウェイによる自動フェイルオーバーを確認します",
+      "send": "ゲートウェイリクエストを送信",
+      "running": "シミュレーション実行中..."
+    },
+    "terminalTitle": "{{siteName}} トレースログ",
+    "emptyState": "リクエスト待機中... 左側の「ゲートウェイリクエストを送信」をクリックして転送ログを確認してください",
+    "streamTitle": "ストリーミング応答",
+    "streamOutput": "サーバーストリーム出力",
+    "modelOptions": {
+      "gpt4o": "gpt-4o（OpenAI互換 / 標準的な選択肢）",
+      "claude": "claude-3-5-sonnet（Anthropic / 高度な推論）",
+      "gemini": "gemini-1-5-pro（Google / 長いコンテキスト）",
+      "deepseek": "deepseek-r1（DeepSeek / 深い推論）"
+    },
+    "presets": {
+      "gateway": {
+        "label": "AIゲートウェイとは？",
+        "text": "AIゲートウェイとは何ですか？主な利点は何ですか？"
+      },
+      "joke": {
+        "label": "プログラマーのジョーク",
+        "text": "プログラマーとバグに関するジョークを聞かせてください。"
+      },
+      "rust": {
+        "label": "RustのHello Worldを書く",
+        "text": "最も基本的なRustのHello Worldの例を書いてください。"
+      }
+    },
+    "responses": {
+      "gpt4o": {
+        "gateway": "AIゲートウェイは、クライアントと上流AIサービスの間に置かれる統合プロキシ層です。認証、モデルルーティング、スマート負荷分散、レート制御、監査、自動フェイルオーバーを処理し、チームのキー露出を減らし、障害時には数秒でトラフィックを切り替えます。",
+        "joke": "プログラマーがダークモードを好むのはなぜ？明るいところにはバグが集まるからです。",
+        "rust": "```rust\nfn main() {\n    println!(\"Hello, World!\");\n}\n```\nこれは標準的なRustの入門例です。`println!`マクロを使ってコンソールに出力します。"
+      },
+      "claude": {
+        "gateway": "AIゲートウェイは、複数モデルを統合するワンストップソリューションです。プロバイダーごとの差異をアプリケーションコードに公開する代わりに、プロトコルや料金の違いを標準インターフェースの背後に隠し、優先度や重みに応じてトラフィックを分配します。",
+        "joke": "世の中には10種類の人がいます。二進数を理解する人と、理解しない人です。",
+        "rust": "```rust\nfn main() {\n    println!(\"Hello, World!\");\n}\n```\nRustでは`main`関数がエントリーポイントで、`println!`は出力を書き込むマクロです。"
+      },
+      "gemini": {
+        "gateway": "AIゲートウェイは、モデルプロバイダー間のストリーミング、エラー処理、課金方式の違いからアプリケーションを保護する高性能ミドルウェア層です。コスト管理、セキュリティ、可用性を単一のリクエスト経路に統合します。",
+        "joke": "プログラマーが買い物に行きました。パートナーは「パンを1斤買ってきて。スイカがあったら1個買って」と言いました。店にスイカがあったので、プログラマーはパンを1斤だけ買って帰りました。",
+        "rust": "```rust\nfn main() {\n    println!(\"Hello, World!\");\n}\n```\n`cargo run`を実行すると、コードをコンパイルして実行できます。"
+      },
+      "deepseek": {
+        "gateway": "<think>\n思考プロセス:\n1. ユーザーはAIゲートウェイの定義と価値を尋ねています。\n2. プロトコルの断片化、認証情報の分散、フェイルオーバーの不足という主要な課題を要約します。\n3. エンタープライズ向けに構造化して回答します。\n</think>\nAIゲートウェイは、企業のAIシステムに不可欠な基盤です。主要プロバイダー間のAPI形式を統一し、統合ルーティング、スマート負荷分散、フェイルオーバーを提供することで、複数の上流チャネル間で安全にトラフィックを移動できます。",
+        "joke": "<think>\n思考プロセス:\n1. 定番のプログラマー向けジョークを選びます。\n2. すぐに伝わる基数変換のジョークを使います。\n</think>\nプログラマーがハロウィンとクリスマスをよく混同するのはなぜ？Oct 31とDec 25が同じだからです。",
+        "rust": "<think>\n思考プロセス:\n1. 最小限で実行可能なRustプログラムを作成します。\n2. コードブロックで返します。\n</think>\n```rust\nfn main() {\n    println!(\"Hello, World!\");\n}\n```"
+      },
+      "custom": {
+        "deepseek": "<think>\n推論:\nユーザーが入力したカスタムプロンプト:「{{prompt}}」。ゲートウェイはリクエストを変換し、設定済みの{{model}}上流プロバイダーへ転送します。\n</think>\n[{{siteName}} Gateway] カスタムプロンプトに対するシミュレーション応答です。本番環境では、{{siteName}}がリクエストを設定済みの{{model}}プロバイダーにルーティングし、実際の結果をストリーミングで返します。",
+        "default": "[{{siteName}} Gateway] カスタム入力「{{prompt}}」を受信しました。\nこれはプレビュー環境です。本番環境では、リクエストは{{siteName}}を通じて設定済みの{{model}}上流プロバイダーに安全にルーティングされ、トークンと利用枠のプランに基づいて課金されます。"
+      }
+    },
+    "logs": {
+      "request": "POST /v1/chat/completions（モデル: \"{{model}}\"）",
+      "authPassed": "APIキー [sk-hook-demo***] を検証しました... 成功（ユーザー: test-dev-team）",
+      "quotaChecked": "利用枠とウォレット残高を確認しました... 正常。残高: $84.21",
+      "routeMatched": "ルーティングポリシーに一致... 対象モデル: \"{{model}}\"",
+      "primarySelected": "スマート負荷分散: プライマリチャネルAを選択 [OpenAI公式 - 重み 50%]",
+      "primaryForwarding": "チャネルAへリクエストを転送中...",
+      "primaryFailed": "チャネルAで失敗: [HTTP 503] サービス利用不可（上流のレート制限または障害）",
+      "failoverTriggered": "ゲートウェイのフェイルオーバーが発動しました。プライマリリクエストが失敗したため、自動再試行に切り替えます。",
+      "secondarySelected": "スマート負荷分散: バックアップチャネルBを選択 [Azure OpenAIバックアップ - 優先度 2]",
+      "secondaryForwarding": "チャネルBへリクエストを転送中...",
+      "secondarySuccess": "チャネルBが200 OKを返し、Server-Sent Eventsストリームを確立しました。",
+      "primarySuccess": "チャネルAが200 OKを返し、Server-Sent Eventsストリームを確立しました。",
+      "streamComplete": "ストリーミングが完了しました。API接続を閉じました。",
+      "billing": "課金を適用しました: 840トークンを消費（入力40 / 出力800）。",
+      "walletUpdated": "ウォレット残高を更新しました: $84.2088。"
+    }
+  },
+  "quickStart": {
+    "title": "数秒でデプロイを開始",
+    "methods": {
+      "dockerCompose": "Docker Compose（ビルド済み）",
+      "sourceBuild": "ソースからビルド"
+    },
+    "copyCommand": "コマンドをコピー",
+    "hint": "標準の手順では、Docker Composeを使用してリポジトリからNobeを直接ビルドします。"
+  },
+  "providers": {
+    "title": "対応プロバイダーチャネルとエコシステム連携",
+    "subtitle": "組み込みのクロスプロバイダープロトコル変換により、異なるAPIを主要なクライアントや開発フレームワーク向けの標準形式に統一します",
+    "items": {
+      "openai": {
+        "tag": "公式モデル",
+        "description": "GPT-4o、o1、DALL·E 3、埋め込み"
+      },
+      "anthropic": {
+        "tag": "公式モデル",
+        "description": "Claude 3.5 Sonnet、Claude 3 Opus"
+      },
+      "gemini": {
+        "tag": "公式モデル",
+        "description": "Gemini 1.5 Pro、Flash、2.0 Flash"
+      },
+      "deepseek": {
+        "tag": "主要チャネル",
+        "description": "DeepSeek-R1、DeepSeek-V3、チャット"
+      },
+      "local": {
+        "tag": "セルフホスト",
+        "description": "Ollama、vLLM、LocalAI、Llama.cpp"
+      },
+      "midjourney": {
+        "tag": "マルチモーダル",
+        "description": "画像の生成、アップスケール、バリエーション作成ワークフロー"
+      },
+      "qwen": {
+        "tag": "国内モデル",
+        "description": "Qwen、Qwen-2.5 Coder/Mathの全ラインアップ"
+      },
+      "groq": {
+        "tag": "高速推論",
+        "description": "低レイテンシ推論向けのLLaMA 3.1とMixtral"
+      }
+    }
+  },
+  "cta": {
+    "title": "AIトラフィックを自在に管理",
+    "description": "{{siteName}}をワンステップでデプロイし、安全なセルフホスト環境でモデルルーティング、負荷分散、トークン制御、可観測性を実現します。オープンソース、無料、プライバシーを標準で重視。",
+    "primaryAction": "コンソールを開く",
+    "secondaryAction": "GitHubリポジトリ"
+  },
+  "footer": {
+    "navigation": "ナビゲーション",
+    "community": "コミュニティ",
+    "console": "コンソールを開く",
+    "catalog": "モデル一覧",
+    "status": "チャネル状態",
+    "createdWith": "制作に使用",
+    "by": "開発者"
+  }
+}

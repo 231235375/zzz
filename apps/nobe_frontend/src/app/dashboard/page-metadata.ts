@@ -24,11 +24,19 @@ const DASHBOARD_TITLE_KEY = 'nav.dashboard';
 const STATIC_ADMIN_RESOURCE_FILES: Record<LangCode, string> = {
   cn: 'admin.cn.json',
   en: 'admin.en.json',
+  ko: 'admin.en.json',
+  ja: 'admin.en.json',
+  de: 'admin.en.json',
+  es: 'admin.en.json',
 };
 
 const STATIC_COMMON_RESOURCES: Record<LangCode, typeof cnCommon> = {
   cn: cnCommon,
   en: enCommon,
+  ko: enCommon,
+  ja: enCommon,
+  de: enCommon,
+  es: enCommon,
 };
 
 export async function dashboardPageMetadata(code: DashboardMenuCode): Promise<Metadata> {

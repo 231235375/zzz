@@ -6,8 +6,8 @@ import { useRef, useState, useEffect, useCallback } from 'react';
 
 import { paths } from 'src/routes/paths';
 
-import { useTranslate } from 'src/locales';
 import { Link, useLocation } from 'src/home/router';
+import { allLangs, useTranslate } from 'src/locales';
 import { primaryColorPresets } from 'src/theme/with-settings';
 import { SettingsButton } from 'src/layouts/components/settings-button';
 
@@ -58,7 +58,7 @@ const Navbar = ({ siteInfo }: NavbarProps) => {
   const linksRef = useRef<HTMLElement | null>(null);
   const highlightRef = useRef<HTMLDivElement | null>(null);
 
-  const { t } = useTranslate('landing');
+  const { t, i18n, currentLang } = useTranslate('landing');
   const location = useLocation();
   const navLinks = [
     { label: t('navbar.links.features'), to: '/#features', match: 'features' },
@@ -205,6 +205,21 @@ const Navbar = ({ siteInfo }: NavbarProps) => {
         </div>
 
         <div className="ln-navbar-right">
+          <select
+            className="ln-navbar-language"
+            aria-label="Select language"
+            value={currentLang.value}
+            onChange={(event) => {
+              const nextLanguage = event.target.value;
+              void i18n.changeLanguage(nextLanguage);
+              document.cookie = 'nobe-language=' + nextLanguage + '; path=/; max-age=31536000; samesite=lax';
+              document.documentElement.lang = nextLanguage;
+            }}
+          >
+            {allLangs.map((language) => (
+              <option key={language.value} value={language.value}>{language.label}</option>
+            ))}
+          </select>
           {authenticated ? (
             <>
               <Link
