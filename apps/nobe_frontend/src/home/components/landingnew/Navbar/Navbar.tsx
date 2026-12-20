@@ -1,4 +1,5 @@
 import type { MouseEvent, CSSProperties } from 'react';
+import type { PublicSiteInfo } from 'src/types/system-setting';
 
 import { FaGithub } from 'react-icons/fa6';
 import { useRef, useState, useEffect, useCallback } from 'react';
