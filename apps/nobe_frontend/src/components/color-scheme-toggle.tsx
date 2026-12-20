@@ -1,8 +1,8 @@
 'use client';
 
 import Tooltip from '@mui/material/Tooltip';
-import IconButton from '@mui/material/IconButton';
 import SvgIcon from '@mui/material/SvgIcon';
+import IconButton from '@mui/material/IconButton';
 import { useColorScheme } from '@mui/material/styles';
 
 export function ColorSchemeToggle() {
