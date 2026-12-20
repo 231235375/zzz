@@ -8,60 +8,6 @@ export const landingStyles04Hero01 = String.raw`
   background: var(--bg-body);
 }
 
-.ln-hero::before,
-.ln-hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.ln-hero::before {
-  z-index: 0;
-  background:
-    radial-gradient(circle at 17% 55%, color-mix(in srgb, var(--ln-hero-accent) 38%, transparent) 0%, transparent 28%),
-    linear-gradient(135deg, transparent 32%, color-mix(in srgb, var(--ln-hero-accent) 44%, transparent) 54%, transparent 78%),
-    radial-gradient(circle at 76% 70%, color-mix(in srgb, var(--ln-hero-accent) 34%, transparent) 0%, transparent 32%);
-}
-
-.ln-hero::after {
-  z-index: 0;
-  opacity: 0.45;
-  background-image: radial-gradient(circle, var(--ln-hero-dot-from) 0 1px, transparent 1px);
-  background-size: 16px 16px;
-}
-
-.ln-hero-dot-field {
-  z-index: 1;
-  transform: translateZ(0);
-  will-change: transform;
-}
-
-.ln-hero-band {
-  position: absolute;
-  mix-blend-mode: normal;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 150%;
-  pointer-events: none;
-  z-index: 2;
-  transform: translateZ(0);
-  will-change: transform;
-}
-
-.ln-hero-bottom-fade {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  width: 100%;
-  height: min(48vh, 420px);
-  display: block;
-  pointer-events: none;
-  z-index: 3;
-}
-
 .ln-hero-content {
   position: relative;
   z-index: 4;
