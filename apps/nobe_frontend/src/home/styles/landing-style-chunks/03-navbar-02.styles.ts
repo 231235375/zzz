@@ -126,9 +126,15 @@ export const landingStyles03Navbar02 = String.raw`
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-.ln-navbar-mobile-link:hover {
+.ln-navbar-mobile-link:hover,
+.ln-navbar-mobile-link:focus,
+.ln-navbar-mobile-link:focus-visible,
+.ln-navbar-mobile-link:active {
   background: rgba(255, 255, 255, 0.06);
   color: #fff;
+  border: 0;
+  outline: none;
+  box-shadow: none;
 }
 
 .ln-navbar-mobile-link:hover::after {
@@ -153,8 +159,14 @@ export const landingStyles03Navbar02 = String.raw`
   transition: transform 0.15s ease, background 0.2s ease;
 }
 
-.ln-navbar-mobile-pro:hover {
+.ln-navbar-mobile-pro:hover,
+.ln-navbar-mobile-pro:focus,
+.ln-navbar-mobile-pro:focus-visible,
+.ln-navbar-mobile-pro:active {
   background: rgba(255, 255, 255, 0.06);
+  border: 0;
+  outline: none;
+  box-shadow: none;
 }
 
 .ln-navbar-mobile-pro:active {
@@ -234,6 +246,20 @@ export const landingStyles03Navbar02 = String.raw`
   .ln-navbar-mobile-language .ln-navbar-language option {
     background: #fff;
     color: #18151f;
+  }
+
+  .ln-navbar-mobile-language .ln-navbar-language:focus,
+  .ln-navbar-mobile-language .ln-navbar-language:focus-visible,
+  .ln-navbar-mobile-language .ln-navbar-language:active {
+    outline: none;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .ln-navbar-mobile-language .ln-navbar-language-control:focus-within {
+    border-color: transparent;
+    outline: none;
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95);
   }
 
   .ln-navbar-hamburger {
