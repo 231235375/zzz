@@ -1,38 +1,36 @@
 'use client';
 
 import type { LangCode } from './locales-config';
-import cnCommon from './langs/cn/common.json';
-import deCommon from './langs/de/common.json';
-import enCommon from './langs/en/common.json';
-import esCommon from './langs/es/common.json';
-import jaCommon from './langs/ja/common.json';
-import koCommon from './langs/ko/common.json';
-import cnLanding from './langs/cn/landing.json';
-import deLanding from './langs/de/landing.json';
-import enLanding from './langs/en/landing.json';
-import esLanding from './langs/es/landing.json';
-import jaLanding from './langs/ja/landing.json';
-import koLanding from './langs/ko/landing.json';
-import cnNavbar from './langs/cn/navbar.json';
-import deNavbar from './langs/de/navbar.json';
-import enNavbar from './langs/en/navbar.json';
-import esNavbar from './langs/es/navbar.json';
-import jaNavbar from './langs/ja/navbar.json';
-import koNavbar from './langs/ko/navbar.json';
-import cnMessages from './langs/cn/messages.json';
-import deMessages from './langs/de/messages.json';
-import enMessages from './langs/en/messages.json';
-import esMessages from './langs/es/messages.json';
-import jaMessages from './langs/ja/messages.json';
-import koMessages from './langs/ko/messages.json';
 
 import { createInstance } from 'i18next';
 import { useRef, useEffect } from 'react';
 import { initReactI18next, I18nextProvider as Provider } from 'react-i18next';
+
+import cnCommon from './langs/cn/common.json';
+import cnLanding from './langs/cn/landing.json';
+import cnMessages from './langs/cn/messages.json';
+import cnNavbar from './langs/cn/navbar.json';
+import deCommon from './langs/de/common.json';
+import deLanding from './langs/de/landing.json';
+import deMessages from './langs/de/messages.json';
+import deNavbar from './langs/de/navbar.json';
+import enCommon from './langs/en/common.json';
+import enLanding from './langs/en/landing.json';
+import enMessages from './langs/en/messages.json';
+import enNavbar from './langs/en/navbar.json';
+import esCommon from './langs/es/common.json';
+import esLanding from './langs/es/landing.json';
+import esMessages from './langs/es/messages.json';
+import esNavbar from './langs/es/navbar.json';
+import jaCommon from './langs/ja/common.json';
+import jaLanding from './langs/ja/landing.json';
+import jaMessages from './langs/ja/messages.json';
+import jaNavbar from './langs/ja/navbar.json';
+import koCommon from './langs/ko/common.json';
+import koLanding from './langs/ko/landing.json';
+import koMessages from './langs/ko/messages.json';
+import koNavbar from './langs/ko/navbar.json';
 import { i18nOptions, fallbackLng } from './locales-config';
-
-
-
 
 
 // ----------------------------------------------------------------------
