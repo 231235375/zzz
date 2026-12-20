@@ -13,6 +13,10 @@ import { fallbackLng, type LangCode } from 'src/locales/locales-config';
 const STATIC_LANDING_METADATA: Record<LangCode, typeof cnLanding.pageMetadata> = {
   cn: cnLanding.pageMetadata,
   en: enLanding.pageMetadata,
+  ko: enLanding.pageMetadata,
+  ja: enLanding.pageMetadata,
+  de: enLanding.pageMetadata,
+  es: enLanding.pageMetadata,
 };
 
 export async function generateMetadata(): Promise<Metadata> {

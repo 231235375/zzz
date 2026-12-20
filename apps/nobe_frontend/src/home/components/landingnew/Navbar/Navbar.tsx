@@ -6,8 +6,8 @@ import { useRef, useState, useEffect, useCallback } from 'react';
 
 import { paths } from 'src/routes/paths';
 
-import { allLangs, useTranslate } from 'src/locales';
 import { Link, useLocation } from 'src/home/router';
+import { allLangs, useTranslate } from 'src/locales';
 import { primaryColorPresets } from 'src/theme/with-settings';
 import { SettingsButton } from 'src/layouts/components/settings-button';
 

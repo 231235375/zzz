@@ -1,8 +1,8 @@
 import type { LangCode } from './locales-config';
 
 import { cache } from 'react';
-import { cookies, headers } from 'next/headers';
 import { createInstance } from 'i18next';
+import { cookies, headers } from 'next/headers';
 import { initReactI18next } from 'react-i18next/initReactI18next';
 
 import {
