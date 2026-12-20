@@ -1,5 +1,4 @@
 import type { MouseEvent, CSSProperties } from 'react';
-import type { PublicSiteInfo } from 'src/types/system-setting';
 
 import { FaGithub } from 'react-icons/fa6';
 import { useRef, useState, useEffect, useCallback } from 'react';
@@ -125,6 +124,21 @@ const Navbar = ({ siteInfo }: NavbarProps) => {
       document.body.style.overflow = '';
     }
     return () => { document.body.style.overflow = ''; };
+  }, [menuOpen]);
+
+  // Close the mobile navigation dropdown when the user taps outside it.
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+
+    const handleOutsidePointerDown = (event: PointerEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (target.closest('.ln-navbar-mobile-menu, .ln-navbar-hamburger')) return;
+      setMenuOpen(false);
+    };
+
+    document.addEventListener('pointerdown', handleOutsidePointerDown);
+    return () => document.removeEventListener('pointerdown', handleOutsidePointerDown);
   }, [menuOpen]);
 
   useEffect(() => {
