@@ -169,6 +169,31 @@ export const landingStyles03Navbar02 = String.raw`
 }
 
 @media (max-width: 768px) {
+  .ln-navbar-language {
+    display: none;
+  }
+
+  .ln-navbar-mobile-language {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 14px 12px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.7);
+    font-family: 'Geist Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .ln-navbar-mobile-language .ln-navbar-language {
+    display: block;
+    flex: 0 1 130px;
+    max-width: 130px;
+  }
+
   .ln-navbar-hamburger {
     display: flex;
   }
