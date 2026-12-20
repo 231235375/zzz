@@ -16,6 +16,12 @@ pub struct SystemSettingsUpdate {
     #[serde(default)]
     pub site_logo_base64: Option<String>,
     #[serde(default)]
+    pub theme_primary_color: Option<String>,
+    #[serde(default)]
+    pub theme_font_family: Option<String>,
+    #[serde(default)]
+    pub theme_font_size: Option<i64>,
+    #[serde(default)]
     pub contact_methods: Option<Vec<ContactMethod>>,
     #[serde(default)]
     pub api_endpoints: Option<Vec<ApiEndpoint>>,
@@ -160,6 +166,9 @@ impl SystemSettingsUpdate {
             && self.site_subtitle.is_none()
             && self.public_base_url.is_none()
             && self.site_logo_base64.is_none()
+            && self.theme_primary_color.is_none()
+            && self.theme_font_family.is_none()
+            && self.theme_font_size.is_none()
             && self.contact_methods.is_none()
             && self.api_endpoints.is_none()
             && self.allow_registration.is_none()
