@@ -3,7 +3,7 @@
 FROM node:24-bookworm-slim AS frontend
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
-ENV NODE_OPTIONS=--max-old-space-size=4096
+ENV NODE_OPTIONS=--max-old-space-size=3072
 
 RUN corepack enable && corepack prepare pnpm@10.33.4 --activate
 
@@ -33,18 +33,20 @@ RUN cargo chef prepare --recipe-path recipe.json
 FROM backend-chef AS backend-deps
 WORKDIR /app
 ARG RUST_BUILD_PROFILE=release
+ARG CARGO_BUILD_JOBS=2
 COPY --from=backend-planner /app/recipe.json recipe.json
 RUN --mount=type=cache,id=nobe-cargo-registry,target=/usr/local/cargo/registry,sharing=locked \
     --mount=type=cache,id=nobe-cargo-git,target=/usr/local/cargo/git,sharing=locked \
     case "${RUST_BUILD_PROFILE}" in \
-        release) cargo chef cook --release --recipe-path recipe.json --package nobe_backend --package user --bins ;; \
-        ci) cargo chef cook --profile ci --recipe-path recipe.json --package nobe_backend --package user --bins ;; \
+        release) cargo chef cook --release --jobs "${CARGO_BUILD_JOBS}" --recipe-path recipe.json --package nobe_backend --package user --bins ;; \
+        ci) cargo chef cook --profile ci --jobs "${CARGO_BUILD_JOBS}" --recipe-path recipe.json --package nobe_backend --package user --bins ;; \
         *) echo "Unsupported RUST_BUILD_PROFILE: ${RUST_BUILD_PROFILE}" >&2; exit 1 ;; \
     esac
 
 FROM backend-deps AS backend
 WORKDIR /app
 ARG RUST_BUILD_PROFILE=release
+ARG CARGO_BUILD_JOBS=2
 COPY Cargo.toml Cargo.lock ./
 COPY apps/nobe_backend apps/nobe_backend
 COPY crates crates
@@ -57,7 +59,7 @@ RUN --mount=type=cache,id=nobe-cargo-registry,target=/usr/local/cargo/registry,s
         ci) profile_args="--profile ci"; profile_dir="ci" ;; \
         *) echo "Unsupported RUST_BUILD_PROFILE: ${RUST_BUILD_PROFILE}" >&2; exit 1 ;; \
     esac \
-    && cargo build ${profile_args} --package nobe_backend --package user --bins \
+    && cargo build ${profile_args} --jobs "${CARGO_BUILD_JOBS}" --package nobe_backend --package user --bins \
     && mkdir -p /app/dist-bin \
     && cp "target/${profile_dir}/nobe_backend" /app/dist-bin/nobe_backend \
     && cp "target/${profile_dir}/generate_password_hash" /app/dist-bin/generate_password_hash
