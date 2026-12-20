@@ -1,0 +1,370 @@
+{
+  "pageMetadata": {
+    "title": "Einheitliches KI-Gateway",
+    "titleSuffix": "Einheitliches KI-Gateway",
+    "description": "Bündeln Sie OpenAI-, Claude-, Gemini- und CLI-Datenverkehr über einen einzigen Einstiegspunkt – mit Routing, Token-Verwaltung, Kostenlimits und Zustandsüberwachung in einer zentralen Steuerungsebene."
+  },
+  "siteInfoStatus": {
+    "loading": "Website-Informationen werden geladen",
+    "errorTitle": "Website-Informationen konnten nicht geladen werden",
+    "invalidSiteName": "Der Backend-Website-Name ist leer",
+    "retry": "Erneut versuchen"
+  },
+  "navbar": {
+    "links": {
+      "features": "Funktionen",
+      "demo": "Live-Demo",
+      "quickStart": "Schnellstart",
+      "providers": "Anbieter"
+    },
+    "actions": {
+      "console": "Konsole öffnen",
+      "catalog": "Modellkatalog anzeigen",
+      "signIn": "Anmelden",
+      "signUp": "Registrieren",
+      "github": "GitHub",
+      "menu": "Menü"
+    },
+    "docs": {
+      "search": "Suchen",
+      "searchPlaceholder": "Suchen...",
+      "preferences": "Einstellungen",
+      "language": "Sprache",
+      "styling": "Design",
+      "favorites": "Favoriten"
+    }
+  },
+  "hero": {
+    "badge": "KI-Gateway",
+    "badgeSuffix": "OpenAI-kompatibel",
+    "headlineSuffix": "Einheitliches KI-Gateway",
+    "description": "Bündeln Sie den Datenverkehr von Claude, OpenAI, Gemini und CLI-Tools über einen einzigen Einstiegspunkt – mit Modellrouting, Benutzertokens, Kostenlimits und Zustandsüberwachung in einer zentralen Steuerungsebene.",
+    "buttons": {
+      "console": "Konsole öffnen",
+      "catalog": "Modellkatalog anzeigen",
+      "signIn": "Anmelden",
+      "signUp": "Registrieren"
+    },
+    "code": {
+      "baseUrl": "Basis-URL",
+      "prompt": "Ein einheitliches KI-Gateway über {{siteName}} aufrufen"
+    }
+  },
+  "features": {
+    "title": "Kernfunktionen",
+    "cards": {
+      "models": {
+        "title": "Mehr als 300 Modelle verbinden",
+        "description": "Führen Sie OpenAI, Claude, Gemini, DeepSeek, Qwen und weitere führende Modellanbieter über einen Einstiegspunkt zusammen – für Chat-, Embedding-, Bild- und Audioaufgaben."
+      },
+      "tokens": {
+        "title": "Token- und Zugriffskontrolle",
+        "description": "Stellen Sie Benutzern und Teams API-Tokens aus und steuern Sie den Modellzugriff nach Gruppe und Rolle."
+      },
+      "routing": {
+        "title": "Intelligenter Lastausgleich",
+        "description": "Leiten Sie Anfragen anhand von Priorität, Gewichtung und Gesundheitsstatus über mehrere Anbieter-Endpunkte und wechseln Sie bei Ausfällen automatisch."
+      },
+      "deployment": {
+        "title": "Selbst gehostete Bereitstellung",
+        "description": "Starten Sie das vorgefertigte GHCR-Image mit Docker Compose oder erstellen Sie den Build aus dem Quellcode, wenn Sie die volle Kontrolle wünschen. Daten und Zugangsdaten bleiben in Ihrer eigenen Umgebung."
+      },
+      "monitoring": {
+        "title": "Zustandsüberwachung und Audit",
+        "description": "Verfolgen Sie Erfolgsrate, Latenz und Anbieterstatus in Echtzeit. Protokolle und Anfrageaufzeichnungen stehen bei Bedarf bereit."
+      },
+      "quota": {
+        "title": "Kosten- und Kontingentsteuerung",
+        "description": "Erfassen Sie Nutzung und Kosten nach Benutzer, Gruppe und Modell und blockieren Sie den Datenverkehr ausdrücklich, sobald Budgets ausgeschöpft sind."
+      }
+    },
+    "quota": {
+      "monthly": "Monatliches Kontingent"
+    },
+    "monitor": {
+      "title": "{{siteName}}-Gateway",
+      "frames": {
+        "health": {
+          "prompt": "Anbieterstatus prüfen",
+          "line1": {
+            "name": "OpenAI    ",
+            "status": "● gesund",
+            "metric": "  45ms"
+          },
+          "line2": {
+            "name": "Claude    ",
+            "status": "● gesund",
+            "metric": "  62ms"
+          },
+          "line3": {
+            "name": "Gemini    ",
+            "status": "○ beeinträchtigt",
+            "metric": " 380ms"
+          }
+        },
+        "stats": {
+          "prompt": "Anfragestatistik anzeigen",
+          "line1": {
+            "label": "Gesamt:   ",
+            "value": "12,847",
+            "suffix": " Anfragen"
+          },
+          "line2": {
+            "label": "Erfolg: ",
+            "value": "99.2%",
+            "suffix": " Verfügbarkeit"
+          },
+          "line3": {
+            "label": "Ø:     ",
+            "value": "124ms",
+            "suffix": " Latenz"
+          }
+        },
+        "tokens": {
+          "prompt": "Aktive Tokens auflisten",
+          "line1": {
+            "name": "sk-***xK9  ",
+            "status": "aktiv",
+            "metric": "  Entwicklerteam"
+          },
+          "line2": {
+            "name": "sk-***mP4  ",
+            "status": "aktiv",
+            "metric": "  Staging"
+          },
+          "line3": {
+            "name": "sk-***zR7  ",
+            "status": "abgelaufen",
+            "metric": " persönlich"
+          }
+        }
+      }
+    },
+    "deployOptions": {
+      "dockerCompose": "Docker Compose",
+      "kubernetes": "Kubernetes",
+      "binary": "Binärdatei",
+      "sourceBuild": "Build aus Quellcode"
+    }
+  },
+  "ecosystem": {
+    "title": "Kompatibles Ökosystem",
+    "items": {
+      "openai": {
+        "models": "GPT-4o · GPT-4.1 · o3 · DALL·E",
+        "badge": "Chat / Bild / Embedding"
+      },
+      "anthropic": {
+        "models": "Claude 4 Opus · Sonnet · Haiku",
+        "badge": "Chat / Claude Code"
+      },
+      "google": {
+        "models": "Gemini 2.5 Pro · Flash · Imagen",
+        "badge": "Chat / Bild / Embedding"
+      },
+      "deepseek": {
+        "models": "DeepSeek R1 · V3 · Coder",
+        "badge": "Chat / Schlussfolgern"
+      },
+      "qwen": {
+        "models": "Qwen 3 · Qwen-VL · Qwen-Audio",
+        "badge": "Chat / Vision / Audio"
+      },
+      "azure": {
+        "models": "GPT-4o · Whisper · TTS",
+        "badge": "Chat / Audio / Sprache"
+      },
+      "bedrock": {
+        "models": "Claude · Llama · Titan",
+        "badge": "Chat / Embedding"
+      },
+      "zhipu": {
+        "models": "GLM-4 · CogView · CogVideo",
+        "badge": "Chat / Bild / Video"
+      },
+      "mistral": {
+        "models": "Mistral Large · Medium · Codestral",
+        "badge": "Chat / Code"
+      },
+      "ernie": {
+        "models": "ERNIE 4.5 · ERNIE Speed",
+        "badge": "Chat / Embedding"
+      },
+      "llama": {
+        "models": "Llama 4 · Llama 3.3",
+        "badge": "Chat / Code"
+      },
+      "moonshot": {
+        "models": "Kimi · Moonshot-v1",
+        "badge": "Chat / langer Kontext"
+      },
+      "midjourney": {
+        "models": "MJ v6.1 · niji",
+        "badge": "Bildgenerierung"
+      },
+      "cursor": {
+        "models": "Cursor auf das {{siteName}}-Gateway verweisen",
+        "badge": "IDE-Integration"
+      },
+      "claudeCode": {
+        "models": "{{siteName}} als API Base festlegen",
+        "badge": "CLI-Integration"
+      },
+      "suno": {
+        "models": "Suno v4 · v3.5",
+        "badge": "Musikgenerierung"
+      },
+      "yi": {
+        "models": "Yi-Lightning · Yi-Large",
+        "badge": "Chat / Vision"
+      },
+      "custom": {
+        "models": "Jeder OpenAI-kompatible Dienst",
+        "badge": "Eigene Header / Inhalte"
+      }
+    }
+  },
+  "liveDemo": {
+    "title": "{{siteName}} in Aktion erleben",
+    "subtitle": "Zugriff auf mehrere Anbieter, hochverfügbare Lastverteilung und automatisches Failover in Sekunden simulieren",
+    "controls": {
+      "modelLabel": "Modell auswählen",
+      "presetLabel": "Vorlagen-Prompts",
+      "promptLabel": "Prompt-Eingabe",
+      "promptPlaceholder": "Geben Sie hier Ihren Test-Prompt ein...",
+      "failoverTitle": "Anbieterausfall simulieren",
+      "failoverDescription": "Lassen Sie den primären Kanal gezielt ausfallen und testen Sie das automatische Failover über das Gateway",
+      "send": "Gateway-Anfrage senden",
+      "running": "Simulation läuft..."
+    },
+    "terminalTitle": "{{siteName}}-Trace-Protokolle",
+    "emptyState": "Warte auf eine Anfrage... Klicken Sie links auf „Gateway-Anfrage senden“, um den Weiterleitungsverlauf zu prüfen",
+    "streamTitle": "Streaming-Antwort",
+    "streamOutput": "Server-Stream-Ausgabe",
+    "modelOptions": {
+      "gpt4o": "gpt-4o (OpenAI-kompatibel / gängige Wahl)",
+      "claude": "claude-3-5-sonnet (Anthropic / starkes Schlussfolgern)",
+      "gemini": "gemini-1-5-pro (Google / langer Kontext)",
+      "deepseek": "deepseek-r1 (DeepSeek / tiefes Schlussfolgern)"
+    },
+    "presets": {
+      "gateway": {
+        "label": "Was ist ein KI-Gateway?",
+        "text": "Was ist ein KI-Gateway und welche zentralen Vorteile bietet es?"
+      },
+      "joke": {
+        "label": "Programmiererwitz erzählen",
+        "text": "Erzählen Sie mir einen Witz über Programmierer und Bugs."
+      },
+      "rust": {
+        "label": "Rust-Hello-World schreiben",
+        "text": "Schreiben Sie das einfachste Hello-World-Beispiel in Rust."
+      }
+    },
+    "responses": {
+      "gpt4o": {
+        "gateway": "Ein KI-Gateway ist eine einheitliche Proxy-Schicht zwischen Clients und vorgeschalteten KI-Diensten. Es übernimmt Authentifizierung, Modellrouting, intelligenten Lastausgleich, Ratensteuerung, Audits und automatisches Failover. So verringern Teams die Offenlegung von Schlüsseln und können den Datenverkehr bei Ausfällen innerhalb von Sekunden umschalten.",
+        "joke": "Warum bevorzugen Programmierer den Dunkelmodus? Weil Licht Bugs anzieht.",
+        "rust": "```rust\nfn main() {\n    println!(\"Hello, World!\");\n}\n```\nDies ist das übliche Rust-Einstiegsbeispiel. Mit dem Makro `println!` wird Text auf der Konsole ausgegeben."
+      },
+      "claude": {
+        "gateway": "Ein KI-Gateway ist eine zentrale Lösung zur Integration mehrerer Modelle. Statt Unterschiede zwischen Anbietern im Anwendungscode offenzulegen, verbirgt es Protokoll- und Preisunterschiede hinter einer Standardschnittstelle und verteilt den Datenverkehr nach Priorität oder Gewichtung.",
+        "joke": "Es gibt 10 Arten von Menschen auf der Welt: diejenigen, die Binärzahlen verstehen, und diejenigen, die es nicht tun.",
+        "rust": "```rust\nfn main() {\n    println!(\"Hello, World!\");\n}\n```\nIn Rust ist die Funktion `main` der Einstiegspunkt und `println!` das Makro zur Ausgabe von Text."
+      },
+      "gemini": {
+        "gateway": "Ein KI-Gateway ist eine leistungsstarke Middleware-Schicht, die Anwendungen vor Unterschieden beim Streaming, bei der Fehlerbehandlung und der Abrechnung verschiedener Modellanbieter schützt. Sie vereint Kostenkontrolle, Sicherheit und Verfügbarkeit in einem Anfragepfad.",
+        "joke": "Ein Programmierer ging einkaufen. Der Partner sagte: „Kauf ein Brot und, falls es Wassermelonen gibt, eine davon.“ Da es im Laden Wassermelonen gab, kam der Programmierer mit genau einem Brot zurück.",
+        "rust": "```rust\nfn main() {\n    println!(\"Hello, World!\");\n}\n```\nFühren Sie `cargo run` aus, um den Code zu kompilieren und auszuführen."
+      },
+      "deepseek": {
+        "gateway": "<think>\nGedankengang:\n1. Der Nutzer fragt nach der Definition und dem Nutzen eines KI-Gateways.\n2. Die zentralen Probleme sind Protokollfragmentierung, verstreute Zugangsdaten und fehlendes Failover.\n3. Die Antwort wird strukturiert und auf Unternehmen ausgerichtet.\n</think>\nEin KI-Gateway ist eine zentrale Infrastruktur für unternehmensweite KI-Systeme. Es vereinheitlicht API-Formate wichtiger Anbieter und bietet gemeinsames Routing, intelligenten Lastausgleich und Failover, sodass Datenverkehr sicher zwischen mehreren vorgeschalteten Kanälen wechseln kann.",
+        "joke": "<think>\nGedankengang:\n1. Einen bekannten Programmiererwitz auswählen.\n2. Einen leicht verständlichen Witz zur Zahlensystemumrechnung verwenden.\n</think>\nWarum verwechseln Programmierer Halloween und Weihnachten? Weil Oct 31 gleich Dec 25 ist.",
+        "rust": "<think>\nGedankengang:\n1. Das kleinstmögliche ausführbare Rust-Programm erstellen.\n2. Es in einem Codeblock zurückgeben.\n</think>\n```rust\nfn main() {\n    println!(\"Hello, World!\");\n}\n```"
+      },
+      "custom": {
+        "deepseek": "<think>\nÜberlegung:\nDer Benutzer hat folgenden eigenen Prompt eingegeben: „{{prompt}}“. Das Gateway ordnet die Anfrage zu und leitet sie an den konfigurierten vorgeschalteten {{model}}-Anbieter weiter.\n</think>\n[{{siteName}} Gateway] Dies ist eine simulierte Antwort auf den eigenen Prompt. In der Produktionsumgebung würde {{siteName}} die Anfrage an Ihren konfigurierten {{model}}-Anbieter weiterleiten und das echte Ergebnis streamen.",
+        "default": "[{{siteName}} Gateway] Eigene Eingabe empfangen: „{{prompt}}“.\nDies ist eine Vorschauumgebung. In der Produktionsumgebung würde die Anfrage sicher über {{siteName}} an den konfigurierten vorgeschalteten {{model}}-Anbieter geleitet und gemäß Ihrem Token- und Kontingentplan abgerechnet."
+      }
+    },
+    "logs": {
+      "request": "POST /v1/chat/completions (Modell: „{{model}}“)",
+      "authPassed": "API-Schlüssel [sk-hook-demo***] validiert... erfolgreich (Benutzer: test-dev-team)",
+      "quotaChecked": "Kontingent und Wallet-Guthaben geprüft... in Ordnung. Restguthaben: $84.21",
+      "routeMatched": "Routingrichtlinie gefunden... Zielmodell: „{{model}}“",
+      "primarySelected": "Intelligenter Lastausgleich: Primärkanal A ausgewählt [Offizielles OpenAI - Gewichtung 50 %]",
+      "primaryForwarding": "Anfrage wird an Kanal A weitergeleitet...",
+      "primaryFailed": "Kanal A fehlgeschlagen: [HTTP 503] Dienst nicht verfügbar (Upstream-Ratenlimit oder Ausfall)",
+      "failoverTriggered": "Gateway-Failover ausgelöst: Die primäre Anfrage ist fehlgeschlagen; es wird auf die automatische Wiederholungsstrategie umgeschaltet.",
+      "secondarySelected": "Intelligenter Lastausgleich: Ersatzkanal B ausgewählt [Azure-OpenAI-Backup - Priorität 2]",
+      "secondaryForwarding": "Anfrage wird an Kanal B weitergeleitet...",
+      "secondarySuccess": "Kanal B gab 200 OK zurück und richtete einen Server-Sent-Events-Stream ein.",
+      "primarySuccess": "Kanal A gab 200 OK zurück und richtete einen Server-Sent-Events-Stream ein.",
+      "streamComplete": "Streaming abgeschlossen. API-Verbindung geschlossen.",
+      "billing": "Abrechnung angewendet: 840 Tokens verbraucht (Eingabe 40 / Ausgabe 800).",
+      "walletUpdated": "Wallet-Guthaben aktualisiert: $84.2088."
+    }
+  },
+  "quickStart": {
+    "title": "In Sekunden mit der Bereitstellung starten",
+    "methods": {
+      "dockerCompose": "Docker Compose (vorgefertigt)",
+      "sourceBuild": "Build aus Quellcode"
+    },
+    "copyCommand": "Befehl kopieren",
+    "hint": "Standardmäßig wird Nobe direkt aus dem Repository mit Docker Compose erstellt."
+  },
+  "providers": {
+    "title": "Unterstützte Anbieterkanäle und Ökosystemintegrationen",
+    "subtitle": "Die integrierte anbieterübergreifende Protokollumschreibung vereinheitlicht unterschiedliche APIs in einem Standardformat für gängige Clients und Entwickler-Frameworks",
+    "items": {
+      "openai": {
+        "tag": "Offizielle Modelle",
+        "description": "GPT-4o, o1, DALL·E 3, Embeddings"
+      },
+      "anthropic": {
+        "tag": "Offizielle Modelle",
+        "description": "Claude 3.5 Sonnet, Claude 3 Opus"
+      },
+      "gemini": {
+        "tag": "Offizielle Modelle",
+        "description": "Gemini 1.5 Pro, Flash, 2.0 Flash"
+      },
+      "deepseek": {
+        "tag": "Gängiger Kanal",
+        "description": "DeepSeek-R1, DeepSeek-V3, Chat"
+      },
+      "local": {
+        "tag": "Selbst gehostet",
+        "description": "Ollama, vLLM, LocalAI, Llama.cpp"
+      },
+      "midjourney": {
+        "tag": "Multimodal",
+        "description": "Workflows zum Erstellen, Hochskalieren und Variieren von Bildern"
+      },
+      "qwen": {
+        "tag": "Regionale Modelle",
+        "description": "Qwen, vollständige Qwen-2.5-Coder/Math-Produktreihe"
+      },
+      "groq": {
+        "tag": "Schnelle Inferenz",
+        "description": "LLaMA 3.1 und Mixtral für Inferenz mit geringer Latenz"
+      }
+    }
+  },
+  "cta": {
+    "title": "Übernehmen Sie die Kontrolle über Ihren KI-Datenverkehr",
+    "description": "Stellen Sie {{siteName}} mit einem Schritt bereit und betreiben Sie Modellrouting, Lastausgleich, Token-Begrenzung und Beobachtbarkeit in einer sicheren, selbst gehosteten Umgebung. Open Source, kostenlos und standardmäßig privat.",
+    "primaryAction": "Konsole öffnen",
+    "secondaryAction": "GitHub-Repository"
+  },
+  "footer": {
+    "navigation": "Navigation",
+    "community": "Community",
+    "console": "Konsole öffnen",
+    "catalog": "Modellkatalog",
+    "status": "Kanalstatus",
+    "createdWith": "Erstellt mit",
+    "by": "von"
+  }
+}

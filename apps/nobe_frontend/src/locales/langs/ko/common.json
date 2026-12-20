@@ -1,0 +1,249 @@
+{
+  "demo": {
+    "lang": "한국어",
+    "description": "다음 프로젝트를 위한 출발점은 MUI를 기반으로 합니다. 간편한 사용자 지정으로 더 빠르고 효율적으로 앱을 만들 수 있습니다."
+  },
+  "nav": {
+    "home": "홈",
+    "dashboard": "대시보드",
+    "signIn": "로그인",
+    "logout": "로그아웃"
+  },
+  "metadata": {
+    "pages": {
+      "aboutUs": "소개",
+      "comingSoon": "출시 예정",
+      "maintenance": "점검 중",
+      "payment": "결제",
+      "pricing": "요금제",
+      "page403": "403 접근 금지",
+      "page404": "404 페이지를 찾을 수 없음",
+      "page500": "500 내부 서버 오류"
+    }
+  },
+  "auth": {
+    "logoutError": "로그아웃할 수 없습니다"
+  },
+  "contacts": {
+    "title": "연락처",
+    "viewQrCode": "클릭하여 QR 코드 보기",
+    "value": "값",
+    "qrCode": "QR 코드",
+    "types": {
+      "wechat": "WeChat",
+      "telegram": "Telegram",
+      "discord": "Discord",
+      "qq": "QQ",
+      "qq_group": "QQ 그룹",
+      "custom": "연락처"
+    }
+  },
+  "profile": {
+    "title": "프로필",
+    "menu": "프로필",
+    "accountTitle": "계정 정보",
+    "passwordTitle": "로컬 비밀번호",
+    "providersTitle": "연결된 제공업체",
+    "username": "사용자 이름",
+    "email": "이메일",
+    "emailVerified": "이메일 인증 완료",
+    "emailUnverified": "이메일 미인증",
+    "passwordSet": "로컬 비밀번호 설정됨",
+    "passwordNotSet": "로컬 비밀번호 미설정",
+    "passwordDescription": "메일을 사용할 수 있으면 이메일 코드를 사용하세요. 메일을 사용할 수 없는 경우 로컬 비밀번호가 있는 계정은 현재 비밀번호를 사용합니다.",
+    "verifyEmailTitle": "이메일 인증",
+    "verifyEmailDescription": "전송 버튼을 클릭해 이메일 코드를 받은 다음 코드를 입력하여 현재 계정 이메일을 인증하세요.",
+    "changePasswordTitle": "비밀번호 변경",
+    "changePasswordDescription": "전송 버튼을 클릭해 이메일 코드를 받은 다음 코드와 새 비밀번호를 입력하여 변경을 완료하세요.",
+    "changePasswordWithCurrentDescription": "이메일 설정이 비활성화되어 있습니다. 현재 비밀번호와 새 비밀번호를 입력하여 변경을 완료하세요.",
+    "sendCode": "이메일 코드 전송",
+    "sendCodeLoading": "전송 중...",
+    "emailCode": "이메일 인증 코드",
+    "currentPassword": "현재 비밀번호",
+    "newPassword": "새 비밀번호",
+    "confirmPassword": "새 비밀번호 확인",
+    "passwordPlaceholder": "{{min}}자 이상",
+    "verifyEmail": "이메일 인증",
+    "verifyEmailLoading": "이메일 인증 중...",
+    "changePassword": "비밀번호 변경",
+    "changePasswordLoading": "비밀번호 변경 중...",
+    "backToProfile": "프로필로 돌아가기",
+    "systemPasswordBlocked": "시스템 사용자는 계정 셀프서비스 비밀번호 변경을 사용할 수 없습니다.",
+    "noProviders": "연결된 제공업체가 없습니다",
+    "linkProvider": "{{provider}} 연결",
+    "providerLinked": "{{provider}} 연결됨",
+    "unlink": "연결 해제",
+    "cancel": "취소",
+    "unlinkConfirmTitle": "제공업체 연결 해제",
+    "unlinkConfirmContent": "{{provider}} 연결을 해제할까요? 더 이상 이 제공업체로 로그인할 수 없습니다.",
+    "messages": {
+      "codeSent": "코드를 전송했습니다. 받은 편지함을 확인하세요.",
+      "emailVerified": "이메일 인증이 완료되었습니다.",
+      "passwordChanged": "비밀번호가 변경되었습니다.",
+      "emailConfigUnavailable": "시스템 이메일 설정이 비활성화되어 있습니다. 관리자에게 문의하세요.",
+      "passwordResetRequiresAdmin": "시스템 이메일 설정이 비활성화되어 있고 이 계정에는 로컬 비밀번호가 없습니다. 관리자에게 비밀번호 재설정을 요청하세요.",
+      "providerLinked": "제공업체가 연결되었습니다.",
+      "providerUnlinked": "제공업체 연결이 해제되었습니다.",
+      "saveFailed": "작업에 실패했습니다"
+    },
+    "validation": {
+      "emailCodeInvalid": "이메일 인증 코드는 {{length}}자리여야 합니다",
+      "passwordLength": "비밀번호는 {{min}}자에서 {{max}}자 사이여야 합니다",
+      "passwordMismatch": "비밀번호가 일치하지 않습니다"
+    }
+  },
+  "home": {
+    "hero": {
+      "headingSuffix": "게이트웨이",
+      "description": "Claude, OpenAI, Gemini 및 CLI 도구 트래픽을 하나의 진입점으로 통합하고 사용자 토큰, 모델 라우팅, 비용 할당량 및 상태 모니터링을 하나의 제어 영역에서 관리합니다.",
+      "signals": {
+        "tokenManagement": "사용자 토큰 관리",
+        "loadBalancing": "스마트 부하 분산",
+        "costQuota": "비용 할당량 제어",
+        "healthMonitoring": "상태 모니터링"
+      },
+      "primaryAction": "콘솔 열기",
+      "secondaryAction": "모델 카탈로그 보기",
+      "compatibilityCaption": "주요 AI 서비스와 호환",
+      "compatibleTargets": {
+        "openai": "OpenAI",
+        "claude": "Claude",
+        "gemini": "Gemini",
+        "cliTools": "CLI 도구"
+      }
+    },
+    "overview": {
+      "caption": "게이트웨이 제어 영역",
+      "title": "분산된 AI 호출을",
+      "gradient": "하나의 게이트웨이로",
+      "description": "Nobe의 원칙은 간단합니다. 진입점을 통합하고 거버넌스를 중앙 집중화하며 제공업체별 차이는 게이트웨이 내부에서 처리합니다.",
+      "flow": {
+        "client": "클라이언트 / CLI",
+        "gateway": "Nobe 게이트웨이",
+        "policy": "라우팅 정책",
+        "provider": "AI 제공업체"
+      },
+      "capabilities": {
+        "unifiedEntry": {
+          "title": "여러 AI 제공업체를 위한 단일 진입점",
+          "description": "애플리케이션은 하나의 API 기본 URL만 유지하면 됩니다. Nobe가 게이트웨이 계층에서 Claude, OpenAI, Gemini 및 서로 다른 요청 형식을 매핑합니다."
+        },
+        "accessControl": {
+          "title": "사용자, 그룹 및 토큰을 계층별로 관리",
+          "description": "사용자, 그룹, API 토큰 및 권한을 하나의 콘솔에 통합하여 자격 증명이 스크립트와 환경 곳곳에 흩어지지 않게 합니다."
+        },
+        "quotaControl": {
+          "title": "실제 트래픽 기반 비용 할당량",
+          "description": "요청이 실제로 통과하는 지점에서 모델, 그룹 및 사용자별 토큰, 비용과 잔액을 추적합니다."
+        }
+      }
+    },
+    "providers": {
+      "caption": "제공업체 연결망",
+      "title": "제공업체별 차이를",
+      "gradient": "게이트웨이 내부에서 처리",
+      "description": "통합 진입점은 단순한 프록시 그 이상입니다. Nobe는 트래픽을 적절한 제공업체로 보내기 전에 엔드포인트, 모델, 형식 및 상태를 파악합니다.",
+      "signals": {
+        "health": "상태가 좋지 않은 엔드포인트 제외",
+        "priority": "우선순위와 가중치에 따른 라우팅",
+        "modelMapping": "공개 모델을 제공업체 모델에 매핑",
+        "formatRewrite": "API 형식에 따라 요청과 응답 변환"
+      },
+      "items": {
+        "openai": {
+          "name": "OpenAI",
+          "note": "Chat Completions / Responses / CLI"
+        },
+        "claude": {
+          "name": "Claude",
+          "note": "Anthropic Messages / Claude Code"
+        },
+        "gemini": {
+          "name": "Gemini",
+          "note": "Gemini API / Google 호환 흐름"
+        },
+        "custom": {
+          "name": "사용자 지정",
+          "note": "사용자 지정 엔드포인트, 헤더 및 본문 규칙"
+        }
+      }
+    },
+    "operations": {
+      "caption": "운영",
+      "title": "요청 경로에 가까운",
+      "gradient": "거버넌스",
+      "description": "AI 게이트웨이는 트래픽 전달 이상의 역할을 해야 합니다. 팀은 동일한 요청 경로에서 할당량, 감사 기록, 상태 및 제공업체 전략을 관리해야 합니다.",
+      "metrics": {
+        "entry": "요청 진입점",
+        "access": "접근 객체",
+        "budget": "예산 기준",
+        "health": "상태 지표"
+      },
+      "items": {
+        "loadBalancing": {
+          "title": "스마트 부하 분산",
+          "description": "여러 제공업체 엔드포인트를 하나의 정책으로 묶고 우선순위, 가중치 및 상태에 따라 라우팅합니다."
+        },
+        "quota": {
+          "title": "비용 및 할당량 제어",
+          "description": "API 토큰 사용량을 사용자, 그룹 및 모델별로 집계하고 예산이 소진되면 실제 요청을 명시적으로 차단합니다."
+        },
+        "monitoring": {
+          "title": "상태 모니터링 및 추적",
+          "description": "요청 성공률, 지연 시간, 오류 및 제공업체 응답을 기록하여 실제 요청 흐름을 바탕으로 문제를 진단합니다."
+        },
+        "adminConfig": {
+          "title": "관리자 제어 구성",
+          "description": "전략이 바뀔 때마다 코드를 수정하는 대신 대시보드에서 모델, 제공업체, 가격, 메뉴 및 권한을 관리합니다."
+        }
+      }
+    },
+    "useCases": {
+      "caption": "사용 사례",
+      "title": "개인 스크립트부터 팀 플랫폼까지",
+      "gradient": "하나의 공유 진입점",
+      "items": {
+        "individual": {
+          "title": "개인 개발자",
+          "description": "모든 AI 서비스 자격 증명을 하나의 로컬 또는 비공개 엔드포인트 뒤에서 관리하여 CLI 도구, 스크립트 및 프로젝트에서 제공업체 설정을 반복해서 바꾸지 않도록 합니다."
+        },
+        "team": {
+          "title": "엔지니어링 팀",
+          "description": "프로젝트 전반에서 하나의 모델 카탈로그와 할당량 정책을 공유하고 애플리케이션 코드를 중단하지 않은 채 게이트웨이에서 제공업체를 추가합니다."
+        },
+        "admin": {
+          "title": "플랫폼 관리자",
+          "description": "하나의 운영 대시보드에서 요청 기록, 제공업체 상태, 사용자 잔액 및 모델 가격을 검토합니다."
+        }
+      }
+    },
+    "faqs": {
+      "caption": "자주 묻는 질문",
+      "title": "일반적인",
+      "gradient": "게이트웨이 도입 관련 질문과 답변",
+      "items": {
+        "sdk": {
+          "question": "업무 시스템에 새로운 SDK가 필요한가요?",
+          "answer": "목표는 제공업체별 차이를 애플리케이션 코드에서 분리하는 것입니다. 기존 OpenAI 호환 호출, 스크립트 및 CLI 도구가 게이트웨이를 가리키도록 설정하면 제공업체 라우팅과 모델 매핑은 Nobe에서 처리됩니다."
+        },
+        "selfHosted": {
+          "question": "여기서 셀프 호스팅은 무엇을 의미하나요?",
+          "answer": "게이트웨이, 사용자, 토큰, 가격, 기록 및 정책을 직접 배포하고 관리한다는 뜻입니다. 실제 모델 기능은 구성한 Claude, OpenAI, Gemini 또는 사용자 지정 제공업체 엔드포인트에서 제공됩니다."
+        },
+        "quota": {
+          "question": "비용 할당량은 어떻게 작동하나요?",
+          "answer": "Nobe는 요청 경로에서 토큰, 모델 가격 및 사용자 잔액을 기록한 다음 사용자, 그룹 또는 토큰별로 집계합니다. 할당량이 소진되면 요청을 조용히 낮은 품질로 처리하지 않고 명시적으로 거부합니다."
+        },
+        "monitoring": {
+          "question": "상태 모니터링은 어떤 문제를 해결하나요?",
+          "answer": "제공업체 지연 시간, 오류, 성공률 및 요청 기록을 중앙 집중화하여 관리자가 업스트림 장애, 모델 매핑 오류, 토큰 문제 또는 잘못된 업무 요청을 식별하도록 돕습니다."
+        }
+      }
+    },
+    "cta": {
+      "title": "Nobe로 AI 트래픽을 통합하세요",
+      "description": "첫 번째 API 토큰부터 시작해 제공업체, 모델, 할당량 및 모니터링을 가시적이고 제어 가능하며 감사 가능한 게이트웨이로 통합하세요.",
+      "action": "콘솔 열기"
+    }
+  }
+}

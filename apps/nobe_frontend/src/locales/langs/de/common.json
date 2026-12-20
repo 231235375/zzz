@@ -1,0 +1,249 @@
+{
+  "demo": {
+    "lang": "Deutsch",
+    "description": "Die Grundlage für Ihr nächstes Projekt basiert auf MUI. Dank einfacher Anpassung erstellen Sie Apps schneller und besser."
+  },
+  "nav": {
+    "home": "Startseite",
+    "dashboard": "Dashboard",
+    "signIn": "Anmelden",
+    "logout": "Abmelden"
+  },
+  "metadata": {
+    "pages": {
+      "aboutUs": "Über uns",
+      "comingSoon": "Demnächst verfügbar",
+      "maintenance": "Wartungsarbeiten",
+      "payment": "Zahlung",
+      "pricing": "Preise",
+      "page403": "403 Zugriff verweigert",
+      "page404": "404 Seite nicht gefunden",
+      "page500": "500 Interner Serverfehler"
+    }
+  },
+  "auth": {
+    "logoutError": "Abmelden nicht möglich"
+  },
+  "contacts": {
+    "title": "Kontakte",
+    "viewQrCode": "Klicken, um den QR-Code anzuzeigen",
+    "value": "Wert",
+    "qrCode": "QR-Code",
+    "types": {
+      "wechat": "WeChat",
+      "telegram": "Telegram",
+      "discord": "Discord",
+      "qq": "QQ",
+      "qq_group": "QQ-Gruppe",
+      "custom": "Kontakt"
+    }
+  },
+  "profile": {
+    "title": "Profil",
+    "menu": "Profil",
+    "accountTitle": "Kontoinformationen",
+    "passwordTitle": "Lokales Passwort",
+    "providersTitle": "Verknüpfte Anbieter",
+    "username": "Benutzername",
+    "email": "E-Mail",
+    "emailVerified": "E-Mail bestätigt",
+    "emailUnverified": "E-Mail nicht bestätigt",
+    "passwordSet": "Lokales Passwort eingerichtet",
+    "passwordNotSet": "Kein lokales Passwort eingerichtet",
+    "passwordDescription": "Wenn E-Mail verfügbar ist, verwenden Sie einen E-Mail-Code. Ist der E-Mail-Dienst nicht verfügbar, verwenden Konten mit lokalem Passwort ihr aktuelles Passwort.",
+    "verifyEmailTitle": "E-Mail bestätigen",
+    "verifyEmailDescription": "Klicken Sie auf „Senden“, um einen E-Mail-Code zu erhalten, und geben Sie ihn anschließend ein, um die aktuelle Konto-E-Mail zu bestätigen.",
+    "changePasswordTitle": "Passwort ändern",
+    "changePasswordDescription": "Klicken Sie auf „Senden“, um einen E-Mail-Code zu erhalten. Geben Sie anschließend den Code und das neue Passwort ein.",
+    "changePasswordWithCurrentDescription": "Die E-Mail-Konfiguration ist deaktiviert. Geben Sie zum Fortfahren Ihr aktuelles und Ihr neues Passwort ein.",
+    "sendCode": "E-Mail-Code senden",
+    "sendCodeLoading": "Wird gesendet...",
+    "emailCode": "E-Mail-Bestätigungscode",
+    "currentPassword": "Aktuelles Passwort",
+    "newPassword": "Neues Passwort",
+    "confirmPassword": "Neues Passwort bestätigen",
+    "passwordPlaceholder": "Mindestens {{min}} Zeichen",
+    "verifyEmail": "E-Mail bestätigen",
+    "verifyEmailLoading": "E-Mail wird bestätigt...",
+    "changePassword": "Passwort ändern",
+    "changePasswordLoading": "Passwort wird geändert...",
+    "backToProfile": "Zurück zum Profil",
+    "systemPasswordBlocked": "Systembenutzer können die selbstständige Passwortänderung nicht verwenden.",
+    "noProviders": "Keine Anbieter verknüpft",
+    "linkProvider": "{{provider}} verknüpfen",
+    "providerLinked": "{{provider}} verknüpft",
+    "unlink": "Verknüpfung lösen",
+    "cancel": "Abbrechen",
+    "unlinkConfirmTitle": "Anbieter-Verknüpfung lösen",
+    "unlinkConfirmContent": "Verknüpfung mit {{provider}} lösen? Sie können sich dann nicht mehr über diesen Anbieter anmelden.",
+    "messages": {
+      "codeSent": "Code gesendet. Bitte prüfen Sie Ihren Posteingang.",
+      "emailVerified": "E-Mail bestätigt.",
+      "passwordChanged": "Passwort geändert.",
+      "emailConfigUnavailable": "Die System-E-Mail-Konfiguration ist deaktiviert. Wenden Sie sich an einen Administrator.",
+      "passwordResetRequiresAdmin": "Die System-E-Mail-Konfiguration ist deaktiviert und dieses Konto hat kein lokales Passwort. Bitten Sie einen Administrator, es zurückzusetzen.",
+      "providerLinked": "Anbieter verknüpft.",
+      "providerUnlinked": "Anbieter-Verknüpfung gelöst.",
+      "saveFailed": "Vorgang fehlgeschlagen"
+    },
+    "validation": {
+      "emailCodeInvalid": "Der E-Mail-Code muss aus {{length}} Ziffern bestehen",
+      "passwordLength": "Das Passwort muss zwischen {{min}} und {{max}} Zeichen lang sein",
+      "passwordMismatch": "Die Passwörter stimmen nicht überein"
+    }
+  },
+  "home": {
+    "hero": {
+      "headingSuffix": "Gateway",
+      "description": "Bündeln Sie den Datenverkehr von Claude, OpenAI, Gemini und CLI-Tools über einen einzigen Zugangspunkt – mit Benutzertokens, Modellrouting, Kostenlimits und Zustandsüberwachung in einer zentralen Steuerungsebene.",
+      "signals": {
+        "tokenManagement": "Benutzertoken-Verwaltung",
+        "loadBalancing": "Intelligente Lastverteilung",
+        "costQuota": "Kostenkontingente",
+        "healthMonitoring": "Zustandsüberwachung"
+      },
+      "primaryAction": "Konsole öffnen",
+      "secondaryAction": "Modellkatalog ansehen",
+      "compatibilityCaption": "Kompatibel mit führenden KI-Diensten",
+      "compatibleTargets": {
+        "openai": "OpenAI",
+        "claude": "Claude",
+        "gemini": "Gemini",
+        "cliTools": "CLI-Tools"
+      }
+    },
+    "overview": {
+      "caption": "Gateway-Steuerungsebene",
+      "title": "Verteilen Sie KI-Aufrufe",
+      "gradient": "über ein einziges Gateway",
+      "description": "Nobe folgt einem einfachen Prinzip: einen Zugangspunkt vereinheitlichen, die Verwaltung zentralisieren und Unterschiede zwischen Anbietern innerhalb des Gateways behandeln.",
+      "flow": {
+        "client": "Client / CLI",
+        "gateway": "Nobe Gateway",
+        "policy": "Routing-Richtlinie",
+        "provider": "KI-Anbieter"
+      },
+      "capabilities": {
+        "unifiedEntry": {
+          "title": "Ein Zugang für mehrere KI-Anbieter",
+          "description": "Anwendungen behalten eine einzige API-Basis-URL. Nobe ordnet Claude, OpenAI, Gemini und unterschiedliche Anfrageformate auf Gateway-Ebene zu."
+        },
+        "accessControl": {
+          "title": "Benutzer, Gruppen und Tokens strukturiert verwalten",
+          "description": "Benutzer, Gruppen, API-Tokens und Berechtigungen werden in einer Konsole gebündelt, damit Zugangsdaten nicht über Skripte und Umgebungen verstreut sind."
+        },
+        "quotaControl": {
+          "title": "Kostenlimits auf Basis realer Anfragen",
+          "description": "Verfolgen Sie Tokens, Kosten und Guthaben nach Modell, Gruppe und Benutzer direkt im tatsächlichen Anfragepfad."
+        }
+      }
+    },
+    "providers": {
+      "caption": "Anbieternetzwerk",
+      "title": "Unterschiede der Anbieter",
+      "gradient": "im Gateway halten",
+      "description": "Ein einheitlicher Zugangspunkt ist mehr als ein Proxy. Nobe berücksichtigt Endpunkte, Modelle, Formate und Zustand, bevor Datenverkehr an den passenden Anbieter gesendet wird.",
+      "signals": {
+        "health": "Nicht verfügbare Endpunkte ausschließen",
+        "priority": "Nach Priorität und Gewicht routen",
+        "modelMapping": "Öffentliche Modelle Anbietermodellen zuordnen",
+        "formatRewrite": "Anfragen und Antworten je nach API-Format umschreiben"
+      },
+      "items": {
+        "openai": {
+          "name": "OpenAI",
+          "note": "Chat Completions / Responses / CLI"
+        },
+        "claude": {
+          "name": "Claude",
+          "note": "Anthropic Messages / Claude Code"
+        },
+        "gemini": {
+          "name": "Gemini",
+          "note": "Gemini API / Google-kompatible Abläufe"
+        },
+        "custom": {
+          "name": "Benutzerdefiniert",
+          "note": "Eigene Endpunkte, Header und Body-Regeln"
+        }
+      }
+    },
+    "operations": {
+      "caption": "Betrieb",
+      "title": "Verwaltung direkt am",
+      "gradient": "Anfragepfad",
+      "description": "Ein KI-Gateway sollte mehr leisten als Datenverkehr weiterzuleiten. Teams benötigen Kontingente, Prüfprotokolle, Zustandsdaten und Anbieterstrategien im selben Anfragepfad.",
+      "metrics": {
+        "entry": "Anfrageeingang",
+        "access": "Zugriffsobjekte",
+        "budget": "Budgetgrundlage",
+        "health": "Zustandsdimensionen"
+      },
+      "items": {
+        "loadBalancing": {
+          "title": "Intelligente Lastverteilung",
+          "description": "Fassen Sie mehrere Anbieterendpunkte in einer Richtlinie zusammen und routen Sie nach Priorität, Gewicht und Zustand."
+        },
+        "quota": {
+          "title": "Kosten- und Kontingentsteuerung",
+          "description": "Aggregieren Sie die Nutzung von API-Tokens nach Benutzern, Gruppen und Modellen und blockieren Sie echte Anfragen ausdrücklich, sobald das Budget aufgebraucht ist."
+        },
+        "monitoring": {
+          "title": "Zustandsüberwachung und Nachverfolgung",
+          "description": "Erfassen Sie Erfolgsrate, Latenz, Fehler und Anbieterantworten, damit die Fehlersuche auf der tatsächlichen Anfragekette basiert."
+        },
+        "adminConfig": {
+          "title": "Vom Administrator gesteuerte Konfiguration",
+          "description": "Verwalten Sie Modelle, Anbieter, Preise, Menüs und Berechtigungen im Dashboard, statt bei jeder Strategieänderung den Code anzupassen."
+        }
+      }
+    },
+    "useCases": {
+      "caption": "Anwendungsfälle",
+      "title": "Von persönlichen Skripten zu Teamplattformen",
+      "gradient": "ein gemeinsamer Zugang",
+      "items": {
+        "individual": {
+          "title": "Einzelentwickler",
+          "description": "Verwalten Sie alle Zugangsdaten für KI-Dienste hinter einem lokalen oder privaten Endpunkt, damit CLI-Tools, Skripte und Projekte nicht ständig Anbieter-Konfigurationen wechseln müssen."
+        },
+        "team": {
+          "title": "Entwicklungsteams",
+          "description": "Teilen Sie einen Modellkatalog und eine Kontingentrichtlinie über Projekte hinweg und fügen Sie Anbieter am Gateway hinzu, ohne den Anwendungscode zu unterbrechen."
+        },
+        "admin": {
+          "title": "Plattformadministratoren",
+          "description": "Prüfen Sie Anfrageprotokolle, Anbieterzustand, Benutzerguthaben und Modellpreise in einem zentralen Betriebsdashboard."
+        }
+      }
+    },
+    "faqs": {
+      "caption": "Häufige Fragen",
+      "title": "Antworten auf häufige",
+      "gradient": "Fragen zur Gateway-Einführung",
+      "items": {
+        "sdk": {
+          "question": "Benötigt Nobe ein neues SDK in Geschäftssystemen?",
+          "answer": "Ziel ist es, Unterschiede zwischen Anbietern vom Anwendungscode fernzuhalten. Bestehende OpenAI-kompatible Aufrufe, Skripte und CLI-Tools können auf das Gateway zeigen; Routing und Modellzuordnung übernimmt Nobe."
+        },
+        "selfHosted": {
+          "question": "Was bedeutet hier Self-Hosting?",
+          "answer": "Sie stellen das Gateway bereit und verwalten Benutzer, Tokens, Preise, Protokolle und Richtlinien selbst. Die eigentlichen Modellfunktionen stammen weiterhin von Claude, OpenAI, Gemini oder den von Ihnen konfigurierten Anbieterendpunkten."
+        },
+        "quota": {
+          "question": "Wie funktionieren Kostenkontingente?",
+          "answer": "Nobe erfasst Tokens, Modellpreise und Benutzerguthaben im Anfragepfad und aggregiert sie nach Benutzer, Gruppe oder Token. Ist ein Kontingent ausgeschöpft, wird die Anfrage ausdrücklich abgelehnt, statt unbemerkt herabgestuft zu werden."
+        },
+        "monitoring": {
+          "question": "Welche Probleme löst die Zustandsüberwachung?",
+          "answer": "Sie bündelt Anbieter-Latenzen, Fehler, Erfolgsraten und Anfrageprotokolle, damit Administratoren Upstream-Ausfälle, falsche Modellzuordnungen, Token-Probleme oder fehlerhafte Geschäftsanforderungen erkennen können."
+        }
+      }
+    },
+    "cta": {
+      "title": "Bündeln Sie Ihren KI-Datenverkehr mit Nobe",
+      "description": "Beginnen Sie mit dem ersten API-Token und vereinen Sie Anbieter, Modelle, Kontingente und Überwachung in einem transparenten, steuerbaren und auditierbaren Gateway.",
+      "action": "Konsole öffnen"
+    }
+  }
+}

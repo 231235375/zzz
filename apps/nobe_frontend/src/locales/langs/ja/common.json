@@ -1,0 +1,249 @@
+{
+  "demo": {
+    "lang": "日本語",
+    "description": "次のプロジェクトの出発点はMUIをベースにしています。簡単にカスタマイズでき、より速く優れたアプリを構築できます。"
+  },
+  "nav": {
+    "home": "ホーム",
+    "dashboard": "ダッシュボード",
+    "signIn": "ログイン",
+    "logout": "ログアウト"
+  },
+  "metadata": {
+    "pages": {
+      "aboutUs": "私たちについて",
+      "comingSoon": "近日公開",
+      "maintenance": "メンテナンス中",
+      "payment": "お支払い",
+      "pricing": "料金",
+      "page403": "403 アクセス禁止",
+      "page404": "404 ページが見つかりません",
+      "page500": "500 サーバー内部エラー"
+    }
+  },
+  "auth": {
+    "logoutError": "ログアウトできませんでした"
+  },
+  "contacts": {
+    "title": "連絡先",
+    "viewQrCode": "クリックしてQRコードを表示",
+    "value": "値",
+    "qrCode": "QRコード",
+    "types": {
+      "wechat": "WeChat",
+      "telegram": "Telegram",
+      "discord": "Discord",
+      "qq": "QQ",
+      "qq_group": "QQグループ",
+      "custom": "連絡先"
+    }
+  },
+  "profile": {
+    "title": "プロフィール",
+    "menu": "プロフィール",
+    "accountTitle": "アカウント情報",
+    "passwordTitle": "ローカルパスワード",
+    "providersTitle": "連携済みプロバイダー",
+    "username": "ユーザー名",
+    "email": "メールアドレス",
+    "emailVerified": "メール認証済み",
+    "emailUnverified": "メール未認証",
+    "passwordSet": "ローカルパスワード設定済み",
+    "passwordNotSet": "ローカルパスワード未設定",
+    "passwordDescription": "メールが利用可能な場合はメールコードを使用してください。メールが利用できない場合、ローカルパスワードを設定済みのアカウントでは現在のパスワードを使用します。",
+    "verifyEmailTitle": "メールアドレスの認証",
+    "verifyEmailDescription": "送信ボタンをクリックしてメールコードを取得し、コードを入力して現在のアカウントのメールアドレスを認証してください。",
+    "changePasswordTitle": "パスワードの変更",
+    "changePasswordDescription": "送信ボタンをクリックしてメールコードを取得し、コードと新しいパスワードを入力して変更を完了してください。",
+    "changePasswordWithCurrentDescription": "メール設定が無効です。現在のパスワードと新しいパスワードを入力して変更してください。",
+    "sendCode": "メールコードを送信",
+    "sendCodeLoading": "送信中...",
+    "emailCode": "メール認証コード",
+    "currentPassword": "現在のパスワード",
+    "newPassword": "新しいパスワード",
+    "confirmPassword": "新しいパスワードを確認",
+    "passwordPlaceholder": "{{min}}文字以上",
+    "verifyEmail": "メールアドレスを認証",
+    "verifyEmailLoading": "メールを認証中...",
+    "changePassword": "パスワードを変更",
+    "changePasswordLoading": "パスワードを変更中...",
+    "backToProfile": "プロフィールに戻る",
+    "systemPasswordBlocked": "システムユーザーはアカウントのセルフサービスによるパスワード変更を利用できません。",
+    "noProviders": "連携済みプロバイダーはありません",
+    "linkProvider": "{{provider}}を連携",
+    "providerLinked": "{{provider}}を連携済み",
+    "unlink": "連携を解除",
+    "cancel": "キャンセル",
+    "unlinkConfirmTitle": "プロバイダーの連携解除",
+    "unlinkConfirmContent": "{{provider}}との連携を解除しますか？このプロバイダーでログインできなくなります。",
+    "messages": {
+      "codeSent": "コードを送信しました。受信トレイを確認してください。",
+      "emailVerified": "メールアドレスを認証しました。",
+      "passwordChanged": "パスワードを変更しました。",
+      "emailConfigUnavailable": "システムのメール設定が無効です。管理者にお問い合わせください。",
+      "passwordResetRequiresAdmin": "システムのメール設定が無効で、このアカウントにはローカルパスワードがありません。管理者にリセットを依頼してください。",
+      "providerLinked": "プロバイダーを連携しました。",
+      "providerUnlinked": "プロバイダーの連携を解除しました。",
+      "saveFailed": "操作に失敗しました"
+    },
+    "validation": {
+      "emailCodeInvalid": "メール認証コードは{{length}}桁である必要があります",
+      "passwordLength": "パスワードは{{min}}文字以上{{max}}文字以下である必要があります",
+      "passwordMismatch": "パスワードが一致しません"
+    }
+  },
+  "home": {
+    "hero": {
+      "headingSuffix": "ゲートウェイ",
+      "description": "Claude、OpenAI、Gemini、CLIツールのトラフィックを1つの入口に集約。ユーザートークン、モデルルーティング、コスト上限、ヘルスモニタリングを単一のコントロールプレーンで管理します。",
+      "signals": {
+        "tokenManagement": "ユーザートークン管理",
+        "loadBalancing": "スマート負荷分散",
+        "costQuota": "コスト上限管理",
+        "healthMonitoring": "ヘルスモニタリング"
+      },
+      "primaryAction": "コンソールを開く",
+      "secondaryAction": "モデルカタログを見る",
+      "compatibilityCaption": "主要なAIサービスに対応",
+      "compatibleTargets": {
+        "openai": "OpenAI",
+        "claude": "Claude",
+        "gemini": "Gemini",
+        "cliTools": "CLIツール"
+      }
+    },
+    "overview": {
+      "caption": "ゲートウェイ制御プレーン",
+      "title": "分散したAI呼び出しを",
+      "gradient": "1つのゲートウェイに集約",
+      "description": "Nobeの基本理念はシンプルです。入口を統一し、ガバナンスを一元化し、プロバイダー間の違いをゲートウェイ内部に閉じ込めます。",
+      "flow": {
+        "client": "クライアント / CLI",
+        "gateway": "Nobeゲートウェイ",
+        "policy": "ルーティングポリシー",
+        "provider": "AIプロバイダー"
+      },
+      "capabilities": {
+        "unifiedEntry": {
+          "title": "複数のAIプロバイダーを1つの入口に",
+          "description": "アプリケーションは1つのAPIベースURLを維持し、Nobeがゲートウェイ層でClaude、OpenAI、Geminiや異なるリクエスト形式をマッピングします。"
+        },
+        "accessControl": {
+          "title": "ユーザー、グループ、トークンを階層管理",
+          "description": "ユーザー、グループ、APIトークン、権限を1つのコンソールに集約し、認証情報がスクリプトや環境に分散するのを防ぎます。"
+        },
+        "quotaControl": {
+          "title": "実際のトラフィックに基づくコスト上限",
+          "description": "リクエストが通過する場所で、モデル、グループ、ユーザーごとのトークン、コスト、残高を追跡します。"
+        }
+      }
+    },
+    "providers": {
+      "caption": "プロバイダーメッシュ",
+      "title": "プロバイダー間の違いを",
+      "gradient": "ゲートウェイ内部に集約",
+      "description": "統一された入口は単なるプロキシではありません。Nobeはエンドポイント、モデル、形式、ヘルス状態を把握し、適切なプロバイダーへトラフィックを送信します。",
+      "signals": {
+        "health": "異常なエンドポイントを除外",
+        "priority": "優先度と重みに基づいてルーティング",
+        "modelMapping": "公開モデルをプロバイダーモデルにマッピング",
+        "formatRewrite": "API形式に応じてリクエストとレスポンスを書き換え"
+      },
+      "items": {
+        "openai": {
+          "name": "OpenAI",
+          "note": "Chat Completions / Responses / CLI"
+        },
+        "claude": {
+          "name": "Claude",
+          "note": "Anthropic Messages / Claude Code"
+        },
+        "gemini": {
+          "name": "Gemini",
+          "note": "Gemini API / Google互換フロー"
+        },
+        "custom": {
+          "name": "カスタム",
+          "note": "カスタムエンドポイント、ヘッダー、本文ルール"
+        }
+      }
+    },
+    "operations": {
+      "caption": "運用管理",
+      "title": "リクエスト経路に近い",
+      "gradient": "ガバナンス",
+      "description": "AIゲートウェイはトラフィックを転送するだけでは不十分です。チームには同じリクエスト経路上で、上限、監査ログ、ヘルス状態、プロバイダー戦略が必要です。",
+      "metrics": {
+        "entry": "リクエスト入口",
+        "access": "アクセス管理対象",
+        "budget": "予算の基準",
+        "health": "ヘルス指標"
+      },
+      "items": {
+        "loadBalancing": {
+          "title": "スマート負荷分散",
+          "description": "複数のプロバイダーエンドポイントを1つのポリシーにまとめ、優先度、重み、ヘルス状態に基づいてルーティングします。"
+        },
+        "quota": {
+          "title": "コストと上限の管理",
+          "description": "APIトークンからユーザー、グループ、モデルまで利用状況を集計し、予算超過時には実際のリクエストを明示的にブロックします。"
+        },
+        "monitoring": {
+          "title": "ヘルスモニタリングとトレース",
+          "description": "リクエストの成功率、レイテンシ、エラー、プロバイダーの応答を記録し、実際の処理経路からデバッグを開始できます。"
+        },
+        "adminConfig": {
+          "title": "管理者による設定管理",
+          "description": "戦略を更新するたびにコードを変更するのではなく、ダッシュボードでモデル、プロバイダー、価格、メニュー、権限を管理します。"
+        }
+      }
+    },
+    "useCases": {
+      "caption": "利用シーン",
+      "title": "個人のスクリプトからチームのプラットフォームまで",
+      "gradient": "共有された1つの入口",
+      "items": {
+        "individual": {
+          "title": "個人開発者",
+          "description": "すべてのAIサービス認証情報を1つのローカルまたはプライベートエンドポイントの背後で管理し、CLIツール、スクリプト、プロジェクトごとにプロバイダー設定を切り替える必要をなくします。"
+        },
+        "team": {
+          "title": "開発チーム",
+          "description": "プロジェクト間でモデルカタログと上限ポリシーを共有し、アプリケーションコードを中断せずにゲートウェイへプロバイダーを追加できます。"
+        },
+        "admin": {
+          "title": "プラットフォーム管理者",
+          "description": "リクエスト記録、プロバイダーのヘルス状態、ユーザー残高、モデル価格を1つの運用ダッシュボードで確認できます。"
+        }
+      }
+    },
+    "faqs": {
+      "caption": "よくある質問",
+      "title": "ゲートウェイ導入に関する",
+      "gradient": "よくある疑問への回答",
+      "items": {
+        "sdk": {
+          "question": "業務システムに新しいSDKは必要ですか？",
+          "answer": "プロバイダー間の違いをアプリケーションコードから切り離すことを目指しています。既存のOpenAI互換API呼び出し、スクリプト、CLIツールはゲートウェイを参照するだけで、プロバイダーのルーティングとモデルマッピングはNobe側で管理されます。"
+        },
+        "selfHosted": {
+          "question": "ここでいうセルフホストとは何ですか？",
+          "answer": "ゲートウェイ、ユーザー、トークン、価格、記録、ポリシーを自分でデプロイして管理することです。実際のモデル機能は、設定したClaude、OpenAI、Gemini、またはカスタムプロバイダーのエンドポイントから提供されます。"
+        },
+        "quota": {
+          "question": "コスト上限はどのように機能しますか？",
+          "answer": "Nobeはリクエスト経路上でトークン、モデル価格、ユーザー残高を記録し、ユーザー、グループ、トークンごとに集計します。上限に達すると、機能を黙って低下させるのではなく、リクエストを明示的に拒否します。"
+        },
+        "monitoring": {
+          "question": "ヘルスモニタリングで何が解決できますか？",
+          "answer": "プロバイダーのレイテンシ、エラー、成功率、リクエスト記録を一元化し、管理者が上流障害、モデルマッピングの誤り、トークンの問題、不正な業務リクエストを特定できるようにします。"
+        }
+      }
+    },
+    "cta": {
+      "title": "NobeでAIトラフィックを統合",
+      "description": "最初のAPIトークンから始め、プロバイダー、モデル、上限、モニタリングを可視化・制御・監査できるゲートウェイに集約しましょう。",
+      "action": "コンソールを開く"
+    }
+  }
+}

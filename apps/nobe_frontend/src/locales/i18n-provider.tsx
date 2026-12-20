@@ -14,6 +14,22 @@ import enLanding from './langs/en/landing.json';
 import cnLanding from './langs/cn/landing.json';
 import enMessages from './langs/en/messages.json';
 import cnMessages from './langs/cn/messages.json';
+import koCommon from './langs/ko/common.json';
+import jaCommon from './langs/ja/common.json';
+import deCommon from './langs/de/common.json';
+import esCommon from './langs/es/common.json';
+import koNavbar from './langs/ko/navbar.json';
+import jaNavbar from './langs/ja/navbar.json';
+import deNavbar from './langs/de/navbar.json';
+import esNavbar from './langs/es/navbar.json';
+import koLanding from './langs/ko/landing.json';
+import jaLanding from './langs/ja/landing.json';
+import deLanding from './langs/de/landing.json';
+import esLanding from './langs/es/landing.json';
+import koMessages from './langs/ko/messages.json';
+import jaMessages from './langs/ja/messages.json';
+import deMessages from './langs/de/messages.json';
+import esMessages from './langs/es/messages.json';
 import { i18nOptions, fallbackLng } from './locales-config';
 
 // ----------------------------------------------------------------------
@@ -26,10 +42,10 @@ const I18N_NAMESPACES = ['common', 'messages', 'landing', 'admin', 'auth', 'navb
 const I18N_RESOURCES = {
   cn: { common: cnCommon, messages: cnMessages, landing: cnLanding, navbar: cnNavbar },
   en: { common: enCommon, messages: enMessages, landing: enLanding, navbar: enNavbar },
-  ko: { common: enCommon, messages: enMessages, landing: enLanding, navbar: enNavbar },
-  ja: { common: enCommon, messages: enMessages, landing: enLanding, navbar: enNavbar },
-  de: { common: enCommon, messages: enMessages, landing: enLanding, navbar: enNavbar },
-  es: { common: enCommon, messages: enMessages, landing: enLanding, navbar: enNavbar },
+  ko: { common: koCommon, messages: koMessages, landing: koLanding, navbar: koNavbar },
+  ja: { common: jaCommon, messages: jaMessages, landing: jaLanding, navbar: jaNavbar },
+  de: { common: deCommon, messages: deMessages, landing: deLanding, navbar: deNavbar },
+  es: { common: esCommon, messages: esMessages, landing: esLanding, navbar: esNavbar },
 };
 
 function createI18n(lang: LangCode) {
