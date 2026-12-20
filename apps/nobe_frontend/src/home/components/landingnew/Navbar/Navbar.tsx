@@ -11,9 +11,9 @@ import { primaryColorPresets } from 'src/theme/with-settings';
 
 import { useSettingsContext } from 'src/components/settings';
 
-import { useAuthContext } from 'src/auth/hooks';
-
 import { ColorSchemeToggle } from 'src/components/color-scheme-toggle';
+
+import { useAuthContext } from 'src/auth/hooks';
 import { Logo } from '../../common/SVGComponents';
 
 function hexToRgbChannels(hex: string): string {
