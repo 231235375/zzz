@@ -26,6 +26,10 @@ const I18N_NAMESPACES = ['common', 'messages', 'landing', 'admin', 'auth', 'navb
 const I18N_RESOURCES = {
   cn: { common: cnCommon, messages: cnMessages, landing: cnLanding, navbar: cnNavbar },
   en: { common: enCommon, messages: enMessages, landing: enLanding, navbar: enNavbar },
+  ko: { common: enCommon, messages: enMessages, landing: enLanding, navbar: enNavbar },
+  ja: { common: enCommon, messages: enMessages, landing: enLanding, navbar: enNavbar },
+  de: { common: enCommon, messages: enMessages, landing: enLanding, navbar: enNavbar },
+  es: { common: enCommon, messages: enMessages, landing: enLanding, navbar: enNavbar },
 };
 
 function createI18n(lang: LangCode) {

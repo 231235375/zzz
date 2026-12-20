@@ -13,7 +13,7 @@ import { enUS as enUSDataGrid, zhCN as zhCNDataGrid } from '@mui/x-data-grid/loc
 // ----------------------------------------------------------------------
 
 // Supported languages
-export const supportedLngs = ['en', 'cn'] as const;
+export const supportedLngs = ['cn', 'en', 'ko', 'ja', 'de', 'es'] as const;
 export type LangCode = (typeof supportedLngs)[number];
 
 // Fallback and default namespace
@@ -48,6 +48,10 @@ export const allLangs: LangOption[] = [
       components: { ...enUSDate.components, ...enUSDataGrid.components },
     },
   },
+  { value: 'ko', label: '한국어', countryCode: 'KR', adapterLocale: 'ko', numberFormat: { code: 'ko-KR' } },
+  { value: 'ja', label: '日本語', countryCode: 'JP', adapterLocale: 'ja', numberFormat: { code: 'ja-JP' } },
+  { value: 'de', label: 'Deutsch', countryCode: 'DE', adapterLocale: 'de', numberFormat: { code: 'de-DE' } },
+  { value: 'es', label: 'Español', countryCode: 'ES', adapterLocale: 'es', numberFormat: { code: 'es-ES' } },
   {
     value: 'cn',
     label: '中文',

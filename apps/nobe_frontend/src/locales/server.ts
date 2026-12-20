@@ -1,7 +1,7 @@
 import type { LangCode } from './locales-config';
 
 import { cache } from 'react';
-import { headers } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 import { createInstance } from 'i18next';
 import { initReactI18next } from 'react-i18next/initReactI18next';
 
@@ -81,8 +81,12 @@ function detectHeaderLanguage(header?: string | null): LangCode {
 }
 
 export async function detectLanguage() {
+  const cookieStore = await cookies();
+  const savedLanguage = cookieStore.get('nobe-language')?.value;
+  if (savedLanguage && ['cn', 'en', 'ko', 'ja', 'de', 'es'].includes(savedLanguage)) {
+    return savedLanguage as LangCode;
+  }
   const headerStore = await headers();
-
   return detectHeaderLanguage(headerStore.get('accept-language'));
 }
 
