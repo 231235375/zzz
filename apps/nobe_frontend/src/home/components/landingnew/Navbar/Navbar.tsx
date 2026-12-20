@@ -1,7 +1,6 @@
 import type { MouseEvent, CSSProperties } from 'react';
 import type { PublicSiteInfo } from 'src/types/system-setting';
 
-import { FaGithub } from 'react-icons/fa6';
 import { useRef, useState, useEffect, useCallback } from 'react';
 
 import { paths } from 'src/routes/paths';
@@ -9,14 +8,12 @@ import { paths } from 'src/routes/paths';
 import { Link, useLocation } from 'src/home/router';
 import { allLangs, useTranslate } from 'src/locales';
 import { primaryColorPresets } from 'src/theme/with-settings';
-import { SettingsButton } from 'src/layouts/components/settings-button';
 
 import { useSettingsContext } from 'src/components/settings';
 
 import { useAuthContext } from 'src/auth/hooks';
 
 import { Logo } from '../../common/SVGComponents';
-import { GITHUB_URL } from '../../../constants/Site';
 
 function hexToRgbChannels(hex: string): string {
   const cleanHex = hex.replace('#', '').trim();
@@ -282,16 +279,6 @@ const Navbar = ({ siteInfo }: NavbarProps) => {
             </>
           )}
 
-          <a
-            className="ln-navbar-github"
-            href={GITHUB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <FaGithub size={16} />
-          </a>
-
-          <SettingsButton className="ln-navbar-settings" />
 
           <button
             className={`ln-navbar-hamburger${menuOpen ? ' open' : ''}`}
@@ -355,17 +342,6 @@ const Navbar = ({ siteInfo }: NavbarProps) => {
                 {label}
               </Link>
             ))}
-            <a
-              href={GITHUB_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ln-navbar-mobile-link"
-              onClick={() => setMenuOpen(false)}
-            >
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-                <FaGithub size={14} /> {t('navbar.actions.github')}
-              </span>
-            </a>
           </div>
         )}
       </div>
