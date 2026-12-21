@@ -7,6 +7,8 @@ import { getStorage } from 'minimal-shared/utils';
 import { useLocalStorage } from 'minimal-shared/hooks';
 import { useMemo, useState, useEffect, useCallback } from 'react';
 
+import { useSiteInfo } from 'src/actions/system-settings';
+
 import { SettingsContext } from './settings-context';
 import { SETTINGS_STORAGE_KEY } from '../settings-config';
 
@@ -21,6 +23,9 @@ export function SettingsProvider({
     storageKey,
     defaultSettings
   );
+
+  const { data: siteInfo } = useSiteInfo();
+  const effectiveState = useMemo(() => siteInfo ? ({ ...state, primaryColor: siteInfo.theme_primary_color as SettingsState['primaryColor'], fontFamily: siteInfo.theme_font_family, fontSize: siteInfo.theme_font_size }) : state, [siteInfo, state]);
 
   const [openDrawer, setOpenDrawer] = useState(false);
 
@@ -55,11 +60,11 @@ export function SettingsProvider({
       openDrawer,
       onCloseDrawer,
       onToggleDrawer,
-      state,
+      state: effectiveState,
       setState,
       setField,
     }),
-    [canReset, onReset, openDrawer, onCloseDrawer, onToggleDrawer, state, setField, setState]
+    [canReset, onReset, openDrawer, onCloseDrawer, onToggleDrawer, effectiveState, setField, setState]
   );
 
   return <SettingsContext value={memoizedValue}>{children}</SettingsContext>;

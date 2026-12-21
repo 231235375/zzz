@@ -6,6 +6,9 @@ pub(super) fn system_settings() -> SystemSettings {
     SystemSettings {
         site_name: "Nobe".into(),
         site_subtitle: String::new(),
+        theme_primary_color: "default".into(),
+        theme_font_family: "Public Sans Variable".into(),
+        theme_font_size: 16,
         public_base_url: "https://hook.test".into(),
         site_logo_base64: String::new(),
         contact_methods: Vec::new(),

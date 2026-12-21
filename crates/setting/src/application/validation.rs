@@ -23,6 +23,8 @@ pub fn sanitize_update(input: SystemSettingsUpdate) -> SystemSettingsUpdate {
         site_subtitle: input.site_subtitle.map(|value| value.trim().to_owned()),
         public_base_url: trim_optional(input.public_base_url),
         site_logo_base64: trim_optional(input.site_logo_base64),
+        theme_primary_color: trim_optional(input.theme_primary_color),
+        theme_font_family: trim_optional(input.theme_font_family),
         contact_methods: input.contact_methods.map(sanitize_contact_methods),
         api_endpoints: input.api_endpoints.map(sanitize_api_endpoints),
         default_user_group_code: trim_optional(input.default_user_group_code),
@@ -51,6 +53,23 @@ pub fn validate_update(input: &SystemSettingsUpdate) -> SettingResult<()> {
         return Err(SettingError::InvalidInput("update payload is empty".into()));
     }
     validate_site_name(input.site_name.as_deref())?;
+    if input
+        .theme_primary_color
+        .as_deref()
+        .is_some_and(|v| !matches!(v, "default" | "preset1" | "preset2" | "preset3" | "preset4" | "preset5"))
+    {
+        return Err(SettingError::InvalidInput("theme_primary_color is not supported".into()));
+    }
+    if input
+        .theme_font_family
+        .as_deref()
+        .is_some_and(|v| !matches!(v, "Public Sans Variable" | "Inter Variable" | "DM Sans Variable" | "Nunito Sans Variable"))
+    {
+        return Err(SettingError::InvalidInput("theme_font_family is not supported".into()));
+    }
+    if input.theme_font_size.is_some_and(|v| !(12..=20).contains(&v)) {
+        return Err(SettingError::InvalidInput("theme_font_size must be between 12 and 20".into()));
+    }
     validate_site_subtitle(input.site_subtitle.as_deref())?;
     validate_public_base_url(input.public_base_url.as_deref())?;
     validate_contact_methods(input.contact_methods.as_deref())?;

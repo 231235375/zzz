@@ -1,7 +1,6 @@
 import type { MouseEvent, CSSProperties } from 'react';
 import type { PublicSiteInfo } from 'src/types/system-setting';
 
-import { FaGithub } from 'react-icons/fa6';
 import { useRef, useState, useEffect, useCallback } from 'react';
 
 import { paths } from 'src/routes/paths';
@@ -9,14 +8,13 @@ import { paths } from 'src/routes/paths';
 import { Link, useLocation } from 'src/home/router';
 import { allLangs, useTranslate } from 'src/locales';
 import { primaryColorPresets } from 'src/theme/with-settings';
-import { SettingsButton } from 'src/layouts/components/settings-button';
 
 import { useSettingsContext } from 'src/components/settings';
+import { ColorSchemeToggle } from 'src/components/color-scheme-toggle';
 
 import { useAuthContext } from 'src/auth/hooks';
 
 import { Logo } from '../../common/SVGComponents';
-import { GITHUB_URL } from '../../../constants/Site';
 
 function hexToRgbChannels(hex: string): string {
   const cleanHex = hex.replace('#', '').trim();
@@ -127,6 +125,21 @@ const Navbar = ({ siteInfo }: NavbarProps) => {
     return () => { document.body.style.overflow = ''; };
   }, [menuOpen]);
 
+  // Close the mobile navigation dropdown when the user taps outside it.
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+
+    const handleOutsidePointerDown = (event: PointerEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (target.closest('.ln-navbar-mobile-menu, .ln-navbar-hamburger')) return;
+      setMenuOpen(false);
+    };
+
+    document.addEventListener('pointerdown', handleOutsidePointerDown);
+    return () => document.removeEventListener('pointerdown', handleOutsidePointerDown);
+  }, [menuOpen]);
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -205,21 +218,25 @@ const Navbar = ({ siteInfo }: NavbarProps) => {
         </div>
 
         <div className="ln-navbar-right">
-          <select
-            className="ln-navbar-language"
-            aria-label="Select language"
-            value={currentLang.value}
-            onChange={(event) => {
-              const nextLanguage = event.target.value;
-              void i18n.changeLanguage(nextLanguage);
-              document.cookie = 'nobe-language=' + nextLanguage + '; path=/; max-age=31536000; samesite=lax';
-              document.documentElement.lang = nextLanguage;
-            }}
-          >
-            {allLangs.map((language) => (
-              <option key={language.value} value={language.value}>{language.label}</option>
-            ))}
-          </select>
+          <ColorSchemeToggle />
+          <div className="ln-navbar-language-control">
+            <span className="ln-navbar-language-icon" aria-hidden="true">文A</span>
+            <select
+              className="ln-navbar-language"
+              aria-label="Select language"
+              value={currentLang.value}
+              onChange={(event) => {
+                const nextLanguage = event.target.value;
+                void i18n.changeLanguage(nextLanguage);
+                document.cookie = 'nobe-language=' + nextLanguage + '; path=/; max-age=31536000; samesite=lax';
+                document.documentElement.lang = nextLanguage;
+              }}
+            >
+              {allLangs.map((language) => (
+                <option key={language.value} value={language.value}>{language.label}</option>
+              ))}
+            </select>
+          </div>
           {authenticated ? (
             <>
               <Link
@@ -264,16 +281,6 @@ const Navbar = ({ siteInfo }: NavbarProps) => {
             </>
           )}
 
-          <a
-            className="ln-navbar-github"
-            href={GITHUB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <FaGithub size={16} />
-          </a>
-
-          <SettingsButton className="ln-navbar-settings" />
 
           <button
             className={`ln-navbar-hamburger${menuOpen ? ' open' : ''}`}
@@ -288,6 +295,33 @@ const Navbar = ({ siteInfo }: NavbarProps) => {
 
         {menuOpen && (
           <div className="ln-navbar-mobile-menu">
+            <div className="ln-navbar-mobile-language">
+              <span>Appearance</span>
+              <ColorSchemeToggle />
+            </div>
+            <div className="ln-navbar-mobile-language">
+              <label htmlFor="ln-navbar-mobile-language">{t('navbar.docs.language')}</label>
+              <div className="ln-navbar-language-control">
+                <span className="ln-navbar-language-icon" aria-hidden="true">文A</span>
+                <select
+                  id="ln-navbar-mobile-language"
+                  className="ln-navbar-language"
+                  aria-label={t('navbar.docs.language')}
+                  value={currentLang.value}
+                  onChange={(event) => {
+                    const nextLanguage = event.target.value;
+                    void i18n.changeLanguage(nextLanguage);
+                    document.cookie = 'nobe-language=' + nextLanguage + '; path=/; max-age=31536000; samesite=lax';
+                    document.documentElement.lang = nextLanguage;
+                    setMenuOpen(false);
+                  }}
+                >
+                  {allLangs.map((language) => (
+                    <option key={language.value} value={language.value}>{language.label}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
             {authenticated ? (
               <>
                 <Link to={paths.dashboard.root} className="ln-navbar-mobile-pro" onClick={() => setMenuOpen(false)}>
@@ -314,17 +348,6 @@ const Navbar = ({ siteInfo }: NavbarProps) => {
                 {label}
               </Link>
             ))}
-            <a
-              href={GITHUB_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ln-navbar-mobile-link"
-              onClick={() => setMenuOpen(false)}
-            >
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-                <FaGithub size={14} /> {t('navbar.actions.github')}
-              </span>
-            </a>
           </div>
         )}
       </div>

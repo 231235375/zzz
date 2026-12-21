@@ -105,23 +105,56 @@ export const landingStyles03Navbar01 = String.raw`
   color: #fff;
 }
 
+.ln-navbar-language-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid rgba(24, 21, 31, 0.12);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(17, 12, 24, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.ln-navbar-language-control:hover,
+.ln-navbar-language-control:focus-within {
+  border-color: rgba(24, 21, 31, 0.24);
+  box-shadow: 0 6px 18px rgba(17, 12, 24, 0.14);
+}
+
+.ln-navbar-language-icon {
+  flex: 0 0 auto;
+  color: #51465f;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
 .ln-navbar-language {
-  height: 34px;
-  max-width: 118px;
-  padding: 0 26px 0 10px;
-  color: var(--text-primary);
+  height: 38px;
+  min-width: 92px;
+  max-width: 130px;
+  padding: 0 18px 0 0;
+  color: #18151f;
   font: inherit;
   font-size: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 8px;
-  background: rgba(18, 15, 23, 0.45);
-  color-scheme: dark;
+  font-weight: 600;
+  border: 0;
+  border-radius: 10px;
+  outline: none;
+  background: transparent;
+  color-scheme: light;
   cursor: pointer;
 }
 
 .ln-navbar-language option {
-  background: #18151f;
-  color: #fff;
+  background: #fff;
+  color: #18151f;
 }
 
 .ln-navbar-right {
@@ -174,6 +207,27 @@ export const landingStyles03Navbar01 = String.raw`
   isolation: isolate;
   transition: transform 0.2s ease, box-shadow 0.3s ease;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* Keep sign-in / console actions crisp: no frosted-glass surface. */
+.ln-navbar-right > .ln-navbar-pro {
+  background: transparent;
+  background-size: auto;
+  animation: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  border-color: transparent;
+  text-shadow: none;
+}
+
+.ln-navbar-right > .ln-navbar-pro::before {
+  display: none;
+}
+
+.ln-navbar-right > .ln-navbar-pro:hover {
+  box-shadow: none;
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .ln-navbar-pro::before {

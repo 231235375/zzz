@@ -54,7 +54,7 @@ export const allLangs: LangOption[] = [
   { value: 'es', label: 'Español', countryCode: 'ES', adapterLocale: 'es', numberFormat: { code: 'es-ES' } },
   {
     value: 'cn',
-    label: '中文',
+    label: '简体中文',
     countryCode: 'CN',
     adapterLocale: 'zh-cn',
     numberFormat: { code: 'zh-CN' },

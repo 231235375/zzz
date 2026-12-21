@@ -11,7 +11,6 @@ export type SettingsState = {
   compactLayout: boolean;
   contrast: 'default' | 'high';
   primaryColor: ThemeColorPreset;
-  mode: ThemeConfig['defaultMode'];
   navColor: 'integrate' | 'apparent';
   direction: ThemeConfig['direction'];
   navLayout: 'vertical' | 'horizontal' | 'mini';

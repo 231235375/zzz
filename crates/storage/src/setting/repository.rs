@@ -93,6 +93,15 @@ fn apply_base_patch(active: &mut SystemSettingsActiveModel, input: &SystemSettin
     if let Some(value) = &input.site_logo_base64 {
         active.site_logo_base64 = Set(value.clone());
     }
+    if let Some(value) = &input.theme_primary_color {
+        active.theme_primary_color = Set(value.clone());
+    }
+    if let Some(value) = &input.theme_font_family {
+        active.theme_font_family = Set(value.clone());
+    }
+    if let Some(value) = input.theme_font_size {
+        active.theme_font_size = Set(value);
+    }
     if let Some(value) = &input.contact_methods {
         active.contact_methods = Set(serde_json::to_string(value).expect("contact methods must serialize"));
     }

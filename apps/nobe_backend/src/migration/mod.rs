@@ -42,4 +42,5 @@ mod stream_timing_first_byte_semantics_destructive;
 mod stream_timing_first_token_semantics_destructive;
 mod stream_timing_i18n_semantics_destructive;
 mod system_settings_api_endpoints_additive;
+mod system_settings_appearance_additive;
 mod translation_seed_sync;

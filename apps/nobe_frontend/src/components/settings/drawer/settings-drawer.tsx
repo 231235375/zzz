@@ -2,22 +2,24 @@
 
 import type { SettingsState, SettingsDrawerProps } from '../types';
 
-import { useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { hasKeys, varAlpha } from 'minimal-shared/utils';
 
 import Box from '@mui/material/Box';
 import Badge from '@mui/material/Badge';
+import Button from '@mui/material/Button';
 import Drawer from '@mui/material/Drawer';
 import SvgIcon from '@mui/material/SvgIcon';
 import Tooltip from '@mui/material/Tooltip';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
-import { useColorScheme } from '@mui/material/styles';
 
 import { themeConfig } from 'src/theme/theme-config';
 import { primaryColorPresets } from 'src/theme/with-settings';
+import { updateSystemSettings } from 'src/actions/system-settings';
 
-import { Label } from '../../label';
+import { useAuthContext } from 'src/auth/hooks';
+
 import { settingIcons } from './icons';
 import { Iconify } from '../../iconify';
 import { BaseOption } from './base-option';
@@ -33,11 +35,23 @@ import { NavColorOptions, NavLayoutOptions } from './nav-layout-option';
 
 export function SettingsDrawer({ sx, defaultSettings }: SettingsDrawerProps) {
   const settings = useSettingsContext();
-  const { mode, setMode, colorScheme } = useColorScheme();
+  const { user } = useAuthContext();
+  const isAdmin = user?.role === 'admin';
+  const [appearance, setAppearance] = useState({ primaryColor: settings.state.primaryColor, fontFamily: settings.state.fontFamily, fontSize: settings.state.fontSize });
+  const [savingAppearance, setSavingAppearance] = useState(false);
+  const [appearanceSaved, setAppearanceSaved] = useState(false);
+  useEffect(() => { setAppearance({ primaryColor: settings.state.primaryColor, fontFamily: settings.state.fontFamily, fontSize: settings.state.fontSize }); }, [settings.state.primaryColor, settings.state.fontFamily, settings.state.fontSize]);
+  const saveAppearance = async () => {
+    setSavingAppearance(true);
+    setAppearanceSaved(false);
+    try {
+      await updateSystemSettings({ theme_primary_color: appearance.primaryColor, theme_font_family: appearance.fontFamily, theme_font_size: appearance.fontSize });
+      setAppearanceSaved(true);
+    } finally { setSavingAppearance(false); }
+  };
 
   // Visible options by default settings
   const visibility = {
-    mode: hasKeys(defaultSettings, ['mode']),
     contrast: hasKeys(defaultSettings, ['contrast']),
     navColor: hasKeys(defaultSettings, ['navColor']),
     fontSize: hasKeys(defaultSettings, ['fontSize']),
@@ -48,16 +62,9 @@ export function SettingsDrawer({ sx, defaultSettings }: SettingsDrawerProps) {
     compactLayout: hasKeys(defaultSettings, ['compactLayout']),
   };
 
-  useEffect(() => {
-    if (mode !== undefined && mode !== settings.state.mode) {
-      settings.setState({ mode });
-    }
-  }, [mode, settings]);
-
   const handleReset = useCallback(() => {
     settings.onReset();
-    setMode(null);
-  }, [setMode, settings]);
+  }, [settings]);
 
   const renderHead = () => (
     <Box
@@ -89,32 +96,6 @@ export function SettingsDrawer({ sx, defaultSettings }: SettingsDrawerProps) {
         </IconButton>
       </Tooltip>
     </Box>
-  );
-
-  const renderMode = () => (
-    <BaseOption
-      label="Mode"
-      selected={settings.state.mode === 'dark'}
-      icon={<SvgIcon>{settingIcons.moon}</SvgIcon>}
-      action={
-        mode === 'system' ? (
-          <Label
-            sx={{
-              height: 20,
-              cursor: 'inherit',
-              borderRadius: '20px',
-              fontWeight: 'fontWeightSemiBold',
-            }}
-          >
-            System
-          </Label>
-        ) : null
-      }
-      onChangeOption={() => {
-        setMode(colorScheme === 'light' ? 'dark' : 'light');
-        settings.setState({ mode: colorScheme === 'light' ? 'dark' : 'light' });
-      }}
-    />
   );
 
   const renderContrast = () => (
@@ -156,9 +137,9 @@ export function SettingsDrawer({ sx, defaultSettings }: SettingsDrawerProps) {
   const renderPresets = () => (
     <LargeBlock
       title="Presets"
-      canReset={settings.state.primaryColor !== defaultSettings.primaryColor}
+      canReset={isAdmin && appearance.primaryColor !== defaultSettings.primaryColor}
       onReset={() => {
-        settings.setState({ primaryColor: defaultSettings.primaryColor });
+        setAppearance((current) => ({ ...current, primaryColor: defaultSettings.primaryColor }));
       }}
     >
       <PresetsOptions
@@ -169,9 +150,9 @@ export function SettingsDrawer({ sx, defaultSettings }: SettingsDrawerProps) {
             value: primaryColorPresets[key].main,
           })
         )}
-        value={settings.state.primaryColor}
+        value={appearance.primaryColor}
         onChangeOption={(newOption) => {
-          settings.setState({ primaryColor: newOption });
+          setAppearance((current) => ({ ...current, primaryColor: newOption }));
         }}
       />
     </LargeBlock>
@@ -249,15 +230,15 @@ export function SettingsDrawer({ sx, defaultSettings }: SettingsDrawerProps) {
       {visibility.fontFamily && (
         <SmallBlock
           label="Family"
-          canReset={settings.state.fontFamily !== defaultSettings.fontFamily}
+          canReset={isAdmin && appearance.fontFamily !== defaultSettings.fontFamily}
           onReset={() => {
-            settings.setState({ fontFamily: defaultSettings.fontFamily });
+            setAppearance((current) => ({ ...current, fontFamily: defaultSettings.fontFamily }));
           }}
         >
           <FontFamilyOptions
-            value={settings.state.fontFamily}
+            value={appearance.fontFamily}
             onChangeOption={(newOption) => {
-              settings.setState({ fontFamily: newOption });
+              setAppearance((current) => ({ ...current, fontFamily: newOption }));
             }}
             options={[
               themeConfig.fontFamily.primary,
@@ -272,17 +253,17 @@ export function SettingsDrawer({ sx, defaultSettings }: SettingsDrawerProps) {
       {visibility.fontSize && (
         <SmallBlock
           label="Size"
-          canReset={settings.state.fontSize !== defaultSettings.fontSize}
+          canReset={isAdmin && appearance.fontSize !== defaultSettings.fontSize}
           onReset={() => {
-            settings.setState({ fontSize: defaultSettings.fontSize });
+            setAppearance((current) => ({ ...current, fontSize: defaultSettings.fontSize }));
           }}
           sx={{ gap: 5 }}
         >
           <FontSizeOptions
             options={[12, 20]}
-            value={settings.state.fontSize}
+            value={appearance.fontSize}
             onChangeOption={(newOption) => {
-              settings.setState({ fontSize: newOption });
+              setAppearance((current) => ({ ...current, fontSize: newOption }));
             }}
           />
         </SmallBlock>
@@ -323,15 +304,15 @@ export function SettingsDrawer({ sx, defaultSettings }: SettingsDrawerProps) {
           }}
         >
           <Box sx={{ gap: 2, display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)' }}>
-            {visibility.mode && renderMode()}
             {visibility.contrast && renderContrast()}
             {visibility.direction && renderDirection()}
             {visibility.compactLayout && renderCompactLayout()}
           </Box>
 
           {(visibility.navColor || visibility.navLayout) && renderNav()}
-          {visibility.primaryColor && renderPresets()}
-          {(visibility.fontFamily || visibility.fontSize) && renderFont()}
+          {isAdmin && visibility.primaryColor && renderPresets()}
+          {isAdmin && (visibility.fontFamily || visibility.fontSize) && renderFont()}
+          {isAdmin && <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}><Button variant="contained" onClick={saveAppearance} disabled={savingAppearance}>{savingAppearance ? 'Saving…' : 'Save global appearance'}</Button>{appearanceSaved && <Typography variant="caption" color="success.main">Saved for all users</Typography>}</Box>}
         </Box>
       </Scrollbar>
     </Drawer>

@@ -1,8 +1,7 @@
 'use client';
 
-import type { RefObject, CSSProperties } from 'react';
+import type { RefObject } from 'react';
 import type { PublicSiteInfo } from 'src/types/system-setting';
-import type { ThemeColorPreset } from 'src/theme/with-settings';
 
 import { FaArrowRight } from 'react-icons/fa6';
 import { useRef, useState, useEffect, useCallback } from 'react';
@@ -17,18 +16,13 @@ import { useSettingsContext } from 'src/components/settings';
 
 import { useAuthContext } from 'src/auth/hooks';
 
-import DotField from './DotField';
-import HeroBand from './HeroBand';
 import { getHeroCodeSnippets, type HeroCodeSnippet } from './hero-content';
 
-const DEFAULT_API_BASE_URL = '/v1';
-const THEME_ATTRIBUTE = 'data-color-scheme';
+const DEFAULT_API_BASE_URL = 'https://api.nobe.cc/v1';
 
 type HeroPalette = {
   readonly accentColor: string;
   readonly accentForeground: string;
-  readonly dotGradientFrom: string;
-  readonly dotGradientTo: string;
 };
 
 type HeroCodeDropdownProps = {
@@ -52,7 +46,7 @@ function getActiveSnippet(snippets: readonly HeroCodeSnippet[], snippetIndex: nu
 }
 
 function getBrowserApiBaseUrl(): string {
-  return `${window.location.protocol}//${window.location.host}/v1`;
+  return 'https://api.nobe.cc/v1';
 }
 
 function useApiBaseUrl(): string {
@@ -65,54 +59,14 @@ function useApiBaseUrl(): string {
   return apiBaseUrl;
 }
 
-function hexToRgba(hex: string, alpha: number): string {
-  const cleanHex = hex.replace('#', '').trim();
-  let r = 0;
-  let g = 0;
-  let b = 0;
-
-  if (cleanHex.length === 3) {
-    r = parseInt(cleanHex[0] + cleanHex[0], 16);
-    g = parseInt(cleanHex[1] + cleanHex[1], 16);
-    b = parseInt(cleanHex[2] + cleanHex[2], 16);
-  } else if (cleanHex.length === 6) {
-    r = parseInt(cleanHex.slice(0, 2), 16);
-    g = parseInt(cleanHex.slice(2, 4), 16);
-    b = parseInt(cleanHex.slice(4, 6), 16);
-  }
-
-  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
-}
-
-function getHeroPalette(primaryColor: ThemeColorPreset, isDark: boolean): HeroPalette {
-  const preset = primaryColorPresets[primaryColor] || primaryColorPresets.default;
+function useHeroPalette(): HeroPalette {
+  const { state } = useSettingsContext();
+  const preset = primaryColorPresets[state.primaryColor] || primaryColorPresets.default;
 
   return {
     accentColor: preset.main,
     accentForeground: preset.contrastText,
-    dotGradientFrom: hexToRgba(preset.main, isDark ? 0.3 : 0.35),
-    dotGradientTo: hexToRgba(isDark ? (preset.light || preset.main) : (preset.dark || preset.main), 0.24),
   };
-}
-
-function useHeroPalette(): HeroPalette {
-  const { state } = useSettingsContext();
-  const [isDark, setIsDark] = useState(false);
-
-  useEffect(() => {
-    const checkDark = () => {
-      setIsDark(document.documentElement.getAttribute(THEME_ATTRIBUTE) === 'dark');
-    };
-
-    checkDark();
-
-    const observer = new MutationObserver(checkDark);
-    observer.observe(document.documentElement, { attributeFilter: [THEME_ATTRIBUTE] });
-
-    return () => observer.disconnect();
-  }, []);
-
-  return getHeroPalette(state.primaryColor, isDark);
 }
 
 function HeroCodeDropdown(props: HeroCodeDropdownProps) {
@@ -277,87 +231,15 @@ function HeroCopy({ palette, siteInfo }: { readonly palette: HeroPalette; readon
   );
 }
 
-function HeroBackgroundFade() {
-  return (
-    <svg className="ln-hero-bottom-fade" preserveAspectRatio="none" viewBox="0 0 1 1">
-      <defs>
-        <linearGradient id="hero-bottom-fade" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0%" stopColor="#120F17" stopOpacity="0" />
-          <stop offset="50%" stopColor="#120F17" stopOpacity="0" />
-          <stop offset="60%" stopColor="#120F17" stopOpacity="0.03" />
-          <stop offset="68%" stopColor="#120F17" stopOpacity="0.1" />
-          <stop offset="74%" stopColor="#120F17" stopOpacity="0.22" />
-          <stop offset="80%" stopColor="#120F17" stopOpacity="0.38" />
-          <stop offset="85%" stopColor="#120F17" stopOpacity="0.55" />
-          <stop offset="90%" stopColor="#120F17" stopOpacity="0.72" />
-          <stop offset="94%" stopColor="#120F17" stopOpacity="0.87" />
-          <stop offset="97%" stopColor="#120F17" stopOpacity="0.95" />
-          <stop offset="100%" stopColor="#120F17" stopOpacity="1" />
-        </linearGradient>
-      </defs>
-      <rect width="1" height="1" fill="url(#hero-bottom-fade)" />
-    </svg>
-  );
-}
-
 type HeroProps = {
   readonly siteInfo: PublicSiteInfo;
   readonly visualReady: boolean;
 };
 
-function HeroVisuals({ palette, visualReady }: { readonly palette: HeroPalette; readonly visualReady: boolean }) {
-  return (
-    <>
-      {visualReady && (
-        <>
-          <DotField
-            className="ln-hero-dot-field"
-            dotRadius={1.5}
-            dotSpacing={14}
-            cursorRadius={500}
-            cursorForce={0.1}
-            bulgeOnly
-            bulgeStrength={67}
-            glowRadius={160}
-            sparkle={false}
-            waveAmplitude={0}
-            gradientFrom={palette.dotGradientFrom}
-            gradientTo={palette.dotGradientTo}
-          />
-          <HeroBand
-            className="ln-hero-band"
-            color={palette.accentColor}
-            speed={0.2}
-            frequency={1}
-            noise={0.15}
-            bandWidth={0.14}
-            rotation={90}
-            fadeTop={0.75}
-            iterations={1}
-            intensity={1.25}
-            scale={1}
-            warpStrength={1}
-            yOffset={0.3}
-            mouseInfluence={0.3}
-          />
-        </>
-      )}
-      <HeroBackgroundFade />
-    </>
-  );
-}
-
-export default function Hero({ siteInfo, visualReady }: HeroProps) {
+export default function Hero({ siteInfo }: HeroProps) {
   const palette = useHeroPalette();
-  const heroStyle = {
-    '--ln-hero-accent': palette.accentColor,
-    '--ln-hero-dot-from': palette.dotGradientFrom,
-    '--ln-hero-dot-to': palette.dotGradientTo,
-  } as CSSProperties;
-
   return (
-    <section className="ln-hero" style={heroStyle}>
-      <HeroVisuals palette={palette} visualReady={visualReady} />
+    <section className="ln-hero">
       <div className="ln-hero-content">
         <HeroCopy palette={palette} siteInfo={siteInfo} />
         <div className="ln-hero-right">
