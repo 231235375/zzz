@@ -98,7 +98,20 @@ export function NavMobile({ data, open, onClose, slots, sx }: NavMobileProps) {
         >
           <SignInButton fullWidth />
 
-          <Button fullWidth variant="contained" href={paths.dashboard.root}>
+          <Button
+            fullWidth
+            variant="contained"
+            href={paths.dashboard.root}
+            sx={(theme) => ({
+              color: theme.vars.palette.primary.contrastText,
+              background: `linear-gradient(135deg, ${theme.vars.palette.primary.main}, ${theme.vars.palette.primary.dark})`,
+              border: '1px solid',
+              borderColor: theme.vars.palette.primary.light,
+              boxShadow: `0 4px 16px ${theme.vars.palette.primary.mainChannel ? `rgba(${theme.vars.palette.primary.mainChannel} / 0.28)` : 'transparent'}, inset 0 1px 0 rgba(255,255,255,0.22)`,
+              '&:hover': { filter: 'brightness(1.08)', transform: 'translateY(-1px)' },
+              transition: theme.transitions.create(['box-shadow', 'transform', 'filter']),
+            })}
+          >
             {t('nav.dashboard')}
           </Button>
         </Box>
