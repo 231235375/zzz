@@ -5,7 +5,7 @@ use types::i18n::{
 
 use super::{I18nError, I18nResult};
 
-const SUPPORTED_NAMESPACES: &[&str] = &["admin", "auth"];
+const SUPPORTED_NAMESPACES: &[&str] = &["admin", "auth", "common", "landing", "messages", "navbar"];
 const MIN_KEY_LEN: usize = 1;
 const MAX_CODE_LEN: usize = 32;
 const MAX_KEY_LEN: usize = 120;
