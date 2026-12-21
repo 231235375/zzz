@@ -5,8 +5,9 @@ import type { PublicSiteInfo } from 'src/types/system-setting';
 
 import { FaArrowRight } from 'react-icons/fa6';
 
-import { paths } from 'src/routes/paths';
 import { useRef, useState, useEffect, useCallback } from 'react';
+
+import { paths } from 'src/routes/paths';
 
 import { Link } from 'src/home/router';
 import { useTranslate } from 'src/locales';
