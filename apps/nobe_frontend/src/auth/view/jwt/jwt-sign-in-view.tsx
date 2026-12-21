@@ -141,12 +141,12 @@ export function JwtSignInView() {
       <FormHead
         title={t('signIn.title')}
         description={
-          <>
+          <Box sx={{ position: 'relative', isolation: 'isolate', minHeight: '100%', borderRadius: 3, overflow: 'hidden', '&::before': { content: '""', position: 'absolute', inset: { xs: -3, md: -5 }, zIndex: -1, pointerEvents: 'none', background: (theme) => `radial-gradient(ellipse at 12% 8%, ${theme.vars.palette.primary.main}18, transparent 48%), radial-gradient(ellipse at 92% 88%, ${theme.vars.palette.info.main}14, transparent 44%)` } }}>
             {t('signIn.noAccount')}{' '}
             <Link component={RouterLink} href={paths.auth.jwt.signUp} variant="subtitle2">
               {t('signIn.createAccount')}
             </Link>
-          </>
+          </Box>
         }
         sx={{ textAlign: { xs: 'center', md: 'left' } }}
       />
