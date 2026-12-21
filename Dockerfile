@@ -21,6 +21,7 @@ ARG CARGO_CHEF_VERSION=0.1.77
 
 RUN --mount=type=cache,id=nobe-cargo-registry,target=/usr/local/cargo/registry,sharing=locked \
     --mount=type=cache,id=nobe-cargo-git,target=/usr/local/cargo/git,sharing=locked \
+    --mount=type=cache,id=nobe-cargo-target,target=/app/target,sharing=locked \
     cargo install cargo-chef --locked --version "${CARGO_CHEF_VERSION}"
 
 FROM backend-chef AS backend-planner
@@ -54,6 +55,7 @@ COPY --from=frontend /app/apps/nobe_frontend/out apps/nobe_frontend/out
 
 RUN --mount=type=cache,id=nobe-cargo-registry,target=/usr/local/cargo/registry,sharing=locked \
     --mount=type=cache,id=nobe-cargo-git,target=/usr/local/cargo/git,sharing=locked \
+    --mount=type=cache,id=nobe-cargo-target,target=/app/target,sharing=locked \
     case "${RUST_BUILD_PROFILE}" in \
         release) profile_args="--release"; profile_dir="release" ;; \
         ci) profile_args="--profile ci"; profile_dir="ci" ;; \
