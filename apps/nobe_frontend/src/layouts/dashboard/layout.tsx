@@ -18,6 +18,7 @@ import { useTheme } from '@mui/material/styles';
 import { iconButtonClasses } from '@mui/material/IconButton';
 
 import { useNavbar } from 'src/actions/rbac';
+import { useAdminI18nResource } from 'src/actions/i18n';
 import { allLangs, useTranslate } from 'src/locales';
 
 import { useSettingsContext } from 'src/components/settings';
@@ -237,8 +238,21 @@ export function DashboardLayout({
 
 
 function DashboardLanguageSwitcher() {
-  const { i18n, currentLang } = useTranslate();
+  const { i18n, currentLang } = useTranslate('admin');
+  const adminResource = useAdminI18nResource(currentLang.value, 'admin');
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (adminResource.data) {
+      i18n.addResourceBundle(
+        adminResource.data.lang,
+        adminResource.data.namespace,
+        adminResource.data.resources,
+        true,
+        true
+      );
+    }
+  }, [adminResource.data, i18n]);
 
   const handleClose = () => setAnchorEl(null);
 
@@ -250,7 +264,7 @@ function DashboardLanguageSwitcher() {
   return (
     <>
       <IconButton
-        aria-label="Change language"
+        aria-label={t('dashboardLanguage.changeLanguage')}
         aria-haspopup="true"
         aria-expanded={Boolean(anchorEl)}
         onClick={(event) => setAnchorEl(event.currentTarget)}
