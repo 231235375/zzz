@@ -205,7 +205,7 @@ export function DashboardLayout({
           {
             position: 'relative',
             isolation: 'isolate',
-            backgroundImage: (theme) => `radial-gradient(ellipse at 8% 0%, ${theme.vars.palette.primary.main}0D, transparent 42%), radial-gradient(ellipse at 96% 92%, ${theme.vars.palette.info.main}0A, transparent 38%)`,
+            backgroundImage: (activeTheme) => `radial-gradient(ellipse at 8% 0%, ${activeTheme.vars.palette.primary.main}0D, transparent 42%), radial-gradient(ellipse at 96% 92%, ${activeTheme.vars.palette.info.main}0A, transparent 38%)`,
             backgroundAttachment: 'fixed',
             [`& .${layoutClasses.sidebarContainer}`]: {
               [theme.breakpoints.up(layoutQuery)]: {
