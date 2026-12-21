@@ -8,11 +8,17 @@ import { merge } from 'es-toolkit';
 import { useBoolean } from 'minimal-shared/hooks';
 
 import Box from '@mui/material/Box';
+import Menu from '@mui/material/Menu';
 import Alert from '@mui/material/Alert';
+import MenuItem from '@mui/material/MenuItem';
+import IconButton from '@mui/material/IconButton';
+import TranslateIcon from '@mui/icons-material/Translate';
+import { useState } from 'react';
 import { useTheme } from '@mui/material/styles';
 import { iconButtonClasses } from '@mui/material/IconButton';
 
 import { useNavbar } from 'src/actions/rbac';
+import { allLangs, useTranslate } from 'src/locales';
 
 import { useSettingsContext } from 'src/components/settings';
 
@@ -123,6 +129,9 @@ export function DashboardLayout({
       ),
       rightArea: (
         <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0, sm: 0.75 } }}>
+          {/** @slot Language switcher */}
+          <DashboardLanguageSwitcher />
+
           {/** @slot Searchbar */}
           <Searchbar data={navData} />
 
@@ -223,5 +232,49 @@ export function DashboardLayout({
         {renderMain()}
       </LayoutSection>
     </NotificationModalProvider>
+  );
+}
+
+
+function DashboardLanguageSwitcher() {
+  const { i18n, currentLang } = useTranslate();
+  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+
+  const handleClose = () => setAnchorEl(null);
+
+  const handleLanguageChange = async (language: string) => {
+    await i18n.changeLanguage(language);
+    handleClose();
+  };
+
+  return (
+    <>
+      <IconButton
+        aria-label="Change language"
+        aria-haspopup="true"
+        aria-expanded={Boolean(anchorEl)}
+        onClick={(event) => setAnchorEl(event.currentTarget)}
+        size="small"
+        sx={{
+          width: 36,
+          height: 36,
+          borderRadius: 2,
+          border: (theme) => `1px solid ${theme.palette.divider}`,
+        }}
+      >
+        <TranslateIcon fontSize="small" />
+      </IconButton>
+      <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={handleClose}>
+        {allLangs.map((language) => (
+          <MenuItem
+            key={language.value}
+            selected={currentLang.value === language.value}
+            onClick={() => handleLanguageChange(language.value)}
+          >
+            {language.label}
+          </MenuItem>
+        ))}
+      </Menu>
+    </>
   );
 }
