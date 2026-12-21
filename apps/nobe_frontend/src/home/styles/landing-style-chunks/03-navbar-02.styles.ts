@@ -212,7 +212,9 @@ export const landingStyles03Navbar02 = String.raw`
 
   .ln-navbar-mobile-language-selector {
     justify-content: flex-start;
-    padding: 8px 14px 10px;
+    margin-top: 0;
+    margin-bottom: 2px;
+    padding: 0 14px 6px;
   }
 
   .ln-navbar-mobile-language-selector .ln-navbar-language-control {
