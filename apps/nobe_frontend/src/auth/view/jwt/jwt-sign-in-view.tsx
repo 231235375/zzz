@@ -11,6 +11,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 
 import Link from '@mui/material/Link';
 import Alert from '@mui/material/Alert';
+import Box from '@mui/material/Box';
 
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
@@ -120,7 +121,23 @@ export function JwtSignInView() {
   });
 
   return (
-    <>
+    <Box
+      sx={{
+        position: 'relative',
+        isolation: 'isolate',
+        minHeight: '100%',
+        borderRadius: 3,
+        overflow: 'hidden',
+        '&::before': {
+          content: '""',
+          position: 'absolute',
+          inset: { xs: -3, md: -5 },
+          zIndex: -1,
+          pointerEvents: 'none',
+          background: (theme) => `radial-gradient(ellipse at 12% 8%, ${theme.vars.palette.primary.main}18, transparent 48%), radial-gradient(ellipse at 92% 88%, ${theme.vars.palette.info.main}14, transparent 44%)`,
+        },
+      }}
+    >
       <FormHead
         title={t('signIn.title')}
         description={
