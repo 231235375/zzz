@@ -16,9 +16,9 @@ import Typography from '@mui/material/Typography';
 
 import { themeConfig } from 'src/theme/theme-config';
 
-import { useAuthContext } from 'src/auth/hooks';
-import { updateSystemSettings } from 'src/actions/system-settings';
 import { primaryColorPresets } from 'src/theme/with-settings';
+import { updateSystemSettings } from 'src/actions/system-settings';
+import { useAuthContext } from 'src/auth/hooks';
 
 import { settingIcons } from './icons';
 import { Iconify } from '../../iconify';
