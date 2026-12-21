@@ -85,6 +85,17 @@ Source Build 部署可使用下面命令更新：
 
 `update.sh` 会执行 `git pull --ff-only`，拉取不需要本地构建的服务镜像，使用当前源码重新构建 Nobe 镜像并重建容器。它不会删除 Docker named volumes。
 
+
+### 多节点 API 部署
+
+需要将多台 API 服务器放在 Nginx、HAProxy 或云负载均衡器后面时，使用独立数据服务的 Compose 配置。该配置只启动 Nobe；所有节点必须连接同一套 PostgreSQL 和 Redis，并使用完全一致的 JWT 与供应商密钥加密密钥。具体部署、健康检查、流式代理和滚动更新步骤见[多节点部署指南](docs/deployment/multi-node.md)。
+
+```bash
+cp .env.cluster.example .env.cluster
+# 在每台节点的 .env.cluster 中配置相同的 PostgreSQL/Redis 地址与共享密钥。
+docker compose --env-file .env.cluster -f docker-compose.cluster.yml up -d --build
+```
+
 ### GitHub Release 二进制包
 
 GitHub Releases 会发布 Linux 与 macOS 平台包：

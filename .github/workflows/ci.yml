@@ -177,6 +177,7 @@ jobs:
           EOF
           docker compose --env-file .env.ci config >/dev/null
           docker compose --env-file .env.ci -f docker-compose.prebuilt.yml config >/dev/null
+          docker compose --env-file .env.cluster.example -f docker-compose.cluster.yml config >/dev/null
 
       - name: Build Docker image
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7

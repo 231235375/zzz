@@ -1,0 +1,27 @@
+services:
+  nobe:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: nobe:cluster
+    environment:
+      NOBE_CONFIG_PATH: /app/config.yaml
+      NOBE_SERVER_HOST: 0.0.0.0
+      NOBE_SERVER_PORT: 5555
+      NOBE_DATABASE_URL: ${NOBE_DATABASE_URL:?Set NOBE_DATABASE_URL in .env.cluster}
+      NOBE_REDIS_URL: ${NOBE_REDIS_URL:?Set NOBE_REDIS_URL in .env.cluster}
+      NOBE_JWT_SECRET: ${NOBE_JWT_SECRET:?Set NOBE_JWT_SECRET in .env.cluster}
+      NOBE_PROVIDER_KEY_SECRET: ${NOBE_PROVIDER_KEY_SECRET:?Set NOBE_PROVIDER_KEY_SECRET in .env.cluster}
+      NOBE_ADMIN_USERNAME: ${NOBE_ADMIN_USERNAME:?Set NOBE_ADMIN_USERNAME in .env.cluster}
+      NOBE_ADMIN_EMAIL: ${NOBE_ADMIN_EMAIL:?Set NOBE_ADMIN_EMAIL in .env.cluster}
+      NOBE_ADMIN_PASSWORD_B64: ${NOBE_ADMIN_PASSWORD_B64:?Set NOBE_ADMIN_PASSWORD_B64 in .env.cluster}
+      NOBE_LOG_LEVEL: ${NOBE_LOG_LEVEL:-info}
+    ports:
+      - "${NOBE_BIND_ADDRESS:-127.0.0.1}:${NOBE_PORT:-5555}:5555"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:5555/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
