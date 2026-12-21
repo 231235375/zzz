@@ -1,7 +1,6 @@
 import type { PublicSiteInfo } from 'src/types/system-setting';
 
 import { motion } from 'motion/react';
-import { AiFillHeart } from 'react-icons/ai';
 
 import { paths } from 'src/routes/paths';
 
@@ -62,12 +61,7 @@ const Footer = ({ siteInfo }: FooterProps) => {
 
         <div className="ln-footer-bottom">
           <p className="ln-footer-attribution">
-            {t('footer.createdWith')}{' '}
-            <AiFillHeart className="ln-footer-heart" style={{ color: 'var(--color-primary)' }} />{' '}
-            {t('footer.by')}{' '}
-            <a href="https://github.com/zzispp" target="_blank" rel="noopener noreferrer" className="ln-footer-creator">
-              zzispp
-            </a>
+            运行于 Nobe，版本 0.1.2
           </p>
           <p className="ln-footer-copy">© {new Date().getFullYear()} {siteInfo.site_name}</p>
         </div>
