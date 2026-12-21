@@ -186,7 +186,6 @@ function HeroCopy({ palette, siteInfo }: { readonly palette: HeroPalette; readon
       </h1>
 
       <p className="ln-hero-description">{siteInfo.site_subtitle}</p>
-
     </div>
   );
 }
