@@ -12,8 +12,8 @@ import Box from '@mui/material/Box';
 import Menu from '@mui/material/Menu';
 import Alert from '@mui/material/Alert';
 import MenuItem from '@mui/material/MenuItem';
-import IconButton, { iconButtonClasses } from '@mui/material/IconButton';
 import { useTheme } from '@mui/material/styles';
+import IconButton, { iconButtonClasses } from '@mui/material/IconButton';
 
 import { useNavbar } from 'src/actions/rbac';
 import { allLangs, useTranslate } from 'src/locales';
