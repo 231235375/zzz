@@ -3,11 +3,38 @@ use sea_orm_migration::{prelude::*, sea_orm::ConnectionTrait};
 use super::baseline::seed_domain::TranslationSeed;
 
 pub async fn seed_missing_translations(manager: &SchemaManager<'_>) -> Result<(), DbErr> {
+    seed_missing_languages(manager).await?;
     for seed in super::baseline::seed_domain::translation_seeds()? {
         insert_if_missing(manager, &seed).await?;
     }
     Ok(())
 }
+
+async fn seed_missing_languages(manager: &SchemaManager<'_>) -> Result<(), DbErr> {
+    for (code, name, native_name, sort_order) in [
+        ("ko", "Korean", "한국어", 20_i64),
+        ("ja", "Japanese", "日本語", 30_i64),
+        ("de", "German", "Deutsch", 40_i64),
+        ("es", "Spanish", "Español", 50_i64),
+    ] {
+        let exists = manager.get_connection().query_one(
+            &Query::select().expr(Expr::val(1)).from(TranslationLanguages::Table)
+                .and_where(Expr::col(TranslationLanguages::Code).eq(code)).limit(1).to_owned()
+        ).await?.is_some();
+        if !exists {
+            manager.execute(Query::insert().into_table(TranslationLanguages::Table)
+                .columns([TranslationLanguages::Code, TranslationLanguages::Name, TranslationLanguages::NativeName,
+                    TranslationLanguages::Enabled, TranslationLanguages::System, TranslationLanguages::SortOrder,
+                    TranslationLanguages::CreatedAt, TranslationLanguages::UpdatedAt])
+                .values_panic([code.into(), name.into(), native_name.into(), true.into(), true.into(), sort_order.into(),
+                    Expr::current_timestamp(), Expr::current_timestamp()]).to_owned()).await?;
+        }
+    }
+    Ok(())
+}
+
+#[derive(Clone, Copy, DeriveIden)]
+enum TranslationLanguages { Table, Code, Name, NativeName, Enabled, System, SortOrder, CreatedAt, UpdatedAt }
 
 async fn insert_if_missing(manager: &SchemaManager<'_>, seed: &TranslationSeed) -> Result<(), DbErr> {
     if translation_entry_exists(manager, seed).await? {

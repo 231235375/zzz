@@ -2397,7 +2397,11 @@
     },
     "namespaces": {
       "admin": "管理后台",
-      "auth": "登录注册"
+      "auth": "登录注册",
+      "common": "通用",
+      "landing": "首页",
+      "messages": "提示消息",
+      "navbar": "导航栏"
     },
     "fields": {
       "namespace": "命名空间",

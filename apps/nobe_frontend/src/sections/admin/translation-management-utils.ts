@@ -12,7 +12,7 @@ export type TranslationValueForm = {
 
 export type TranslationLanguageForm = TranslationLanguageInput;
 
-export type TranslationNamespace = 'admin' | 'auth';
+export type TranslationNamespace = 'admin' | 'auth' | 'common' | 'landing' | 'messages' | 'navbar';
 
 export type TranslationValueRow = {
   id: string;
@@ -32,7 +32,7 @@ export const DEFAULT_TRANSLATION_VALUE_FORM: TranslationValueForm = {
   enabled: true,
 };
 
-export const TRANSLATION_NAMESPACES: TranslationNamespace[] = ['admin', 'auth'];
+export const TRANSLATION_NAMESPACES: TranslationNamespace[] = ['admin', 'auth', 'common', 'landing', 'messages', 'navbar'];
 
 export const DEFAULT_TRANSLATION_LANGUAGE_FORM: TranslationLanguageForm = {
   code: '',

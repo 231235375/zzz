@@ -6,6 +6,8 @@ import { createInstance } from 'i18next';
 import { useRef, useEffect } from 'react';
 import { initReactI18next, I18nextProvider as Provider } from 'react-i18next';
 
+import axios, { endpoints } from 'src/lib/axios';
+
 import koCommon from './langs/ko/common.json';
 import koNavbar from './langs/ko/navbar.json';
 import jaCommon from './langs/ja/common.json';
@@ -39,6 +41,7 @@ import { i18nOptions, fallbackLng } from './locales-config';
  * Initialize i18next
  */
 const I18N_NAMESPACES = ['common', 'messages', 'landing', 'admin', 'auth', 'navbar'];
+const DATABASE_NAMESPACES = ['common', 'messages', 'landing', 'navbar'];
 
 const I18N_RESOURCES = {
   cn: { common: cnCommon, messages: cnMessages, landing: cnLanding, navbar: cnNavbar },
@@ -83,6 +86,26 @@ export function I18nProvider({ lang, children }: I18nProviderProps) {
   if (!mounted.current && i18n.language !== initialLang) {
     i18n.changeLanguage(initialLang);
   }
+
+  useEffect(() => {
+    let active = true;
+    const activeLang = lang ?? fallbackLng;
+    void Promise.all(DATABASE_NAMESPACES.map(async (namespace) => {
+      const response = await axios.get(endpoints.i18n.resources, { params: { lang: activeLang, namespace } });
+      return response.data?.data ?? response.data;
+    })).then((resources) => {
+      if (!active) return;
+      resources.forEach((resource) => {
+        if (resource?.namespace && resource?.resources) {
+          i18n.addResourceBundle(activeLang, resource.namespace, resource.resources, true, true);
+        }
+      });
+    }).catch((error) => {
+      // Keep the bundled locale as a safe fallback when the translation API is unavailable.
+      console.error('Failed to load database translations', error);
+    });
+    return () => { active = false; };
+  }, [i18n, lang]);
 
   useEffect(() => {
     mounted.current = true;
