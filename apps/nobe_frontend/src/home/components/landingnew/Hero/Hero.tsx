@@ -18,7 +18,7 @@ import { useAuthContext } from 'src/auth/hooks';
 
 import { getHeroCodeSnippets, type HeroCodeSnippet } from './hero-content';
 
-const DEFAULT_API_BASE_URL = '/v1';
+const DEFAULT_API_BASE_URL = 'https://api.nobe.cc/v1';
 
 type HeroPalette = {
   readonly accentColor: string;
