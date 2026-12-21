@@ -4,19 +4,19 @@ import type { Breakpoint } from '@mui/material/styles';
 import type { NavSectionProps } from 'src/components/nav-section';
 import type { MainSectionProps, HeaderSectionProps, LayoutSectionProps } from '../core';
 
-import { merge } from 'es-toolkit';
 import { useState } from 'react';
+
+import { merge } from 'es-toolkit';
 import { useBoolean } from 'minimal-shared/hooks';
 
 import Box from '@mui/material/Box';
-import { useTheme } from '@mui/material/styles';
 import Menu from '@mui/material/Menu';
+import { useTheme } from '@mui/material/styles';
 import Alert from '@mui/material/Alert';
 import MenuItem from '@mui/material/MenuItem';
 import IconButton, { iconButtonClasses } from '@mui/material/IconButton';
 
 import { useNavbar } from 'src/actions/rbac';
-
 import { allLangs, useTranslate } from 'src/locales';
 
 import { useSettingsContext } from 'src/components/settings';
