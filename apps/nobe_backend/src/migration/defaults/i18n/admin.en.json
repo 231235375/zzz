@@ -2397,7 +2397,11 @@
     },
     "namespaces": {
       "admin": "Admin",
-      "auth": "Auth"
+      "auth": "Auth",
+      "common": "Common",
+      "landing": "Landing page",
+      "messages": "Messages",
+      "navbar": "Navigation"
     },
     "fields": {
       "namespace": "Namespace",
