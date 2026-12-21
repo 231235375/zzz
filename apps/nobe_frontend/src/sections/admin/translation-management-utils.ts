@@ -12,7 +12,7 @@ export type TranslationValueForm = {
 
 export type TranslationLanguageForm = TranslationLanguageInput;
 
-export type TranslationNamespace = 'admin' | 'auth';
+export type TranslationNamespace = 'admin' | 'auth' | 'common' | 'landing' | 'messages' | 'navbar';
 
 export type TranslationValueRow = {
   id: string;
