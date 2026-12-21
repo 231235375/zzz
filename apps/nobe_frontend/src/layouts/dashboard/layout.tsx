@@ -238,7 +238,7 @@ export function DashboardLayout({
 
 
 function DashboardLanguageSwitcher() {
-  const { i18n, currentLang } = useTranslate('admin');
+  const { t, i18n, currentLang } = useTranslate('admin');
   const adminResource = useAdminI18nResource(currentLang.value, 'admin');
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 
