@@ -111,6 +111,14 @@ mod tests {
     const PASSWORD_ITEM: &str = "password";
 
     #[test]
+    fn translation_seeds_include_dashboard_language_switcher_label() {
+        let entries = admin_seed_entries("dashboardLanguage");
+
+        assert!(entries.contains(&("cn", "changeLanguage".to_owned(), "切换语言".to_owned())));
+        assert!(entries.contains(&("en", "changeLanguage".to_owned(), "Change language".to_owned())));
+    }
+
+    #[test]
     fn translation_seeds_include_recharge_date_presets() {
         let entries = admin_seed_entries(RECHARGE_GROUP);
 

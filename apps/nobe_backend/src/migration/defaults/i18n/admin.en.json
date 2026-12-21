@@ -2788,5 +2788,8 @@
     "failureReasons": {
       "belowMinCommissionAmount": "Commission amount is below the minimum commission amount"
     }
+  },
+  "dashboardLanguage": {
+    "changeLanguage": "Change language"
   }
 }

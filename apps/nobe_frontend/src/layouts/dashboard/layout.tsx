@@ -4,15 +4,19 @@ import type { Breakpoint } from '@mui/material/styles';
 import type { NavSectionProps } from 'src/components/nav-section';
 import type { MainSectionProps, HeaderSectionProps, LayoutSectionProps } from '../core';
 
+import { useState } from 'react';
 import { merge } from 'es-toolkit';
 import { useBoolean } from 'minimal-shared/hooks';
 
 import Box from '@mui/material/Box';
+import Menu from '@mui/material/Menu';
 import Alert from '@mui/material/Alert';
+import MenuItem from '@mui/material/MenuItem';
 import { useTheme } from '@mui/material/styles';
-import { iconButtonClasses } from '@mui/material/IconButton';
+import IconButton, { iconButtonClasses } from '@mui/material/IconButton';
 
 import { useNavbar } from 'src/actions/rbac';
+import { allLangs, useTranslate } from 'src/locales';
 
 import { useSettingsContext } from 'src/components/settings';
 
@@ -123,6 +127,9 @@ export function DashboardLayout({
       ),
       rightArea: (
         <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0, sm: 0.75 } }}>
+          {/** @slot Language switcher */}
+          <DashboardLanguageSwitcher />
+
           {/** @slot Searchbar */}
           <Searchbar data={navData} />
 
@@ -203,6 +210,10 @@ export function DashboardLayout({
         cssVars={{ ...dashboardLayoutVars(theme), ...navVars.layout, ...cssVars }}
         sx={[
           {
+            position: 'relative',
+            isolation: 'isolate',
+            backgroundImage: (activeTheme) => `radial-gradient(ellipse at 8% 0%, ${activeTheme.vars.palette.primary.main}0D, transparent 42%), radial-gradient(ellipse at 96% 92%, ${activeTheme.vars.palette.info.main}0A, transparent 38%)`,
+            backgroundAttachment: 'fixed',
             [`& .${layoutClasses.sidebarContainer}`]: {
               [theme.breakpoints.up(layoutQuery)]: {
                 pl: isNavMini ? 'var(--layout-nav-mini-width)' : 'var(--layout-nav-vertical-width)',
@@ -219,5 +230,49 @@ export function DashboardLayout({
         {renderMain()}
       </LayoutSection>
     </NotificationModalProvider>
+  );
+}
+
+
+function DashboardLanguageSwitcher() {
+  const { t, i18n, currentLang } = useTranslate('admin');
+  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+
+  const handleClose = () => setAnchorEl(null);
+
+  const handleLanguageChange = async (language: string) => {
+    await i18n.changeLanguage(language);
+    handleClose();
+  };
+
+  return (
+    <>
+      <IconButton
+        aria-label={t('dashboardLanguage.changeLanguage')}
+        aria-haspopup="true"
+        aria-expanded={Boolean(anchorEl)}
+        onClick={(event) => setAnchorEl(event.currentTarget)}
+        size="small"
+        sx={{
+          width: 36,
+          height: 36,
+          borderRadius: 2,
+          border: (theme) => `1px solid ${theme.palette.divider}`,
+        }}
+      >
+        <Box component="span" sx={{ fontSize: 13, fontWeight: 700, lineHeight: 1 }}>文A</Box>
+      </IconButton>
+      <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={handleClose}>
+        {allLangs.map((language) => (
+          <MenuItem
+            key={language.value}
+            selected={currentLang.value === language.value}
+            onClick={() => handleLanguageChange(language.value)}
+          >
+            {language.label}
+          </MenuItem>
+        ))}
+      </Menu>
+    </>
   );
 }

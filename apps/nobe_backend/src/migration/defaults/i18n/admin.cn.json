@@ -2788,5 +2788,8 @@
     "failureReasons": {
       "belowMinCommissionAmount": "返佣金额低于最小返佣金额"
     }
+  },
+  "dashboardLanguage": {
+    "changeLanguage": "切换语言"
   }
 }

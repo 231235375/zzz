@@ -17,7 +17,6 @@ import { normalizePublicSiteInfo } from 'src/actions/site-info-utils';
 import { Logo } from 'src/components/logo';
 
 import { AuthSplitContent } from './content';
-import { SettingsButton } from '../components/settings-button';
 import { MainSection, LayoutSection, HeaderSection } from '../core';
 import { AuthSplitSection, AuthSplitSectionStatus } from './section';
 
@@ -74,7 +73,6 @@ export function AuthSplitLayout({
           <Logo label={siteInfo?.site_name} source={siteInfo?.site_logo_base64 ?? ''} />
         </>
       ),
-      rightArea: <SettingsButton />,
     };
 
     return (

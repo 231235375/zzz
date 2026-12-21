@@ -14,8 +14,6 @@ import { primaryColorPresets } from 'src/theme/with-settings';
 
 import { useSettingsContext } from 'src/components/settings';
 
-import { useAuthContext } from 'src/auth/hooks';
-
 import { getHeroCodeSnippets, type HeroCodeSnippet } from './hero-content';
 
 const DEFAULT_API_BASE_URL = 'https://api.nobe.cc/v1';
@@ -168,7 +166,6 @@ function HeroCodeWindow({ siteName }: { readonly siteName: string }) {
 
 function HeroCopy({ palette, siteInfo }: { readonly palette: HeroPalette; readonly siteInfo: PublicSiteInfo }) {
   const { t } = useTranslate('landing');
-  const { authenticated } = useAuthContext();
 
   return (
     <div className="ln-hero-left">
@@ -189,44 +186,6 @@ function HeroCopy({ palette, siteInfo }: { readonly palette: HeroPalette; readon
       </h1>
 
       <p className="ln-hero-description">{siteInfo.site_subtitle}</p>
-
-      <div className="ln-hero-buttons">
-        {authenticated ? (
-          <>
-            <Link
-              to={paths.dashboard.root}
-              className="ln-hero-btn ln-hero-btn-primary"
-              style={{
-                background: palette.accentColor,
-                borderColor: palette.accentColor,
-                color: palette.accentForeground,
-              }}
-            >
-              {t('hero.buttons.console')}
-            </Link>
-            <Link to={paths.dashboard.models} className="ln-hero-btn ln-hero-btn-secondary">
-              {t('hero.buttons.catalog')}
-            </Link>
-          </>
-        ) : (
-          <>
-            <Link
-              to={paths.auth.jwt.signIn}
-              className="ln-hero-btn ln-hero-btn-primary"
-              style={{
-                background: palette.accentColor,
-                borderColor: palette.accentColor,
-                color: palette.accentForeground,
-              }}
-            >
-              {t('hero.buttons.signIn')}
-            </Link>
-            <Link to={paths.auth.jwt.signUp} className="ln-hero-btn ln-hero-btn-secondary">
-              {t('hero.buttons.signUp')}
-            </Link>
-          </>
-        )}
-      </div>
     </div>
   );
 }
