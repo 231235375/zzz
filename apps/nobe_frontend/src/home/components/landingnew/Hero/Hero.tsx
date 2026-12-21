@@ -190,43 +190,6 @@ function HeroCopy({ palette, siteInfo }: { readonly palette: HeroPalette; readon
 
       <p className="ln-hero-description">{siteInfo.site_subtitle}</p>
 
-      <div className="ln-hero-buttons">
-        {authenticated ? (
-          <>
-            <Link
-              to={paths.dashboard.root}
-              className="ln-hero-btn ln-hero-btn-primary"
-              style={{
-                background: palette.accentColor,
-                borderColor: palette.accentColor,
-                color: palette.accentForeground,
-              }}
-            >
-              {t('hero.buttons.console')}
-            </Link>
-            <Link to={paths.dashboard.models} className="ln-hero-btn ln-hero-btn-secondary">
-              {t('hero.buttons.catalog')}
-            </Link>
-          </>
-        ) : (
-          <>
-            <Link
-              to={paths.auth.jwt.signIn}
-              className="ln-hero-btn ln-hero-btn-primary"
-              style={{
-                background: palette.accentColor,
-                borderColor: palette.accentColor,
-                color: palette.accentForeground,
-              }}
-            >
-              {t('hero.buttons.signIn')}
-            </Link>
-            <Link to={paths.auth.jwt.signUp} className="ln-hero-btn ln-hero-btn-secondary">
-              {t('hero.buttons.signUp')}
-            </Link>
-          </>
-        )}
-      </div>
     </div>
   );
 }
