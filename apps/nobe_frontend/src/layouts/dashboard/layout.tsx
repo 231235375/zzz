@@ -5,16 +5,15 @@ import type { NavSectionProps } from 'src/components/nav-section';
 import type { MainSectionProps, HeaderSectionProps, LayoutSectionProps } from '../core';
 
 import { useState } from 'react';
-
 import { merge } from 'es-toolkit';
 import { useBoolean } from 'minimal-shared/hooks';
 
-import Box from '@mui/material/Box';
-import Menu from '@mui/material/Menu';
-import { useTheme } from '@mui/material/styles';
 import Alert from '@mui/material/Alert';
-import MenuItem from '@mui/material/MenuItem';
+import Box from '@mui/material/Box';
 import IconButton, { iconButtonClasses } from '@mui/material/IconButton';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
+import { useTheme } from '@mui/material/styles';
 
 import { useNavbar } from 'src/actions/rbac';
 import { allLangs, useTranslate } from 'src/locales';
