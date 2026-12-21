@@ -7,15 +7,14 @@ import type { MainSectionProps, HeaderSectionProps, LayoutSectionProps } from '.
 import { merge } from 'es-toolkit';
 import { useBoolean } from 'minimal-shared/hooks';
 
+import { useEffect, useState } from 'react';
+
+import { useTheme } from '@mui/material/styles';
 import Box from '@mui/material/Box';
 import Menu from '@mui/material/Menu';
 import Alert from '@mui/material/Alert';
 import MenuItem from '@mui/material/MenuItem';
-import IconButton from '@mui/material/IconButton';
-import TranslateIcon from '@mui/icons-material/Translate';
-import { useEffect, useState } from 'react';
-import { useTheme } from '@mui/material/styles';
-import { iconButtonClasses } from '@mui/material/IconButton';
+import IconButton, { iconButtonClasses } from '@mui/material/IconButton';
 
 import { useNavbar } from 'src/actions/rbac';
 import { useAdminI18nResource } from 'src/actions/i18n';
@@ -276,7 +275,7 @@ function DashboardLanguageSwitcher() {
           border: (theme) => `1px solid ${theme.palette.divider}`,
         }}
       >
-        <TranslateIcon fontSize="small" />
+        <Box component="span" sx={{ fontSize: 13, fontWeight: 700, lineHeight: 1 }}>文A</Box>
       </IconButton>
       <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={handleClose}>
         {allLangs.map((language) => (
