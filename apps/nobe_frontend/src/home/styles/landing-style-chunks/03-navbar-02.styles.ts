@@ -210,37 +210,48 @@ export const landingStyles03Navbar02 = String.raw`
     letter-spacing: 0.04em;
   }
 
-  .ln-navbar-mobile-language .ln-navbar-language-control {
+  .ln-navbar-mobile-language-selector {
+    justify-content: flex-start;
+    padding: 8px 14px 10px;
+  }
+
+  .ln-navbar-mobile-language-selector .ln-navbar-language-control {
     display: inline-flex;
     flex: 0 0 auto;
     align-items: center;
     justify-content: flex-start;
-    gap: 9px;
-    min-width: 154px;
-    min-height: 42px;
-    padding: 0 12px;
+    gap: 6px;
+    min-width: 0;
+    min-height: 34px;
+    padding: 0 9px;
     border: 1px solid rgba(24, 21, 31, 0.12);
-    border-radius: 14px;
+    border-radius: 10px;
     background: #fff;
-    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
   }
 
-  .ln-navbar-mobile-language .ln-navbar-language-icon {
+  .ln-navbar-mobile-language-selector .ln-navbar-language-icon {
+    width: 16px;
+    height: 16px;
     color: #51465f;
   }
 
-  .ln-navbar-mobile-language .ln-navbar-language {
+  .ln-navbar-mobile-language-selector .ln-navbar-language {
     display: block;
-    flex: 1 1 auto;
-    width: 100%;
+    flex: 0 1 auto;
+    width: auto;
     min-width: 0;
-    max-width: 116px;
-    height: 40px;
-    padding-right: 16px;
+    max-width: 92px;
+    height: 32px;
+    padding: 0 14px 0 0;
     color: #18151f;
     font-size: 12px;
     font-weight: 600;
     color-scheme: light;
+  }
+
+  .ln-navbar-mobile-appearance {
+    padding-top: 8px;
   }
 
   .ln-navbar-mobile-language .ln-navbar-language option {
