@@ -4,9 +4,8 @@ import type { Breakpoint } from '@mui/material/styles';
 import type { NavSectionProps } from 'src/components/nav-section';
 import type { MainSectionProps, HeaderSectionProps, LayoutSectionProps } from '../core';
 
-import { useState, useEffect } from 'react';
-
 import { merge } from 'es-toolkit';
+import { useState } from 'react';
 import { useBoolean } from 'minimal-shared/hooks';
 
 import Box from '@mui/material/Box';
@@ -16,7 +15,6 @@ import Alert from '@mui/material/Alert';
 import MenuItem from '@mui/material/MenuItem';
 import IconButton, { iconButtonClasses } from '@mui/material/IconButton';
 
-import { useAdminI18nResource } from 'src/actions/i18n';
 import { useNavbar } from 'src/actions/rbac';
 
 import { allLangs, useTranslate } from 'src/locales';
@@ -239,20 +237,7 @@ export function DashboardLayout({
 
 function DashboardLanguageSwitcher() {
   const { t, i18n, currentLang } = useTranslate('admin');
-  const adminResource = useAdminI18nResource(currentLang.value, 'admin');
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
-
-  useEffect(() => {
-    if (adminResource.data) {
-      i18n.addResourceBundle(
-        adminResource.data.lang,
-        adminResource.data.namespace,
-        adminResource.data.resources,
-        true,
-        true
-      );
-    }
-  }, [adminResource.data, i18n]);
 
   const handleClose = () => setAnchorEl(null);
 
