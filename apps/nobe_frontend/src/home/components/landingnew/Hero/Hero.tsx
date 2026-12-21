@@ -46,7 +46,7 @@ function getActiveSnippet(snippets: readonly HeroCodeSnippet[], snippetIndex: nu
 }
 
 function getBrowserApiBaseUrl(): string {
-  return `${window.location.protocol}//${window.location.host}/v1`;
+  return 'https://api.nobe.cc/v1';
 }
 
 function useApiBaseUrl(): string {
