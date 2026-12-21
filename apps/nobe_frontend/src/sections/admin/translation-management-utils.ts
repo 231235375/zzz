@@ -32,7 +32,7 @@ export const DEFAULT_TRANSLATION_VALUE_FORM: TranslationValueForm = {
   enabled: true,
 };
 
-export const TRANSLATION_NAMESPACES: TranslationNamespace[] = ['admin', 'auth'];
+export const TRANSLATION_NAMESPACES: TranslationNamespace[] = ['admin', 'auth', 'common', 'landing', 'messages', 'navbar'];
 
 export const DEFAULT_TRANSLATION_LANGUAGE_FORM: TranslationLanguageForm = {
   code: '',
