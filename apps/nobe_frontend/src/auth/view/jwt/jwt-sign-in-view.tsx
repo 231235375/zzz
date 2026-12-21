@@ -141,10 +141,12 @@ export function JwtSignInView() {
       <FormHead
         title={t('signIn.title')}
         description={
-          {t('signIn.noAccount')}{' '}
-          <Link component={RouterLink} href={paths.auth.jwt.signUp} variant="subtitle2">
-            {t('signIn.createAccount')}
-          </Link>
+          <>
+            {t('signIn.noAccount')}{' '}
+            <Link component={RouterLink} href={paths.auth.jwt.signUp} variant="subtitle2">
+              {t('signIn.createAccount')}
+            </Link>
+          </>
         }
         sx={{ textAlign: { xs: 'center', md: 'left' } }}
       />
