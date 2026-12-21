@@ -21,7 +21,6 @@ ARG CARGO_CHEF_VERSION=0.1.77
 
 RUN --mount=type=cache,id=nobe-cargo-registry,target=/usr/local/cargo/registry,sharing=locked \
     --mount=type=cache,id=nobe-cargo-git,target=/usr/local/cargo/git,sharing=locked \
-    --mount=type=cache,id=nobe-cargo-target,target=/app/target,sharing=locked \
     cargo install cargo-chef --locked --version "${CARGO_CHEF_VERSION}"
 
 FROM backend-chef AS backend-planner
@@ -38,6 +37,7 @@ ARG CARGO_BUILD_JOBS=2
 COPY --from=backend-planner /app/recipe.json recipe.json
 RUN --mount=type=cache,id=nobe-cargo-registry,target=/usr/local/cargo/registry,sharing=locked \
     --mount=type=cache,id=nobe-cargo-git,target=/usr/local/cargo/git,sharing=locked \
+    --mount=type=cache,id=nobe-cargo-target,target=/app/target,sharing=locked \
     case "${RUST_BUILD_PROFILE}" in \
         release) cargo chef cook --release --jobs "${CARGO_BUILD_JOBS}" --recipe-path recipe.json --package nobe_backend --package user --bins ;; \
         ci) cargo chef cook --profile ci --jobs "${CARGO_BUILD_JOBS}" --recipe-path recipe.json --package nobe_backend --package user --bins ;; \
