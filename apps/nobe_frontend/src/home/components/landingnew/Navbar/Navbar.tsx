@@ -298,12 +298,7 @@ const Navbar = ({ siteInfo }: NavbarProps) => {
 
         {menuOpen && (
           <div className="ln-navbar-mobile-menu">
-            <div className="ln-navbar-mobile-language">
-              <span>Appearance</span>
-              <ColorSchemeToggle />
-            </div>
-            <div className="ln-navbar-mobile-language">
-              <label htmlFor="ln-navbar-mobile-language">{t('navbar.docs.language')}</label>
+            <div className="ln-navbar-mobile-language ln-navbar-mobile-language-selector">
               <div className="ln-navbar-language-control">
                 <svg className="ln-navbar-language-icon" aria-hidden="true" viewBox="0 0 24 24" focusable="false">
                   <path d="M3 5.25h11M8.5 3v2.25m4.25 0c-.55 3.2-2.55 5.75-5.75 7.25M5 7.5c.75 2.05 2.25 3.75 4.25 5.1M4 16.5l3-7 3 7m-5-2h4" />
@@ -327,6 +322,10 @@ const Navbar = ({ siteInfo }: NavbarProps) => {
                   ))}
                 </select>
               </div>
+            </div>
+            <div className="ln-navbar-mobile-language ln-navbar-mobile-appearance">
+              <span>Appearance</span>
+              <ColorSchemeToggle />
             </div>
             {authenticated ? (
               <>
