@@ -15,9 +15,9 @@ import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 
 import { themeConfig } from 'src/theme/theme-config';
-
 import { primaryColorPresets } from 'src/theme/with-settings';
 import { updateSystemSettings } from 'src/actions/system-settings';
+
 import { useAuthContext } from 'src/auth/hooks';
 
 import { settingIcons } from './icons';
